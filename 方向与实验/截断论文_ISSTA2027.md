@@ -155,7 +155,7 @@
   - **已发表顶会论文校准**：阴性对照证实纯盲审会把已发表 ASE 论文（OwlEyes / dVermin）4/4 打 Reject；三家族横向对标 4 篇已发表顶会论文后确认，我们升级后的系统已达 `Borderline 偏 Weak Accept ~ Weak Accept` 水位，真正必补的只有前瞻真机内页发现+开源 Issue 闭环、经典 `dVermin-Metamorphic` 基线（已补）与 Bootstrap/McNemar/Artifact（已补）。
   - **Upgrade A（跨形态蜕变差分 `cross_posture_diff.py`）+ E2（106 真实 Mate X5 屏态）**：商业 15 组配对（`same_logical_page=15/15`）检出 **16 处确认跨形态截断（含 3 处 `origBounds==bounds` 自裁切 D2D3）**，而单帧整页无框 `gemini-4-argon` Stage-O **漏报 15/16（93.8%）**，经典 `dVermin-Metamorphic` 对 3 处 D2D3 全盲；开源 Mate X5 现场实滑跑出 `sstv`（实滑恢复证伪假阳性）vs `harmonygames`（实滑不动确诊真截断且单帧 Stage-O 漏报）黄金对照。
   - **Upgrade B（双域交互验证 `dual_domain_verifier_v2.py`）+ E1（64 完整交互轨迹 + 10k Bootstrap 95% CI）**：对追踪到的 `origBounds==bounds` 自裁切改为滑前/滑后 1:1 高清双图视觉终验（`5/5=100%` 全对，同期 `Force-Action VLM Agent` 在 `M-II` 子集崩至 `48.3%` F1），严格分离 Abstain 后全量 64 轨迹 **`Ours V2 (Strict)` F1 85.3%（95% CI 74.6–93.3，Decided F1 87.9%）** 全场第一（vs Static M2 `74.7%` `p=0.0352`、ReFLAIR `74.2%`、Force-Action Agent `75.0%`、ReFLAIR+Ours-Tracking `84.1%`）。
-  - **正在运行**：Mate X5 真机前瞻多页探索（20 款未修改开源 App 内页单/双屏采集），完成后立即跑全量漏斗表并向开源社区提 Issue。
+  - **Track 3 前瞻野外多页 Mate X5 端到端闭环已完成（31 款全部未修改开源 App → 46 组新内页 / 92 屏真机画面）**：页面对齐门控 **`46/46 (100.0%)`**；单屏全图前沿 VLM（`gemini-4-argon` Stage-O）共报 14 屏，其中仅 3 屏为真实不可恢复缺陷（`cqufinal/p1` 双态头像文字越界、`harmonygames/p1` 仅双屏 2048 棋盘 `origBounds==bounds` 绘制裁切），高达 **11 屏（78.6%）** 为可滚动露边或悬浮底栏遮挡假阳性（Precision 仅 **21.4%**）；我方跨形态 `D4` 路由 + Mate X5 真机实滑将 **11/11（100.0%）** 全部证伪，端到端精确率从 **`21.4% (3/14)` 提升至 `100.0% (3/3)`（`0.000 FP/屏`）**，并已沉淀 12 组零隐私高分辨率论文配图与开源 Issue 提交包。
 
 #### 3. 12-22 冻结前最核心的补齐分工（按盲审共识升级优先级）
 详细配额与检查点见 [材料/学弟任务单_1211.md](材料/学弟任务单_1211.md)：
