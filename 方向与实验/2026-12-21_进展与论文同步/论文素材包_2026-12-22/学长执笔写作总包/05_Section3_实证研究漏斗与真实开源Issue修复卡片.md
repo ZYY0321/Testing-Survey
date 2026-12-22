@@ -1,6 +1,6 @@
 # Section 3 实证研究漏斗、真实开源 GitHub Commit 卡片与算子映射（学长执笔直接复用）
 
-> **核心用途**：彻底解决三模型审计指出的 **“分母跳水”** 与 **“合成算子脱离真实开发”** 两大审稿攻击。本文件提供 100% 公开可查的 **47 例开源鸿蒙真实 GitHub Commit 编码漏斗** 与 **6 张完整 Issue/Fix 映射卡**，全部源自本地编码库 `q7_47_coded_1220.json`。
+> **核心用途（Iter-2 唯一实证口径）**：本文件将 **47 例开源鸿蒙真实 GitHub Commit（`q7_47_coded_1220.json`）→ 16 条严格文字字形裁切缺陷** 锁定为 Section 3 的**唯一主实证语料**；`125` 条商业问题单仅作脱敏工业界背景动机，不再与开源实证或受控基准混报；早期草稿中未建立逐例映射的 `108/18`、`5/18`、`14/16` 及 `45.1%` 重加权已在总账 [paper_numbers_iter2.tsv](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/学长执笔写作总包/paper_numbers_iter2.tsv) 置为 **`HOLD`** 并从正文草稿撤出。
 
 ---
 
@@ -18,7 +18,7 @@
 
 | 卡片 ID | 开源项目与公开 Commit 链接 | 真实缺陷症状 | 布局树可观测性 | 开发者真实修复方式 | 对应的基准变异机制（“同一机制”，非“同一 Bug”） |
 |---|---|---|---|---|---|
-| **D19** | **NeriPlayer** (`suyunxing/NeriPlayer-HarmonyOS`, commit `af4ca38d`) | 旧版 YouTube Music 标签尾字缺失，组件右侧越屏 66px | **`origBounds == bounds`**（树无越界痕迹） | **新增横向滚动路径（Scroll）** | `existing-scroll-budget-clip` / `scroll-recovery`（论证：开发修复往往赋予滚动可达性，而非改小字号） |
+| **D19** | **NeriPlayer** (`suyunxing/NeriPlayer-HarmonyOS`, commit `af4ca38d`) | 旧版 YouTube Music 标签尾字缺失，组件右侧越屏 66px | **`origBounds == bounds`**（树无越界痕迹） | **新增横向滚动路径（Scroll）** | `scroll-recovery`（论证：开发者常通过新增滚动路径而非改小字号修复截断；注：不直接推出原缺陷属于“已有容器预算耗尽”） |
 | **D29** | **Ordo** (`hanser-yinlang/ordo`, commit `56cb9a9c`) | 设置面板底边 2487px，“切换完成 / 删除”项绘制到面板外被裁 | **`origBounds == bounds`**（树无越界痕迹） | **新增纵向 `Scroll` 容器** | `height-clip` / `scroll-content-budget-clip` |
 | **D09** | **知乎++** (`zhuoyi233/zhihu-plus-plus-HMOS`, commit `e2afdab5`) | 主题色输入框尾部文字硬裁切不可见 | **`origBounds == bounds`**（树无越界痕迹） | **新增滚动/横滑路径** | `height-clip` / `scroll-recovery` |
 | **D15** | **Linys Browser** (`awaLiny2333/LinysBrowser_NEXT`, commit `ab385ee1`) | 历史编辑操作栏按钮与文本过长，右侧硬边界裁切 | 树可见越界（`orig != bounds`） | **外层包裹横向 `Scroll`** | `row-width-competition` / `scroll-recovery` |
@@ -31,8 +31,8 @@
 
 > **Empirical Grounding in Open-Source HarmonyOS Commits (§3).**
 > To ground our problem formulation and benchmark operators in real developer practice, we manually inspected **47** public HarmonyOS UI clipping commits/PRs across open-source GitHub repositories. Filtering out 31 boundary cases (9 premature ellipses, 6 widget occlusions, 5 off-screen widgets, 5 recoverable scroll states, 3 non-text assets, and 3 background-only overflows) yields **16** strictly in-scope text glyph-clipping defects. Two findings directly motivate our executable benchmark design:
-> 1. **Adding Scroll Reachability Is the Dominant Fix (10/16 = 62.5%; 28/47 across the full corpus):** Rather than shrinking font sizes or deleting text, developers most frequently resolve clipping by wrapping overflowing rows/panels in a `Scroll` container (e.g., *NeriPlayer*, *Ordo*, *Linys Browser*, *Symbolu*). Crucially, after such a fix, the initial static screenshot still exhibits edge-clipped text—yet the defect is officially closed because the text is now interactively reachable.
-> 2. **Tree-Invisible Clipping Occurs in Practice (5/16 = 31.3%):** Nearly one-third of in-scope real-world text clipping bugs leave zero geometric overflow in the exported layout tree (`origBounds == bounds`, e.g., *NeriPlayer*, *Ordo*, *Zhihu++*, *WUST-Helper*), confirming that paint-level clipping is not merely a synthetic artifact.
+> 1. **Adding Scroll Reachability Is the Dominant Fix (10/16 = 62.5%; 28/47 across the full corpus):** Rather than shrinking font sizes or deleting text, developers most frequently resolve clipping by wrapping overflowing rows/panels in a `Scroll` container (e.g., *NeriPlayer*, *Ordo*, *Linys Browser*, *Symbolu*). This directly motivates evaluating whether initially clipped text becomes reachable via bounded scrolling rather than relying solely on single-frame static screenshots. *(Writing caveat: claiming that a specific post-fix initial frame still clips requires verifying its post-fix runtime screenshot, rather than inferring solely from the `Scroll` diff.)*
+> 2. **Tree-Invisible Clipping Occurs in Practice (5/16 = 31.3%):** Five of the 16 in-scope real-world text clipping bugs exhibit `origBounds == bounds` in their inspected layout trees (e.g., *NeriPlayer*, *Ordo*, *Zhihu++*, *WUST-Helper*; remaining 11: 8 geometric overflow, 1 unexported node, 2 without tree evidence). This `5/16` figure documents observed tree-invisible proportion within this curated corpus rather than market-wide prevalence, and confirms that zero-overflow clipping occurs in real open-source apps.
 
 ---
 

@@ -119,7 +119,7 @@ body {
         <div>• Q5 Live Agents (GPT-6.2 / Qwen4-Max / Opus-5): direct swipe + 3s wait → 0.000 diff → ✓ All 3 TP (0 FP).</div>
       </div>
       <div class="quote-ok">
-        Passive Replay (R1) vs. Active Agent (Q5): On vela &amp; dailynews, GPT-6.2 &amp; Gemini-4 flip from passive frames (92.0% / 96.2%), whereas Qwen4-Max still trusts scrollable=true in R1 (68.3%) until executing swipes itself in Q5 (80.0%, +20.0pt vs S3, p=0.039).
+        Passive Replay (R1) vs. Active Agent (Q5): On vela &amp; dailynews, GPT-6.2 &amp; Gemini-4 lift from R0→R1 (92.0% / 96.2%), whereas Qwen4-Max cites scrollable=true in R1 (68.3%) and reaches 80.0% under Q5 (+20.0pt vs S3-noClip, p=.039; R1→Q5 p=.219).
       </div>
     </div>
 
@@ -127,28 +127,28 @@ body {
     <div class="card">
       <div class="c-title">
         <span>(b) Matched Physical Mate X5 Results (n=37)</span>
-        <span class="badge b-green">All 3 Agents: 0 FP</span>
+        <span class="badge b-green">All 3 Agents: 0/10 FP</span>
       </div>
       <table class="comp-table">
         <thead>
-          <tr><th>Method / Flagship</th><th class="num">Static</th><th class="num">R1 Frames</th><th class="num">Q5 Live</th><th class="num">Spec</th></tr>
+          <tr><th>Method / Flagship</th><th class="num">R0 Init</th><th class="num">R1 Frames</th><th class="num">Q5 Live</th><th class="num">Spec</th></tr>
         </thead>
         <tbody>
-          <tr><td>S2 (dVermin rule)</td><td class="num">54.1%</td><td class="num">—</td><td class="num">—</td><td class="num">100%</td></tr>
+          <tr><td>S2 (dVermin-style)</td><td class="num">54.1%*</td><td class="num">—</td><td class="num">—</td><td class="num">100%</td></tr>
           <tr><td>Q6 ReFLAIR Fixed-Box</td><td class="num">—</td><td class="num">—</td><td class="num">69.8%</td><td class="num">90%</td></tr>
           <tr><td>Q6 Node-Track (Diag.)</td><td class="num">—</td><td class="num">—</td><td class="num">93.1%</td><td class="num"><span class="hl-red">60%</span></td></tr>
           <tr><td><b>GPT-6.2</b> (34.2s)</td><td class="num">69.8%</td><td class="num"><b>92.0%</b></td><td class="num"><b>92.0%</b></td><td class="num"><span class="hl-green">100%</span></td></tr>
-          <tr><td><b>Gemini-4</b> (1-shot)</td><td class="num">79.2%</td><td class="num"><b>96.2%</b></td><td class="num">—</td><td class="num"><span class="hl-green">100%</span></td></tr>
+          <tr><td><b>Gemini-4</b> (strict)</td><td class="num">79.2%</td><td class="num"><b>96.2%</b></td><td class="num">—</td><td class="num"><span class="hl-green">100%</span></td></tr>
           <tr><td><b>Qwen4-Max</b> (26.2s)</td><td class="num">69.8%</td><td class="num">68.3%</td><td class="num"><b>80.0%</b></td><td class="num"><span class="hl-green">100%</span></td></tr>
           <tr><td><b>Claude Opus-5</b> (39.4s)</td><td class="num">25.0%</td><td class="num">50.0%</td><td class="num"><b>68.3%</b></td><td class="num"><span class="hl-green">100%</span></td></tr>
         </tbody>
       </table>
       <div class="callout-list">
         <div class="callout" style="border-left-color:#047857;">
-          Invariant 1 (Reachability Solved): Both GPT-6.2 &amp; Qwen4-Max solve 7/7 (100%) live reachability walls (3 disabled-scroll + 4 scroll-budget) + 1/1 marquee at 0/10 FP.
+          Observation 1 (Reachability): GPT-6.2 &amp; Qwen4-Max Q5 solve 7/7 reachability walls (3 disabled-scroll + 4 scroll-budget) + 1/1 marquee with 0/10 FP observed (*S2 on static tree).
         </div>
         <div class="callout" style="border-left-color:#BE123C;">
-          Invariant 2 (Pure Perception Residual): 25/26 (96.2%) of all remaining live agent errors (GPT 4/4, Qwen4-Max 9/9, Opus 12/13) are 0-action fine-glyph misses on 1× crops.
+          Observation 2 (0-Action Misses): 25/26 (96.2%) residual live-agent miss events (GPT 4/4, Qwen4-Max 9/9, Opus 12/13) involve 0 agent actions on 1× paint-clipped crops.
         </div>
       </div>
     </div>

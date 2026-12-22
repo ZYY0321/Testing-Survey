@@ -1,0 +1,111 @@
+claim_id	cohort	n	pos	neg	config	tp	fp	fn	tn	parse_err	P	R	Spec	F1	run_count	comparison_arm	delta_f1	discordant	mcnemar_p	status	source_json
+ALL_393__S2_dVermin	ALL_393	393	234	159	S2_dVermin	98	0	136	159	0	100.0	41.9	100.0	59.0	1					VERIFIED	benchmark350_all_targets_s2_1221.json
+EXCL_WS_383__S2_dVermin	EXCL_WS_383	383	234	149	S2_dVermin	98	0	136	149	0	100.0	41.9	100.0	59.0	1					VERIFIED	benchmark350_all_targets_s2_1221.json
+TEST_134_R1__S2_dVermin	TEST_134_R1	134	70	64	S2_dVermin	29	0	41	64	0	100.0	41.4	100.0	58.6	1					VERIFIED	benchmark350_all_targets_s2_1221.json
+ALL_393__S2plus_scroll_diag	ALL_393	393	234	159	S2plus_scroll_diag	164	0	70	159	0	100.0	70.1	100.0	82.4	1					VERIFIED	benchmark350_all_targets_s2_1221.json
+EXCL_WS_383__S2plus_scroll_diag	EXCL_WS_383	383	234	149	S2plus_scroll_diag	164	0	70	149	0	100.0	70.1	100.0	82.4	1					VERIFIED	benchmark350_all_targets_s2_1221.json
+TEST_134_R1__S2plus_scroll_diag	TEST_134_R1	134	70	64	S2plus_scroll_diag	47	0	23	64	0	100.0	67.1	100.0	80.3	1					VERIFIED	benchmark350_all_targets_s2_1221.json
+ALL_393__S1_gpt62	ALL_393	393	234	159	S1_gpt62	172	60	62	99	0	74.1	73.5	62.3	73.8	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+EXCL_WS_383__S1_gpt62	EXCL_WS_383	383	234	149	S1_gpt62	172	60	62	89	0	74.1	73.5	59.7	73.8	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+TEST_134_R1__S1_gpt62	TEST_134_R1	134	70	64	S1_gpt62	48	26	22	38	0	64.9	68.6	59.4	66.7	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+ALL_393__S1_qwen4max	ALL_393	393	234	159	S1_qwen4max	136	67	98	92	0	67.0	58.1	57.9	62.2	1					VERIFIED	qwen4max_all393_s1_s3_s3nc_1222.json
+EXCL_WS_383__S1_qwen4max	EXCL_WS_383	383	234	149	S1_qwen4max	136	67	98	82	0	67.0	58.1	55.0	62.2	1					VERIFIED	qwen4max_all393_s1_s3_s3nc_1222.json
+TEST_134_R1__S1_qwen4max	TEST_134_R1	134	70	64	S1_qwen4max	42	31	28	33	0	57.5	60.0	51.6	58.7	1					VERIFIED	qwen4max_all393_s1_s3_s3nc_1222.json
+ALL_393__S1_gemini4	ALL_393	393	234	159	S1_gemini4	136	96	98	63	0	58.6	58.1	39.6	58.4	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+EXCL_WS_383__S1_gemini4	EXCL_WS_383	383	234	149	S1_gemini4	136	96	98	53	0	58.6	58.1	35.6	58.4	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+TEST_134_R1__S1_gemini4	TEST_134_R1	134	70	64	S1_gemini4	43	41	27	23	0	51.2	61.4	35.9	55.8	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+ALL_393__S1_opus5	ALL_393	393	234	159	S1_opus5	119	55	115	104	0	68.4	50.9	65.4	58.3	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+EXCL_WS_383__S1_opus5	EXCL_WS_383	383	234	149	S1_opus5	119	55	115	94	0	68.4	50.9	63.1	58.3	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+TEST_134_R1__S1_opus5	TEST_134_R1	134	70	64	S1_opus5	39	26	31	38	0	60.0	55.7	59.4	57.8	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+ALL_393__S1_qwen4_35b	ALL_393	393	234	159	S1_qwen4_35b	116	78	118	81	0	59.8	49.6	50.9	54.2	1					VERIFIED	qwen4_350_all393_s1_s3noclip_1221.json
+EXCL_WS_383__S1_qwen4_35b	EXCL_WS_383	383	234	149	S1_qwen4_35b	116	78	118	71	0	59.8	49.6	47.7	54.2	1					VERIFIED	qwen4_350_all393_s1_s3noclip_1221.json
+TEST_134_R1__S1_qwen4_35b	TEST_134_R1	134	70	64	S1_qwen4_35b	33	33	37	31	0	50.0	47.1	48.4	48.5	1					VERIFIED	qwen4_350_all393_s1_s3noclip_1221.json
+ALL_393__S3orig_gpt62	ALL_393	393	234	159	S3orig_gpt62	193	5	41	154	0	97.5	82.5	96.9	89.4	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+EXCL_WS_383__S3orig_gpt62	EXCL_WS_383	383	234	149	S3orig_gpt62	193	5	41	144	0	97.5	82.5	96.6	89.4	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+TEST_134_R1__S3orig_gpt62	TEST_134_R1	134	70	64	S3orig_gpt62	55	1	15	63	0	98.2	78.6	98.4	87.3	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+ALL_393__S3noClip_gpt62	ALL_393	393	234	159	S3noClip_gpt62	188	5	46	154	0	97.4	80.3	96.9	88.1	1					VERIFIED	h2_350_all393_s3_noclip_1221.json
+EXCL_WS_383__S3noClip_gpt62	EXCL_WS_383	383	234	149	S3noClip_gpt62	188	5	46	144	0	97.4	80.3	96.6	88.1	1					VERIFIED	h2_350_all393_s3_noclip_1221.json
+TEST_134_R1__S3noClip_gpt62	TEST_134_R1	134	70	64	S3noClip_gpt62	50	1	20	63	0	98.0	71.4	98.4	82.6	1					VERIFIED	h2_350_all393_s3_noclip_1221.json
+ALL_393__S3orig_qwen4max	ALL_393	393	234	159	S3orig_qwen4max	136	8	98	151	0	94.4	58.1	95.0	72.0	1					VERIFIED	qwen4max_all393_s1_s3_s3nc_1222.json
+EXCL_WS_383__S3orig_qwen4max	EXCL_WS_383	383	234	149	S3orig_qwen4max	136	8	98	141	0	94.4	58.1	94.6	72.0	1					VERIFIED	qwen4max_all393_s1_s3_s3nc_1222.json
+TEST_134_R1__S3orig_qwen4max	TEST_134_R1	134	70	64	S3orig_qwen4max	42	3	28	61	0	93.3	60.0	95.3	73.0	1					VERIFIED	qwen4max_all393_s1_s3_s3nc_1222.json
+ALL_393__S3noClip_qwen4max	ALL_393	393	234	159	S3noClip_qwen4max	119	6	115	153	0	95.2	50.9	96.2	66.3	1					VERIFIED	qwen4max_all393_s1_s3_s3nc_1222.json
+EXCL_WS_383__S3noClip_qwen4max	EXCL_WS_383	383	234	149	S3noClip_qwen4max	119	6	115	143	0	95.2	50.9	96.0	66.3	1					VERIFIED	qwen4max_all393_s1_s3_s3nc_1222.json
+TEST_134_R1__S3noClip_qwen4max	TEST_134_R1	134	70	64	S3noClip_qwen4max	36	2	34	62	0	94.7	51.4	96.9	66.7	1					VERIFIED	qwen4max_all393_s1_s3_s3nc_1222.json
+ALL_393__S3orig_opus5	ALL_393	393	234	159	S3orig_opus5	108	5	126	154	0	95.6	46.2	96.9	62.2	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+EXCL_WS_383__S3orig_opus5	EXCL_WS_383	383	234	149	S3orig_opus5	108	5	126	144	0	95.6	46.2	96.6	62.2	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+TEST_134_R1__S3orig_opus5	TEST_134_R1	134	70	64	S3orig_opus5	29	1	41	63	0	96.7	41.4	98.4	58.0	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+ALL_393__S3noClip_opus5	ALL_393	393	234	159	S3noClip_opus5	102	6	132	153	0	94.4	43.6	96.2	59.6	1					VERIFIED	h2_350_all393_s3_noclip_1221.json
+EXCL_WS_383__S3noClip_opus5	EXCL_WS_383	383	234	149	S3noClip_opus5	102	6	132	143	0	94.4	43.6	96.0	59.6	1					VERIFIED	h2_350_all393_s3_noclip_1221.json
+TEST_134_R1__S3noClip_opus5	TEST_134_R1	134	70	64	S3noClip_opus5	29	3	41	61	0	90.6	41.4	95.3	56.9	1					VERIFIED	h2_350_all393_s3_noclip_1221.json
+ALL_393__S3orig_gemini4	ALL_393	393	234	159	S3orig_gemini4	139	89	95	70	0	61.0	59.4	44.0	60.2	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+EXCL_WS_383__S3orig_gemini4	EXCL_WS_383	383	234	149	S3orig_gemini4	139	89	95	60	0	61.0	59.4	40.3	60.2	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+TEST_134_R1__S3orig_gemini4	TEST_134_R1	134	70	64	S3orig_gemini4	44	36	26	28	0	55.0	62.9	43.8	58.7	1					VERIFIED	f2_350_dev259_r1_1221.json+q4_350_test134_opus5_results_1221.json
+ALL_393__S3noClip_gemini4	ALL_393	393	234	159	S3noClip_gemini4	133	90	101	69	0	59.6	56.8	43.4	58.2	1					VERIFIED	h2_350_all393_s3_noclip_1221.json
+EXCL_WS_383__S3noClip_gemini4	EXCL_WS_383	383	234	149	S3noClip_gemini4	133	90	101	59	0	59.6	56.8	39.6	58.2	1					VERIFIED	h2_350_all393_s3_noclip_1221.json
+TEST_134_R1__S3noClip_gemini4	TEST_134_R1	134	70	64	S3noClip_gemini4	41	39	29	25	0	51.2	58.6	39.1	54.7	1					VERIFIED	h2_350_all393_s3_noclip_1221.json
+ALL_393__S3noClip_qwen4_35b	ALL_393	393	234	159	S3noClip_qwen4_35b	107	11	127	148	0	90.7	45.7	93.1	60.8	1					VERIFIED	qwen4_350_all393_s1_s3noclip_1221.json
+EXCL_WS_383__S3noClip_qwen4_35b	EXCL_WS_383	383	234	149	S3noClip_qwen4_35b	107	11	127	138	0	90.7	45.7	92.6	60.8	1					VERIFIED	qwen4_350_all393_s1_s3noclip_1221.json
+TEST_134_R1__S3noClip_qwen4_35b	TEST_134_R1	134	70	64	S3noClip_qwen4_35b	30	4	40	60	0	88.2	42.9	93.8	57.7	1					VERIFIED	qwen4_350_all393_s1_s3noclip_1221.json
+CLIP_ABL_393__gpt62	ALL_393	393	234	159	gpt62_S3noClip	188	5	46	154	0	97.4	80.3	96.9	88.1	1	S3-orig -> S3-noClip	-1.3	+6/-11	0.3323	VERIFIED	h2_350_all393_s3_noclip_1221.json+qwen4max_all393_s1_s3_s3nc_1222.json
+CLIP_ABL_393__qwen4max	ALL_393	393	234	159	qwen4max_S3noClip	119	6	115	153	0	95.2	50.9	96.2	66.3	1	S3-orig -> S3-noClip	-5.7	+11/-26	0.0201	VERIFIED	h2_350_all393_s3_noclip_1221.json+qwen4max_all393_s1_s3_s3nc_1222.json
+CLIP_ABL_393__opus5	ALL_393	393	234	159	opus5_S3noClip	102	6	132	153	0	94.4	43.6	96.2	59.6	1	S3-orig -> S3-noClip	-2.6	+14/-21	0.3105	VERIFIED	h2_350_all393_s3_noclip_1221.json+qwen4max_all393_s1_s3_s3nc_1222.json
+CLIP_ABL_393__gemini4	ALL_393	393	234	159	gemini4_S3noClip	133	90	101	69	0	59.6	56.8	43.4	58.2	1	S3-orig -> S3-noClip	-2.0	+11/-18	0.2649	VERIFIED	h2_350_all393_s3_noclip_1221.json+qwen4max_all393_s1_s3_s3nc_1222.json
+LIVE_37__S2_dVermin	LIVE_37	37	27	10	S2_dVermin	10	0	17	10	0	100.0	37.0	100.0	54.1	1					VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__S2plus_scroll_diag	LIVE_37	37	27	10	S2plus_scroll_diag	14	0	13	10	0	100.0	51.9	100.0	68.3	1					VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__Q6_ReFLAIR_FixedBox	LIVE_37	37	27	10	Q6_ReFLAIR_FixedBox	15	1	12	9	0	93.8	55.6	90.0	69.8	1					VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__Q6_NodeTracking_Diag	LIVE_37	37	27	10	Q6_NodeTracking_Diag	27	4	0	6	0	87.1	100.0	60.0	93.1	1					VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__gpt62_S3nc	LIVE_37	37	27	10	gpt62_S3noClip	16	1	11	9	0	94.1	59.3	90.0	72.7	1					VERIFIED	h2+qwen4max+qwen4_35b
+LIVE_37__gpt62_R0	LIVE_37	37	27	10	gpt62_R0	15	1	12	9	0	93.8	55.6	90.0	69.8	1					VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_37__gpt62_R1	LIVE_37	37	27	10	gpt62_R1	23	0	4	10	0	100.0	85.2	100.0	92.0	1	R0 -> R1	+22.2	+9/-0	0.0039	VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_37__gpt62_Q5_vs_S3nc	LIVE_37	37	27	10	gpt62_Q5	23	0	4	10	0	100.0	85.2	100.0	92.0	1	S3-noClip -> Q5	+19.3	+10/-2	0.0386	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__gpt62_Q5_vs_R0	LIVE_37	37	27	10	gpt62_Q5	23	0	4	10	0	100.0	85.2	100.0	92.0	1	R0 -> Q5	+22.2	+9/-0	0.0039	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__gpt62_Q5_vs_R1	LIVE_37	37	27	10	gpt62_Q5	23	0	4	10	0	100.0	85.2	100.0	92.0	1	R1 -> Q5	+0.0	+2/-2	1.0000	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__gemini4_S3nc	LIVE_37	37	27	10	gemini4_S3noClip	11	6	16	4	0	64.7	40.7	40.0	50.0	1					VERIFIED	h2+qwen4max+qwen4_35b
+LIVE_37__gemini4_R0	LIVE_37	37	27	10	gemini4_R0	19	2	8	8	4	90.5	70.4	80.0	79.2	1					VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_37__gemini4_R1	LIVE_37	37	27	10	gemini4_R1	25	0	2	10	1	100.0	92.6	100.0	96.2	1	R0 -> R1	+17.0	+9/-1	0.0215	VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_37__qwen4max_S3nc	LIVE_37	37	27	10	qwen4max_S3noClip	12	1	15	9	0	92.3	44.4	90.0	60.0	1					VERIFIED	h2+qwen4max+qwen4_35b
+LIVE_37__qwen4max_R0	LIVE_37	37	27	10	qwen4max_R0	15	1	12	9	0	93.8	55.6	90.0	69.8	1					VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_37__qwen4max_R1	LIVE_37	37	27	10	qwen4max_R1	14	0	13	10	0	100.0	51.9	100.0	68.3	1	R0 -> R1	-1.5	+1/-1	1.0000	VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_37__qwen4max_Q5_vs_S3nc	LIVE_37	37	27	10	qwen4max_Q5	18	0	9	10	0	100.0	66.7	100.0	80.0	1	S3-noClip -> Q5	+20.0	+8/-1	0.0391	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__qwen4max_Q5_vs_R0	LIVE_37	37	27	10	qwen4max_Q5	18	0	9	10	0	100.0	66.7	100.0	80.0	1	R0 -> Q5	+10.2	+6/-2	0.2891	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__qwen4max_Q5_vs_R1	LIVE_37	37	27	10	qwen4max_Q5	18	0	9	10	0	100.0	66.7	100.0	80.0	1	R1 -> Q5	+11.7	+5/-1	0.2188	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__opus5_S3nc	LIVE_37	37	27	10	opus5_S3noClip	10	1	17	9	0	90.9	37.0	90.0	52.6	1					VERIFIED	h2+qwen4max+qwen4_35b
+LIVE_37__opus5_R0	LIVE_37	37	27	10	opus5_R0	4	1	23	9	3	80.0	14.8	90.0	25.0	1					VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_37__opus5_R1	LIVE_37	37	27	10	opus5_R1	9	0	18	10	4	100.0	33.3	100.0	50.0	1	R0 -> R1	+25.0	+7/-1	0.0703	VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_37__opus5_Q5_vs_S3nc	LIVE_37	37	27	10	opus5_Q5	14	0	13	10	0	100.0	51.9	100.0	68.3	1	S3-noClip -> Q5	+15.7	+7/-2	0.1797	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__opus5_Q5_vs_R0	LIVE_37	37	27	10	opus5_Q5	14	0	13	10	0	100.0	51.9	100.0	68.3	1	R0 -> Q5	+43.3	+12/-1	0.0034	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__opus5_Q5_vs_R1	LIVE_37	37	27	10	opus5_Q5	14	0	13	10	0	100.0	51.9	100.0	68.3	1	R1 -> Q5	+18.3	+7/-2	0.1797	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_37__qwen4_35b_S3nc	LIVE_37	37	27	10	qwen4_35b_S3noClip	8	1	19	9	0	88.9	29.6	90.0	44.4	1					VERIFIED	h2+qwen4max+qwen4_35b
+LIVE_37__qwen4_35b_R0	LIVE_37	37	27	10	qwen4_35b_R0	7	4	20	6	4	63.6	25.9	60.0	36.8	1					VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_37__qwen4_35b_R1	LIVE_37	37	27	10	qwen4_35b_R1	10	1	17	9	4	90.9	37.0	90.0	52.6	1	R0 -> R1	+15.8	+6/-0	0.0312	VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_32__S2_dVermin	LIVE_32	32	23	9	S2_dVermin	7	0	16	9	0	100.0	30.4	100.0	46.7	1					VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__S2plus_scroll_diag	LIVE_32	32	23	9	S2plus_scroll_diag	10	0	13	9	0	100.0	43.5	100.0	60.6	1					VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__Q6_ReFLAIR_FixedBox	LIVE_32	32	23	9	Q6_ReFLAIR_FixedBox	13	1	10	8	0	92.9	56.5	88.9	70.3	1					VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__Q6_NodeTracking_Diag	LIVE_32	32	23	9	Q6_NodeTracking_Diag	23	4	0	5	0	85.2	100.0	55.6	92.0	1					VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__gpt62_S3nc	LIVE_32	32	23	9	gpt62_S3noClip	13	1	10	8	0	92.9	56.5	88.9	70.3	1					VERIFIED	h2+qwen4max+qwen4_35b
+LIVE_32__gpt62_R0	LIVE_32	32	23	9	gpt62_R0	12	1	11	8	0	92.3	52.2	88.9	66.7	1					VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_32__gpt62_R1	LIVE_32	32	23	9	gpt62_R1	19	0	4	9	0	100.0	82.6	100.0	90.5	1	R0 -> R1	+23.8	+8/-0	0.0078	VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_32__gpt62_Q5_vs_S3nc	LIVE_32	32	23	9	gpt62_Q5	19	0	4	9	0	100.0	82.6	100.0	90.5	1	S3-noClip -> Q5	+20.2	+9/-2	0.0654	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__gpt62_Q5_vs_R0	LIVE_32	32	23	9	gpt62_Q5	19	0	4	9	0	100.0	82.6	100.0	90.5	1	R0 -> Q5	+23.8	+8/-0	0.0078	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__gpt62_Q5_vs_R1	LIVE_32	32	23	9	gpt62_Q5	19	0	4	9	0	100.0	82.6	100.0	90.5	1	R1 -> Q5	+0.0	+2/-2	1.0000	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__gemini4_S3nc	LIVE_32	32	23	9	gemini4_S3noClip	9	5	14	4	0	64.3	39.1	44.4	48.6	1					VERIFIED	h2+qwen4max+qwen4_35b
+LIVE_32__gemini4_R0	LIVE_32	32	23	9	gemini4_R0	16	2	7	7	3	88.9	69.6	77.8	78.0	1					VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_32__gemini4_R1	LIVE_32	32	23	9	gemini4_R1	21	0	2	9	1	100.0	91.3	100.0	95.5	1	R0 -> R1	+17.5	+8/-1	0.0391	VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_32__qwen4max_S3nc	LIVE_32	32	23	9	qwen4max_S3noClip	9	1	14	8	0	90.0	39.1	88.9	54.5	1					VERIFIED	h2+qwen4max+qwen4_35b
+LIVE_32__qwen4max_R0	LIVE_32	32	23	9	qwen4max_R0	12	1	11	8	0	92.3	52.2	88.9	66.7	1					VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_32__qwen4max_R1	LIVE_32	32	23	9	qwen4max_R1	12	0	11	9	0	100.0	52.2	100.0	68.6	1	R0 -> R1	+1.9	+1/-0	1.0000	VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_32__qwen4max_Q5_vs_S3nc	LIVE_32	32	23	9	qwen4max_Q5	15	0	8	9	0	100.0	65.2	100.0	78.9	1	S3-noClip -> Q5	+24.4	+7/-0	0.0156	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__qwen4max_Q5_vs_R0	LIVE_32	32	23	9	qwen4max_Q5	15	0	8	9	0	100.0	65.2	100.0	78.9	1	R0 -> Q5	+12.2	+5/-1	0.2188	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__qwen4max_Q5_vs_R1	LIVE_32	32	23	9	qwen4max_Q5	15	0	8	9	0	100.0	65.2	100.0	78.9	1	R1 -> Q5	+10.3	+4/-1	0.3750	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__opus5_S3nc	LIVE_32	32	23	9	opus5_S3noClip	9	1	14	8	0	90.0	39.1	88.9	54.5	1					VERIFIED	h2+qwen4max+qwen4_35b
+LIVE_32__opus5_R0	LIVE_32	32	23	9	opus5_R0	3	1	20	8	3	75.0	13.0	88.9	22.2	1					VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_32__opus5_R1	LIVE_32	32	23	9	opus5_R1	7	0	16	9	3	100.0	30.4	100.0	46.7	1	R0 -> R1	+24.5	+6/-1	0.1250	VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_32__opus5_Q5_vs_S3nc	LIVE_32	32	23	9	opus5_Q5	12	0	11	9	0	100.0	52.2	100.0	68.6	1	S3-noClip -> Q5	+14.1	+6/-2	0.2891	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__opus5_Q5_vs_R0	LIVE_32	32	23	9	opus5_Q5	12	0	11	9	0	100.0	52.2	100.0	68.6	1	R0 -> Q5	+46.4	+11/-1	0.0063	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__opus5_Q5_vs_R1	LIVE_32	32	23	9	opus5_Q5	12	0	11	9	0	100.0	52.2	100.0	68.6	1	R1 -> Q5	+21.9	+6/-1	0.1250	VERIFIED	live_q5_q6_sub60_results_1222.json
+LIVE_32__qwen4_35b_S3nc	LIVE_32	32	23	9	qwen4_35b_S3noClip	7	1	16	8	0	87.5	30.4	88.9	45.2	1					VERIFIED	h2+qwen4max+qwen4_35b
+LIVE_32__qwen4_35b_R0	LIVE_32	32	23	9	qwen4_35b_R0	6	4	17	5	4	60.0	26.1	55.6	36.4	1					VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+LIVE_32__qwen4_35b_R1	LIVE_32	32	23	9	qwen4_35b_R1	9	1	14	8	3	90.0	39.1	88.9	54.5	1	R0 -> R1	+18.1	+6/-0	0.0312	VERIFIED	live_matex5_expanded37_summary_1222.json+qwen4max_e1_e2_n37_1222.json
+EMPIRICAL_PUBLIC_47_TO_16	GITHUB_PUBLIC_47	47	16	31	manual_triage_in_scope_text_clipping	16				0					1	10/16(62.5%) add scroll; 5/16(31.3%) origBounds==bounds; 8/16 overflow; 1/16 unexported; 2/16 no tree				VERIFIED	q7_47_coded_1220.json
+HOLD_UNMAPPED_108_18_AND_REWEIGHT_45_1	LEGACY_HOLD				108->18 / 5/18 / 14/16 / 45.1%_reweight											WITHDRAWN_FROM_PAPER_DRAFT_PENDING_CROSSWALK				HOLD	UNMAPPED_LEGACY_DRAFT

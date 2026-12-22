@@ -1,6 +1,6 @@
 # Section 5 定性误差分析：四大旗舰真实错判原话库与配图精写稿（学长执笔直接复用）
 
-> **严谨声明**：以下全部引文均 100% 逐字提取自已保存的模型对外 JSON `reason` 输出（存档于 `coauthor_extracted_materials_1222.json`），零编造、零补写私有思维链，每一条均可按 `target_id` 回溯原始日志与真机截帧。
+> **严谨与坐标系声明（Iter-2 核验）**：以下全部引文均 100% 逐字提取自已保存的模型对外 JSON `reason` 输出（存档于 `coauthor_extracted_materials_1222.json` 与 `ablation_e1_glyph_zoom_1222.json`），零编造、零补写私有思维链，每一条均可按 `target_id` 回溯原始日志与真机截帧。**坐标系说明**：静态基准（`S1`/`S3`）引文来自 `1224 × 2776` px 模拟器采集（故出现 `x=1224`、`y=2682`），物理真机（`R0`/`R1`/`Q5`）引文来自 Huawei Mate X5 折叠直屏态 `1080 × 2504` px（故出现 `x=1080`）。另注意：模型 `reason` 仅说明其在解释中援引了 `scrollable=true`，不单独等同于内部因果归因；单次手势 0 像素变化仅说明该次手势未观测到位移。
 
 ---
 
@@ -42,6 +42,8 @@
     > *"The close-up crop shows both characters rendered completely and crisply within the red target box... its bounding box (63x31 px) fully contains the text."*
   - **Gemini-4（1× 原图直接 ✓ TP！）**：
     > *"The bottom strokes of the tab label characters '统计' are visibly sliced off horizontally in the 1:1 crop."*
+  - **GPT-6.2 4× 放大+红框边界诊断 E1（✓ 精确对应同一目标 `accounting` `"统计"`，`ablation_e1_glyph_zoom_1222.json`）**：
+    > *"The magnified crop shows the bottom of “统” shaved flat, cutting off its lower hook. The text node’s bounds match its original bounds, but neither the node nor its ancestors are scrollable, so scrolling cannot recover the missing stroke."*
 - **案例 `wavecast`（`height-clip`，目标 `"应用详情"`，真值：`truncation`）**
   - **GPT-6.2 Live（❌ 0 动作 FN）**：*"All four characters in '应用详情' are fully visible, with no clipped strokes."*
   - **GPT-6.2 4× 放大+红框边界诊断 E1（✓ 挽救 TP）**：*"The magnified crop shows multiple glyph strokes in '应用详情' cut flat at the bottom edge."*
@@ -73,19 +75,19 @@
   (b)~\textbf{Paint-level self-clipping:} shrinking \texttt{Text.height()} below glyph ink height with \texttt{clip=true} shears strokes flat while leaving zero layout overflow (\texttt{origBounds == bounds}); our Mate~X5 hardware probe confirms that removing \texttt{.clip(true)} leaves glyphs intact.}
   ```
 
-### Fig. 4（放 §5.2 定性错误分析）：[Fig4_Static_Failure_Cases_v2.pdf](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/vector_plates/Fig4_Static_Failure_Cases_v2.pdf)
+### Fig. 4（放 §5.2 定性错误分析）：[Fig4_Static_Failure_Cases_v3.pdf](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/vector_plates/Fig4_Static_Failure_Cases_v3.pdf)
 - **LaTeX Caption**：
   ```latex
   \caption{Qualitative error analysis of high-information static baselines across three failure modes (\S\ref{sec:eval-static}).
-  (a)~\textbf{Scroll-budget collapse} (\textit{vela}): \textsc{Qwen4-Max} and \textsc{Opus-5} trust \texttt{scrollable="true"} even though 204\,px maximum scroll leaves ``Network: off'' clipped.
-  (b)~\textbf{Paint-level 0-action glyph blindness} (\textit{accounting}): all three live agents overlook sheared bottom strokes on 1$\times$ crops when \texttt{origBounds == bounds}, whereas \textsc{Gemini-4} (1$\times$) and magnified \textsc{GPT-6.2} (4$\times$) detect them.
+  (a)~\textbf{Scroll-budget collapse} (\textit{vela}): \textsc{Qwen4-Max} and \textsc{Opus-5} cite \texttt{scrollable="true"} in their explanations even though exhausting the 204\,px scroll budget on Mate~X5 leaves ``Network: off'' clipped.
+  (b)~\textbf{Paint-level 0-action glyph misses} (\textit{accounting}, ``\begin{CJK*}{UTF8}{gbsn}统计\end{CJK*}''): all three live agents miss sheared bottom strokes on 1$\times$ Mate~X5 crops when \texttt{origBounds == bounds}, whereas \textsc{Gemini-4} (1$\times$) and magnified \textsc{GPT-6.2} (4$\times$ on the same target) detect them.
   (c)~\textbf{Disabled scroll \& marquee}: static models miss \texttt{enableScrollInteraction(false)} (\textit{dailynews}) and cannot verify unexported \texttt{Marquee()} playback state without temporal observation.}
   ```
 
-### Fig. 5（放 §5.3 物理真机动态交互评测）：[Fig5_Dynamic_Trace_Breakdown_v2.pdf](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/vector_plates/Fig5_Dynamic_Trace_Breakdown_v2.pdf)
+### Fig. 5（放 §5.3 物理真机动态交互评测）：[Fig5_Dynamic_Trace_Breakdown_v3.pdf](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/vector_plates/Fig5_Dynamic_Trace_Breakdown_v3.pdf)
 - **LaTeX Caption**：
   ```latex
   \caption{Dynamic verification on physical Huawei Mate~X5 ($n{=}37$, 27 positives + 10 negatives; \S\ref{sec:eval-live}).
-  (a)~On \textit{pdftool}, outer-list scrolling fools fixed-box pixel differencing (\texttt{fixed\_diff}=0.325), whereas active live agents confirm zero inner scroll displacement.
-  (b)~Matched performance across four flagship families: passive swipe frames ($R_1$) unlock \textsc{GPT-6.2} (92.0\%) and \textsc{Gemini-4} (96.2\%), while \textsc{Qwen4-Max} (80.0\%, $p{=}0.039$) and \textsc{Opus-5} (68.3\%) require closed-loop active feedback ($Q_5$) to overcome \texttt{scrollable="true"} prior bias. Across all three live agents, specificity reaches 100\% (0/10 FP) and 25/26 (96.2\%) residual misses are 0-action fine-glyph errors.}
+  (a)~On \textit{pdftool}, outer-list scrolling fools fixed-box pixel differencing (\texttt{fixed\_diff}=0.325), whereas active live agents observe zero inner displacement.
+  (b)~Matched performance across four flagship families: adding passive swipe frames ($R_0{\to}R_1$) lifts \textsc{GPT-6.2} ($+22.2$\,pp, $p{=}.0039$), \textsc{Gemini-4} ($+17.0$\,pp, $p{=}.0215$), and \textsc{Opus-5} ($+25.0$\,pp, $p{=}.0703$), while leaving \textsc{Qwen4-Max} slightly lower ($-1.5$\,pp, $p{=}1.0$). Under the active live-agent configuration ($Q_5$, up to 10 actions with closed-loop feedback), \textsc{Qwen4-Max} reaches 80.0\% ($S_3\text{-noClip}{\to}Q_5$: $p{=}.0391$; $R_1{\to}Q_5$: $p{=}.2188$) and \textsc{Opus-5} reaches 68.3\% ($R_0{\to}Q_5$: $p{=}.0034$). All three live agents observe 0/10 FP (95\% upper bound 30.8\%), and 25/26 (96.2\%) residual miss events involve zero agent actions.}
   ```
