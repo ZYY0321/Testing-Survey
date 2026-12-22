@@ -1,0 +1,18 @@
+{
+  "rootSize": [
+    1120,
+    470
+  ],
+  "expectedSize": [
+    1120,
+    470
+  ],
+  "minFontPx": 10.5,
+  "subFloorFonts": [],
+  "overflowCount": 0,
+  "overflowItems": [],
+  "collisionCount": 0,
+  "collisions": [],
+  "clipIssues": [],
+  "pass": true
+}

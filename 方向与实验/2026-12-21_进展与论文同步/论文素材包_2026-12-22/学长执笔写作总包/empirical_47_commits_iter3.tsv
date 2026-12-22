@@ -1,0 +1,48 @@
+id	app	link	title	scope	category	tree_obs	recoverable	fix_way
+D01	agentDock	https://github.com/zelda3721/agentDock/commit/1a9681edb314ac9fc4ff9bb51d22a22d9a7cabee	顶部会话标题被按钮挤没	范围外-整控件消失/推屏外	宽度约束与空间竞争	节点未导出(消失)	否	给更多空间/改尺寸分配
+D02	ArkDO	https://github.com/EnjoySR/ArkDO/commit/139dfb673c44d1bdaf8e9ee2974e4b71722891c4	长论坛名挤掉设置标签	范围外-整控件消失/推屏外	宽度约束与空间竞争	节点未导出(消失)	否	增加可达路径(Scroll/横滑)
+D03	CampusFlow	https://github.com/lengyu888/CampusFlow/pull/4	固定宽度地图右侧裁切	范围外-非文字(图片/图标/公式)	宽度约束与空间竞争	树可见越界(orig!=bounds)	否	增加可达路径(Scroll/横滑)
+D04	Cube Chat	https://github.com/LongLiveY96/chatcube/issues/4	长公式位图右侧缺失	范围外-非文字(图片/图标/公式)	宽度约束与空间竞争	无图树证据	否	增加可达路径(Scroll/横滑)
+D05	选课系统	https://github.com/lsw-new/Harmonyos-Course-Select-System/commit/d5c5492dbded046392934317ad4777ceb0dc1604	并排按钮第二项越屏	范围内-文字字形裁切	宽度约束与空间竞争	树可见越界(orig!=bounds)	否	增加可达路径(Scroll/横滑)
+D06	Dictionareow	https://github.com/awaLiny2333/Dictionareow/commit/f1f5bdfc01246b2d666a831992b44476e4fa7f79	词典栏超出初始视口	范围内-文字字形裁切	宽度约束与空间竞争	树可见越界(orig!=bounds)	否	增加可达路径(Scroll/横滑)
+D07	武科大助手	https://github.com/gqy114/WUST-Helper-Harmony/pull/42	武科大助手：校车线路标题尾部裁切	范围内-文字字形裁切	宽度约束与空间竞争	树无越界(orig==bounds)	否	改成省略/换行/限行策略
+D08	武科大助手	https://github.com/gqy114/WUST-Helper-Harmony/pull/23	武科大助手：校园墙表情胶囊背景越屏	范围外-仅背景/容器溢出(字形完整)	宽度约束与空间竞争	无图树证据	否	改成省略/换行/限行策略
+D09	知乎++	https://github.com/zhuoyi233/zhihu-plus-plus-HMOS/commit/e2afdab53dcbf29df13647c6bb049daaf920b7dc	知乎++：主题色输入框尾部不见	范围内-文字字形裁切	宽度约束与空间竞争	树无越界(orig==bounds)	否	增加可达路径(Scroll/横滑)
+D10	鹤壁面试备考	https://github.com/JanRisun/hebi-interview-app/commit/bfa51bbb4f6bff14248e1f67a7c91a5260f838a9	鹤壁面试备考：朗读按钮成为空药丸	范围外-整控件消失/推屏外	宽度约束与空间竞争	节点未导出(消失)	否	改成省略/换行/限行策略
+D11	Hotspot	https://github.com/ShanWuYinShe/hotspot/commit/54ef696c67266c57132b68b662331062ef4b0cf1	Hotspot：长User ID挤掉复制按钮	范围外-整控件消失/推屏外	宽度约束与空间竞争	无图树证据	否	增加可达路径(Scroll/横滑)
+D12	Hotspot	https://github.com/ShanWuYinShe/hotspot/commit/b36f8512dbbd605a10c084b0f3adfe556c746704	Hotspot：确认弹层第二按钮挤出屏幕	范围内-文字字形裁切	宽度约束与空间竞争	树可见越界(orig!=bounds)	否	给更多空间/改尺寸分配
+D13	iStore Pilot	https://github.com/zifeng-chen/istore-pilot/commit/18f89710388448043c9967f5cd5eefdf9be07891	硬件架构尾部越屏	范围内-文字字形裁切	宽度约束与空间竞争	树可见越界(orig!=bounds)	否	增加可达路径(Scroll/横滑)
+D14	KeyBox	https://github.com/mobile-Witcher/KeyBox/commit/51af1cddbb2187acc7028466e88738bf46d1849f	PIN引导保存按钮越屏	范围内-文字字形裁切	宽度约束与空间竞争	无图树证据	否	给更多空间/改尺寸分配
+D15	Linys Browser	https://github.com/awaLiny2333/LinysBrowser_NEXT/commit/ab385ee15801bc33653365e5ee07d921b7bf71e7	历史编辑操作栏过长	范围内-文字字形裁切	宽度约束与空间竞争	树可见越界(orig!=bounds)	否	增加可达路径(Scroll/横滑)
+D16	邻聊	https://github.com/wangjunbo/LocalChat/commit/1792f1446aabbe6732193f6527b43cc5143c413f	聊天工具栏末尾状态裁切	范围内-文字字形裁切	宽度约束与空间竞争	树可见越界(orig!=bounds)	否	增加可达路径(Scroll/横滑)
+D17	MathSheet	https://github.com/ddabb/MathSheet/commit/c6c72b73a6394d607617b7401a3558a09fc26720	导出PDF按钮内容越屏	范围内-文字字形裁切	宽度约束与空间竞争	节点未导出(消失)	否	给更多空间/改尺寸分配
+D18	MinisHarmony	https://github.com/BIGLV666/MinisHarmony/commit/716c2324a4842e6e8165ca55c58f26fb4bce23f6	助手正文越过气泡	范围内-文字字形裁切	宽度约束与空间竞争	树无越界(orig==bounds)	否	改成省略/换行/限行策略
+D19	NeriPlayer	https://github.com/suyunxing/NeriPlayer-HarmonyOS/commit/af4ca38dcc4b14b12eaee8fda2a221f1554178d8	NeriPlayer：旧版YouTube Music尾字缺失，组件右越屏66px	范围内-文字字形裁切	宽度约束与空间竞争	树无越界(orig==bounds)	否	增加可达路径(Scroll/横滑)
+D20	NextE	https://github.com/erosTeam/NextE/commit/01b2a42d089569868f4109b09ce2bcb3fca9e84c	NextE：末端下载Button右背景裁15px，下载文字完整	范围内-文字字形裁切	宽度约束与空间竞争	树可见越界(orig!=bounds)	否	增加可达路径(Scroll/横滑)
+D21	Petrelgram	https://github.com/miramira8295/Petrelgram/commit/c146bfdc747b7e4e18c4f41e72bb4a5425941aa3	Petrelgram：原复制按钮右端超屏60px、右圆角裁掉，修复版完整	范围外-仅背景/容器溢出(字形完整)	宽度约束与空间竞争	树可见越界(orig!=bounds)	否	增加可达路径(Scroll/横滑)
+D22	SmartDorm（教学）	https://github.com/Yu-qiamWei/SmartDorm-HarmonyOS/commit/8e2d56d42864fdb564b783b8388858e8ea26d45c	SmartDorm（教学）：前两卡查看详情/开启按钮只剩省略号	范围外-过早省略(Ellipsis)	宽度约束与空间竞争	树无越界(orig==bounds)	否	增加可达路径(Scroll/横滑)
+D23	Symbolu	https://github.com/awaLiny2333/Symbolu_NEXT/commit/1d5dd2c9a2ce24ce70cdf74a3cdac2c547e817c4	Symbolu：名称胶囊从右侧伸出，尾部不可见	范围内-文字字形裁切	宽度约束与空间竞争	树可见越界(orig!=bounds)	否	增加可达路径(Scroll/横滑)
+D24	知乎++	https://github.com/zhuoyi233/zhihu-plus-plus-HMOS/pull/3	知乎++：123票数Text右端322超过自身Button右端240，进入向下按钮	范围内-文字字形裁切	宽度约束与空间竞争	无图树证据	否	给更多空间/改尺寸分配
+D25	Aigis元服务	https://github.com/iamhyc/Aigis/commit/dad39f4182791497b46e6f56dbf7a658292b0825	设置行容纳不足但字形完整	范围外-仅背景/容器溢出(字形完整)	高度、行数与内容溢出	无图树证据	否	增加可达路径(Scroll/横滑)
+D26	Hotspot	https://github.com/ShanWuYinShe/hotspot/commit/2b6f96fd8681dec194e4c9a97d5d9fa3385345a6	Hotspot：文字卡正文与作者行重叠	范围外-遮挡/重叠(Occlusion)	高度、行数与内容溢出	无图树证据	否	改成省略/换行/限行策略
+D27	learnX	https://github.com/HanyuNol/learnX-harmony/commit/d4f26607922c0a53f2b9ca4ec86f2833b3354a63	设置底部入口不可见	范围外-整控件消失/推屏外	高度、行数与内容溢出	节点未导出(消失)	否	增加可达路径(Scroll/横滑)
+D28	OpenBitFun	https://github.com/openBitFun/OpenBitFun/commit/fa16a60b488ca5e45eaaa4b23111fa9ccb726192	OpenBitFun：长草稿仅见四行，尾部OMEGA不可见且无省略号，已收键盘。	范围外-过早省略(Ellipsis)	高度、行数与内容溢出	树无越界(orig==bounds)	否	增加可达路径(Scroll/横滑)
+D29	Ordo	https://github.com/hanser-yinlang/ordo/commit/56cb9a9c5563a57fda8a55a8100f5a9b719cc3bf	Ordo：设置面板底边2487px，切换完成2504–2563、删除2653–2712画到面板外	范围内-文字字形裁切	高度、行数与内容溢出	树无越界(orig==bounds)	否	增加可达路径(Scroll/横滑)
+D30	Site Mark	https://github.com/WikG1018/site-mark/commit/9dee3e21ffa779c56a4f4c06b2df74e0d596daa6	Site Mark：项目名仅见长名、摄影者仅见单位，长字段尾部硬截无省略号，树保留全文。	范围外-过早省略(Ellipsis)	高度、行数与内容溢出	树无越界(orig==bounds)	否	增加可达路径(Scroll/横滑)
+D31	数字黄河	https://github.com/changrongqi/Digital-Yellow-River/commit/159c78e18a44845c33b383c820cff707d733c432	Canvas标签过早省略	范围外-过早省略(Ellipsis)	过早省略与展示策略	无图树证据	否	增加可达路径(Scroll/横滑)
+D32	真太阳时	https://github.com/hanfuqishe/truesolartime/commit/8d9028b545c55c04cc5b3475cd6640ed5637f149	真太阳时：地名过早省略	范围外-过早省略(Ellipsis)	过早省略与展示策略	树无越界(orig==bounds)	否	改成省略/换行/限行策略
+D33	Petrelgram	https://github.com/miramira8295/Petrelgram/issues/246	身份标签过早省略	范围外-过早省略(Ellipsis)	过早省略与展示策略	树无越界(orig==bounds)	否	增加可达路径(Scroll/横滑)
+D34	Hotspot	https://github.com/ShanWuYinShe/hotspot/commit/be8002e6faf1596c3a23a564c2a6f9f892408cec	Hotspot：通知说明提前省略	范围外-过早省略(Ellipsis)	过早省略与展示策略	树无越界(orig==bounds)	否	改成省略/换行/限行策略
+D35	PixelStudio	https://github.com/ddabb/PixelStudio/commit/663eec0d4cdfaa926cd4aefd0751686a2d7b8cfe	PixelStudio：128/192/256选项仅剩省略号，树仍标全文	范围外-过早省略(Ellipsis)	过早省略与展示策略	树无越界(orig==bounds)	否	增加可达路径(Scroll/横滑)
+D36	xbot	https://github.com/Chronostasys/xbot-harmony/commit/e1bddac389b2e21f2c66315e5c4f2c92dbbe2016	xbot：Ctrl-C为Ct…、Home为H…、PgUp/PgDn为Pg…	范围外-过早省略(Ellipsis)	过早省略与展示策略	树无越界(orig==bounds)	否	增加可达路径(Scroll/横滑)
+D37	MovieClaw	https://github.com/movieclaw/MovieClaw/pull/1165	库顶栏压住默认徽标	范围外-遮挡/重叠(Occlusion)	遮挡与系统区域避让	树无越界(orig==bounds)	否	增加可达路径(Scroll/横滑)
+D38	Ordo	https://github.com/hanser-yinlang/ordo/commit/b0cdf21b688bb28b5e83f3711c1b6642ae9d7a73	Ordo：邮箱标签与虚构邮箱开头叠在同一位置，未浮到正文上方	范围外-遮挡/重叠(Occlusion)	遮挡与系统区域避让	无图树证据	否	增加可达路径(Scroll/横滑)
+D39	知乎++	https://github.com/zhuoyi233/zhihu-plus-plus-HMOS/pull/18	知乎++：展开后底部收起按钮背景盖住末行右侧字形	范围外-遮挡/重叠(Occlusion)	遮挡与系统区域避让	树无越界(orig==bounds)	否	增加可达路径(Scroll/横滑)
+D40	知乎++	https://github.com/zhuoyi233/zhihu-plus-plus-HMOS/pull/37	知乎++：错误横幅与状态栏时间/信号/电量重叠	范围外-遮挡/重叠(Occlusion)	遮挡与系统区域避让	节点未导出(消失)	否	调整位置避让(安全区/键盘/浮层)
+D41	知乎++	https://github.com/zhuoyi233/zhihu-plus-plus-HMOS/issues/128	知乎++：键盘从y1716覆盖下部，原协议行y1806–1916及登录按钮y1963–2098不可见且该态树未导出其ID	范围外-遮挡/重叠(Occlusion)	遮挡与系统区域避让	节点未导出(消失)	否	增加可达路径(Scroll/横滑)
+D42	贴吧轻量版	https://github.com/137458/tieba-lite-harmony/commit/ce74fb90f8eef5052852f931ef614d139715bcd9	贴吧轻量版：更多图标不可见，树有可点击Image	范围外-非文字(图片/图标/公式)	图标内部空间	树无越界(orig==bounds)	否	给更多空间/改尺寸分配
+R01	DSH鸿蒙伴侣	https://github.com/westanke/dsh-companion/issues/9	表格初态裁切可横滑恢复	范围外-可恢复正常交互	横向滚动	无图树证据	是	给更多空间/改尺寸分配
+R02	DSH Remote	https://github.com/liguobao/ds-harness-remote/commit/01f8cfaefc0d18949353bc3e954271929219f4b9	DSH Remote：主机名可长按查看全文	范围外-可恢复正常交互	长按弹窗	树无越界(orig==bounds)	是	改成省略/换行/限行策略
+R03	武科大助手	https://github.com/gqy114/WUST-Helper-Harmony/pull/52	武科大助手：初态排序项几乎全裁，取消/确定不可见	范围外-可恢复正常交互	纵向滚动	树可见越界(orig!=bounds)	是	给更多空间/改尺寸分配
+R04	xbot	https://github.com/Chronostasys/xbot-harmony/commit/e22dcd2ba8f43e308f1f31967cd637bd1f11937f	xbot：初态←→/-不可见，末端部分按钮背景被裁	范围外-可恢复正常交互	横向滚动	树可见越界(orig!=bounds)	是	给更多空间/改尺寸分配
+R05	XiaoQ	https://github.com/raoshuicai/XiaoQ/commit/3d377d4d69fa96297d157fbfe47a9808773799ce	XiaoQ：键盘y1716，加号/发送箭头原y1669–1777，仅顶47px可见、底61px被盖	范围外-可恢复正常交互	收起键盘	树无越界(orig==bounds)	是	调整位置避让(安全区/键盘/浮层)

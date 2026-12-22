@@ -1,6 +1,6 @@
 # Section 3 实证研究漏斗、真实开源 GitHub Commit 卡片与算子映射（学长执笔直接复用）
 
-> **核心用途（Iter-2 唯一实证口径）**：本文件将 **47 例开源鸿蒙真实 GitHub Commit（`q7_47_coded_1220.json`）→ 16 条严格文字字形裁切缺陷** 锁定为 Section 3 的**唯一主实证语料**；`125` 条商业问题单仅作脱敏工业界背景动机，不再与开源实证或受控基准混报；早期草稿中未建立逐例映射的 `108/18`、`5/18`、`14/16` 及 `45.1%` 重加权已在总账 [paper_numbers_iter2.tsv](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/学长执笔写作总包/paper_numbers_iter2.tsv) 置为 **`HOLD`** 并从正文草稿撤出。
+> **核心用途（Iter-3 唯一实证口径）**：本文件将 **47 例开源鸿蒙真实 GitHub Commit（完整 47 条结构化编码表已导出至 [empirical_47_commits_iter3.tsv](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/学长执笔写作总包/empirical_47_commits_iter3.tsv)）→ 16 条严格文字字形裁切缺陷** 锁定为 Section 3 的**唯一主实证语料**；`125` 条商业问题单仅作脱敏工业界背景动机，不再与开源实证或受控基准混报；早期草稿中未建立逐例映射的 `108/18`、`5/18`、`14/16` 及 `45.1%` 重加权已在总账 [paper_numbers_iter3.tsv](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/学长执笔写作总包/paper_numbers_iter3.tsv) 置为 **`HOLD`** 并从正文草稿撤出。
 
 ---
 
@@ -32,7 +32,7 @@
 > **Empirical Grounding in Open-Source HarmonyOS Commits (§3).**
 > To ground our problem formulation and benchmark operators in real developer practice, we manually inspected **47** public HarmonyOS UI clipping commits/PRs across open-source GitHub repositories. Filtering out 31 boundary cases (9 premature ellipses, 6 widget occlusions, 5 off-screen widgets, 5 recoverable scroll states, 3 non-text assets, and 3 background-only overflows) yields **16** strictly in-scope text glyph-clipping defects. Two findings directly motivate our executable benchmark design:
 > 1. **Adding Scroll Reachability Is the Dominant Fix (10/16 = 62.5%; 28/47 across the full corpus):** Rather than shrinking font sizes or deleting text, developers most frequently resolve clipping by wrapping overflowing rows/panels in a `Scroll` container (e.g., *NeriPlayer*, *Ordo*, *Linys Browser*, *Symbolu*). This directly motivates evaluating whether initially clipped text becomes reachable via bounded scrolling rather than relying solely on single-frame static screenshots. *(Writing caveat: claiming that a specific post-fix initial frame still clips requires verifying its post-fix runtime screenshot, rather than inferring solely from the `Scroll` diff.)*
-> 2. **Tree-Invisible Clipping Occurs in Practice (5/16 = 31.3%):** Five of the 16 in-scope real-world text clipping bugs exhibit `origBounds == bounds` in their inspected layout trees (e.g., *NeriPlayer*, *Ordo*, *Zhihu++*, *WUST-Helper*; remaining 11: 8 geometric overflow, 1 unexported node, 2 without tree evidence). This `5/16` figure documents observed tree-invisible proportion within this curated corpus rather than market-wide prevalence, and confirms that zero-overflow clipping occurs in real open-source apps.
+> 2. **Observed Zero-Overflow Cases in Practice (5/16):** Five of the 16 in-scope real-world text clipping bugs were observed with `origBounds == bounds` in their inspected layout trees (e.g., *NeriPlayer*, *Ordo*, *Zhihu++*, *WUST-Helper*; among the remaining 11, 8 exhibit geometric overflow, 1 has an unexported node, and 2 lack runtime tree evidence). We report `5/16` strictly as the observed zero-overflow count in this curated corpus rather than a complete tree-invisibility rate or market-wide prevalence.
 
 ---
 

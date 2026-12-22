@@ -1,6 +1,6 @@
 # Section 5 定性误差分析：四大旗舰真实错判原话库与配图精写稿（学长执笔直接复用）
 
-> **严谨与坐标系声明（Iter-2 核验）**：以下全部引文均 100% 逐字提取自已保存的模型对外 JSON `reason` 输出（存档于 `coauthor_extracted_materials_1222.json` 与 `ablation_e1_glyph_zoom_1222.json`），零编造、零补写私有思维链，每一条均可按 `target_id` 回溯原始日志与真机截帧。**坐标系说明**：静态基准（`S1`/`S3`）引文来自 `1224 × 2776` px 模拟器采集（故出现 `x=1224`、`y=2682`），物理真机（`R0`/`R1`/`Q5`）引文来自 Huawei Mate X5 折叠直屏态 `1080 × 2504` px（故出现 `x=1080`）。另注意：模型 `reason` 仅说明其在解释中援引了 `scrollable=true`，不单独等同于内部因果归因；单次手势 0 像素变化仅说明该次手势未观测到位移。
+> **严谨与坐标系声明（Iter-3 核验）**：以下全部引文均 100% 逐字提取自已保存的模型对外 JSON `reason` 输出（存档于 `coauthor_extracted_materials_1222.json` 与 `ablation_e1_glyph_zoom_1222.json`），零编造、零补写私有思维链；含 `...` 处均为对同一条完整 JSON `reason` 的逐字节选（非拼凑）。**坐标系与输入变换说明**：静态基准（`S1`/`S3` 及 E1 4× 放大）引文来自 `1224 × 2776` px 模拟器采集（故出现 `x=1224`、`y=2682`），物理真机（`R0`/`R1`/`Q5`）引文来自 Huawei Mate X5 折叠直屏态 `1080 × 2504` px（故出现 `x=1080`）；同一 `target_id` 在跨设备或跨放大倍数对比时，其像素输入存在设备/缩放变换差异，已在图注中显式标注。另注意：模型 `reason` 仅说明其在解释中援引了 `scrollable=true`，不单独等同于内部因果归因；单次手势 0 像素变化仅说明该次手势未观测到位移。
 
 ---
 
@@ -65,7 +65,15 @@
 
 ---
 
-## 二、3 张出版级矢量图的 LaTeX `\caption{}` 与正文精写段（直接复制粘贴）
+## 二、4 张出版级矢量图的 LaTeX `\caption{}` 与正文精写段（直接复制粘贴）
+
+### Fig. 1（放 §1 引言 Teaser，100% 开源可公开）：[Fig1_Counterfactual_Teaser_v1.pdf](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/vector_plates/Fig1_Counterfactual_Teaser_v1.pdf)
+- **LaTeX Caption**：
+  ```latex
+  \caption{Pixel-identical counterfactual pair (\texttt{P12}, open-source \textit{vela}, ``Network: off''; decoded initial RGB SHA-256 identical, $\text{MAE}{=}0.0$, see \texttt{counterfactual\_pairs\_iter3.tsv}).
+  (a)~Both variants present the exact same initial screenshot and the same Layer-3 attribute \texttt{scrollable="true"}, capping any deterministic vision-only detector ($S_1$) at 0/16 pairwise discrimination across our 16 pixel-identical pairs (measured $S_1$: 0--2/16).
+  (b)~Under bounded physical Mate~X5 swiping, the recoverable control reveals the complete label, whereas the insufficient-scroll-budget variant exhausts its 204\,px scroll budget and leaves the trailing ``f'' clipped.}
+  ```
 
 ### Fig. 2（放 §2.1 背景机制）：[Fig2_ThreeLayer_BlindSpots_v2.pdf](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/vector_plates/Fig2_ThreeLayer_BlindSpots_v2.pdf)
 - **LaTeX Caption**：
@@ -80,7 +88,7 @@
   ```latex
   \caption{Qualitative error analysis of high-information static baselines across three failure modes (\S\ref{sec:eval-static}).
   (a)~\textbf{Scroll-budget collapse} (\textit{vela}): \textsc{Qwen4-Max} and \textsc{Opus-5} cite \texttt{scrollable="true"} in their explanations even though exhausting the 204\,px scroll budget on Mate~X5 leaves ``Network: off'' clipped.
-  (b)~\textbf{Paint-level 0-action glyph misses} (\textit{accounting}, ``\begin{CJK*}{UTF8}{gbsn}统计\end{CJK*}''): all three live agents miss sheared bottom strokes on 1$\times$ Mate~X5 crops when \texttt{origBounds == bounds}, whereas \textsc{Gemini-4} (1$\times$) and magnified \textsc{GPT-6.2} (4$\times$ on the same target) detect them.
+  (b)~\textbf{Paint-level 0-action glyph misses} (\textit{accounting}, target \texttt{e53276c2...}, ``Tongji''): all three live agents miss sheared bottom strokes on 1$\times$ Mate~X5 crops ($1080{\times}2504$) when \texttt{origBounds == bounds}, whereas \textsc{Gemini-4} (1$\times$ Mate~X5) and magnified \textsc{GPT-6.2} (4$\times$ E1 crop, $1224{\times}2776$, same target) detect them.
   (c)~\textbf{Disabled scroll \& marquee}: static models miss \texttt{enableScrollInteraction(false)} (\textit{dailynews}) and cannot verify unexported \texttt{Marquee()} playback state without temporal observation.}
   ```
 
@@ -89,5 +97,5 @@
   ```latex
   \caption{Dynamic verification on physical Huawei Mate~X5 ($n{=}37$, 27 positives + 10 negatives; \S\ref{sec:eval-live}).
   (a)~On \textit{pdftool}, outer-list scrolling fools fixed-box pixel differencing (\texttt{fixed\_diff}=0.325), whereas active live agents observe zero inner displacement.
-  (b)~Matched performance across four flagship families: adding passive swipe frames ($R_0{\to}R_1$) lifts \textsc{GPT-6.2} ($+22.2$\,pp, $p{=}.0039$), \textsc{Gemini-4} ($+17.0$\,pp, $p{=}.0215$), and \textsc{Opus-5} ($+25.0$\,pp, $p{=}.0703$), while leaving \textsc{Qwen4-Max} slightly lower ($-1.5$\,pp, $p{=}1.0$). Under the active live-agent configuration ($Q_5$, up to 10 actions with closed-loop feedback), \textsc{Qwen4-Max} reaches 80.0\% ($S_3\text{-noClip}{\to}Q_5$: $p{=}.0391$; $R_1{\to}Q_5$: $p{=}.2188$) and \textsc{Opus-5} reaches 68.3\% ($R_0{\to}Q_5$: $p{=}.0034$). All three live agents observe 0/10 FP (95\% upper bound 30.8\%), and 25/26 (96.2\%) residual miss events involve zero agent actions.}
+  (b)~Matched performance across four flagship families: adding passive swipe frames ($R_0{\to}R_1$) lifts \textsc{GPT-6.2} ($+22.2$\,pp, $p{=}.0039$), \textsc{Gemini-4} ($+17.0$\,pp, $p{=}.0215$), and \textsc{Opus-5} ($+25.0$\,pp, $p{=}.0703$), while leaving \textsc{Qwen4-Max} slightly lower ($-1.5$\,pp, $p{=}1.0$). Under the active live-agent configuration ($Q_5$, up to 10 actions with closed-loop feedback), \textsc{Qwen4-Max} reaches 80.0\% ($S_3\text{-noClip}{\to}Q_5$: $p{=}.0391$; $R_1{\to}Q_5$: $p{=}.2188$) and \textsc{Opus-5} reaches 68.3\% ($R_0{\to}Q_5$: $p{=}.0034$). All three live agents observe 0/10 FP (two-sided 95\% Clopper--Pearson FPR upper endpoint 30.8\%; one-sided 25.9\%), and 25/26 (96.2\%) residual miss events involve zero agent actions. Exact McNemar $p$-values test paired per-target correctness flips (exploratory).}
   ```
