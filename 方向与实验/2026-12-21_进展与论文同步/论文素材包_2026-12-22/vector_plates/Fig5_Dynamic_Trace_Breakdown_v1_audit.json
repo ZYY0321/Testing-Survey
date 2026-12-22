@@ -1,0 +1,56 @@
+{
+  "rootSize": [
+    1120,
+    530
+  ],
+  "expectedSize": [
+    1120,
+    530
+  ],
+  "minFontPx": 9.5,
+  "subFloorFonts": [
+    {
+      "text": "Swipe Up",
+      "fontSizePx": 9.5
+    }
+  ],
+  "overflowCount": 0,
+  "overflowItems": [],
+  "collisionCount": 4,
+  "collisions": [
+    {
+      "a": "ReFLAIR Fixed-Box:",
+      "b": "✗ False Refutation!",
+      "overlapPx": [
+        101,
+        12
+      ]
+    },
+    {
+      "a": "Q6 Node-Tracking (Diagnostic):",
+      "b": "4/10 semantic FPs",
+      "overlapPx": [
+        195,
+        13
+      ]
+    },
+    {
+      "a": "Invariant 1 (Reachability Solved):",
+      "b": "7/7 (100%)",
+      "overlapPx": [
+        174,
+        13
+      ]
+    },
+    {
+      "a": "7/7 (100%)",
+      "b": "1/1",
+      "overlapPx": [
+        17,
+        13
+      ]
+    }
+  ],
+  "clipIssues": [],
+  "pass": false
+}

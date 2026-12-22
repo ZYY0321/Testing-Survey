@@ -1,0 +1,100 @@
+{
+  "rootSize": [
+    1080,
+    560
+  ],
+  "expectedSize": [
+    1080,
+    560
+  ],
+  "minFontPx": 9.8,
+  "subFloorFonts": [
+    {
+      "text": "",
+      "fontSizePx": 10.3
+    },
+    {
+      "text": "",
+      "fontSizePx": 10.3
+    },
+    {
+      "text": "",
+      "fontSizePx": 10.3
+    },
+    {
+      "text": "",
+      "fontSizePx": 10
+    },
+    {
+      "text": "",
+      "fontSizePx": 9.8
+    },
+    {
+      "text": "",
+      "fontSizePx": 10
+    },
+    {
+      "text": "",
+      "fontSizePx": 10
+    },
+    {
+      "text": "",
+      "fontSizePx": 10.2
+    },
+    {
+      "text": "",
+      "fontSizePx": 10.2
+    },
+    {
+      "text": "",
+      "fontSizePx": 10.2
+    },
+    {
+      "text": "",
+      "fontSizePx": 10.2
+    },
+    {
+      "text": "",
+      "fontSizePx": 10.2
+    },
+    {
+      "text": "Glyph Ascent",
+      "fontSizePx": 9.8
+    }
+  ],
+  "overflowCount": 2,
+  "overflowItems": [
+    {
+      "cls": "panel",
+      "text": "(b) Gap 2: Paint-Level Self-Clipping (or",
+      "box": [
+        562,
+        49,
+        1094,
+        546
+      ],
+      "canvas": [
+        1080,
+        560
+      ]
+    },
+    {
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": [
+        891,
+        176,
+        1088,
+        187
+      ],
+      "canvas": [
+        1080,
+        560
+      ]
+    }
+  ],
+  "collisionCount": 0,
+  "collisions": [],
+  "clipIssues": [],
+  "pass": false
+}
