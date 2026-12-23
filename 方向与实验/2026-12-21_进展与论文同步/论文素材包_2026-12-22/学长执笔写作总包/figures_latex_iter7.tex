@@ -1,8 +1,7 @@
-% ISSTA 2027 Publication-Grade Figure Environments (Iter 7)
+% ISSTA 2027 Publication-Grade Figure Environments (Iter 8 Final Signoff)
 % Copy-paste ready ACM two-column figure* blocks pointing to the 5 DOM-audited,
 % 100% open-source vector PDFs in ../vector_plates/ (plus optional Fig_E2 lift chart).
-% Every caption is calibrated against the 5 submission redlines (exact denominators,
-% dual-bound ArkUI scope, 16/16 MAE=0.0, n=37 live hardware scope).
+% Every caption is calibrated against the 5 submission redlines and Iter-8 3-model audit.
 
 % -------------------------------------------------------------------------
 % Figure 1: Counterfactual Teaser (Section 1 / Page 1)
@@ -11,10 +10,10 @@
   \centering
   \includegraphics[width=\textwidth]{../vector_plates/Fig1_Counterfactual_Teaser_v1.pdf}
   \caption{Pixel-identical static screens diverge under bounded interaction (Pair~P12, open-source \texttt{vela}).
-  \textbf{(a)} Both compiled variants share an identical initial frame $S_0$ ($\text{MAE}=0.0$; identical decoded RGB SHA-256) with \texttt{"Network: off"} cut at the right viewport edge ($x=1080$) inside an ancestor \texttt{Scroll} exporting \texttt{scrollable="true"} without remaining scroll budget.
+  \textbf{(a)} Both compiled variants share an identical initial frame $S_0$ ($\text{MAE}=0.0$; identical decoded RGB SHA-256) with \texttt{"Network: off"} cut at the right viewport edge ($x=1080$) inside an ancestor \texttt{Scroll} whose Layer~3 tree exports \texttt{scrollable="true"} without exporting remaining scroll budget.
   \textbf{(b1)} After one swipe on a physical Huawei Mate~X5, the healthy control reveals the full button intact (\texttt{not\_truncation}).
   \textbf{(b2)} The budget-exhausted variant hits its 204\,px scroll ceiling while leaving 63\,px (\texttt{"f"}) off-screen (\texttt{truncation}).
-  Across all 16 pixel-identical pairs, deterministic vision-only methods have a $0/16$ separation ceiling (measured $0$--$2/16$).}
+  Across all 16 pixel-identical pairs, deterministic vision-only classifiers receiving identical initial frames have a $0/16$ pairwise separation ceiling by construction, whereas stochastic MLLM runs achieve only $0$--$2/16$ via sampling noise.}
   \label{fig:teaser-counterfactual}
 \end{figure*}
 
@@ -62,7 +61,7 @@
   \centering
   \includegraphics[width=\textwidth]{../vector_plates/Fig5_Dynamic_Trace_Breakdown_v3.pdf}
   \caption{Physical Huawei Mate~X5 live evaluation breakdown ($n=37$ held-out targets: 27 positives, 10 negatives).
-  Comparing static initial observation ($S_3\text{-noClip}$), passive post-swipe visual replay ($E_2$, same prompt), active autonomous agents ($Q_5$), and ReFLAIR-style scripted swipe baselines ($Q_6$) shows that post-swipe frames lift three of four flagship families (GPT-6.2 $69.8\% \rightarrow 92.0\%$, Gemini-4 $79.2\% \rightarrow 96.2\%$, Claude Opus-5 $25.0\% \rightarrow 50.0\%$), active device probing further lifts Qwen4-Max ($68.3\% \rightarrow 80.0\%$) and Claude Opus-5 ($50.0\% \rightarrow 68.3\%$), and 25 of 26 residual active-agent misses occur with zero actions on paint-level height-clipped glyphs.}
+  Comparing static initial observation ($S_3\text{-noClip}$), passive post-swipe visual replay ($E_2$, sharing base prompt \texttt{PROMPT\_S3} plus a 4-line runtime-frame addendum), active autonomous agents ($Q_5$), and ReFLAIR-style scripted swipe baselines ($Q_6$) shows that post-swipe frames lift F1 for three of four flagship families (GPT-6.2 F1 $69.8\% \rightarrow 92.0\%$, Gemini-4 F1 $79.2\% \rightarrow 96.2\%$, Claude Opus-5 F1 $25.0\% \rightarrow 50.0\%$), active device probing further lifts Qwen4-Max (F1 $68.3\% \rightarrow 80.0\%$) and Claude Opus-5 (F1 $50.0\% \rightarrow 68.3\%$), and 25 of 26 pooled residual active-agent misses across GPT-6.2 ($4/4$), Qwen4-Max ($9/9$), and Claude Opus-5 ($12/13$) occur with zero actions on paint-level height-clipped glyphs.}
   \label{fig:dynamic-breakdown}
 \end{figure*}
 
@@ -72,6 +71,6 @@
 % \begin{figure}[t]
 %   \centering
 %   \includegraphics[width=\columnwidth]{../Fig_E2_FourFamily_Evidence_Lift.pdf}
-%   \caption{Controlled passive replay evidence lift ($E_2$) across four flagship MLLM families on the 37 physical Mate~X5 targets (holding model, prompt, and sanitized tree fixed).}
+%   \caption{Passive replay evidence lift ($E_2$, F1) across four flagship MLLM families on the 37 physical Mate~X5 targets (holding model, sanitized tree, and base prompt \texttt{PROMPT\_S3} fixed while adding a 4-line runtime-frame addendum).}
 %   \label{fig:e2-lift}
 % \end{figure}

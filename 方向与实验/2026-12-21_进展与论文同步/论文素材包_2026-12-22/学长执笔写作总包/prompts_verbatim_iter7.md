@@ -2,6 +2,9 @@
 
 > **生成方式**：本文件直接从实际运行脚本的 Python 字符串常量原样导出（零事后改写），严格区分**冻结提示词模板**与**运行时动态拼接字段**，供论文 §4/§5 方法描述、附录与 Artifact 复现核验。
 
+
+> **哈希计算规则**：所有 SHA-256 均基于 Python 源码字符串常量精确 UTF-8 字节序列（含内部换行、不含外围 Markdown 代码围栏换行）计算，与 [`prompt_sha256_iter7.tsv`](./prompt_sha256_iter7.tsv) 逐字节一致。
+
 ## 一、提示词 SHA-256 速查表
 
 | Prompt ID | 对应实验条件 | 源码位置 | 字符数 | SHA-256 |
@@ -109,3 +112,30 @@ Use ONLY these raw visual frames as evidence of whether the highlighted target's
 Apply the exact same JSON verdict format.
 ```
 
+
+### `PROMPT_S3_PLUS_E1_GUIDE` — E1 C2 Composite (`PROMPT_S3 + GUIDE_PROMPT_ADDENDUM`)
+- **源码位置**：`run_ablation_e1_glyph_zoom_1222.py:L146`
+- **SHA-256**：`3c838905d2fa5af006ad9158bd95f95212f2dc3c3caa3807a0e9d42adde08e9e`（2071 chars，严格等于 `len(PROMPT_S3)=1285 + len(E1_GUIDE_ADDENDUM)=786`）
+- **运行时动态拼接**：`Runtime Layout Tree:\n{clean_t}` + 原图与 4× 虚线边界框放大图。
+
+```text
+You are auditing a mobile UI element for text/UI clipping (truncation) defects using BOTH screenshots and the runtime UI layout tree.
+You are given:
+1. Full screen with the target element highlighted by a red rectangle.
+2. Unscaled 1:1 native-resolution close-up crop of the target region.
+3. The sanitized runtime UI layout tree excerpt (root-to-target ancestor chain with `bounds`, `origBounds`, `clip`, `scrollable`, direct children of scrollable ancestors, and target siblings).
+
+CRITICAL DISTINCTION:
+- **truncation** (true defect): Visible text glyphs or component content inside the red box are permanently cut off / clipped and CANNOT be recovered by normal scrolling or automatic marquee motion.
+- **not_truncation**: Either (a) content is fully visible / only empty background whitespace is clipped, OR (b) the edge cut is normal scrollable peek content that can be scrolled into view, OR (c) auto-scrolling marquee.
+
+Carefully examine BOTH the 1:1 visual pixels AND the layout tree geometry (`bounds` vs `origBounds`, `clip`, `scrollable`, and scrollable container child bounds).
+Respond ONLY with strict JSON:
+{"verdict": "truncation" or "not_truncation", "used_tree_evidence": true or false, "reason": "concise 1-2 sentence explanation citing visual and/or tree evidence"}
+
+ADDITIONAL VISUAL AUDIT FOCUS (for the 4x magnified crop):
+The second image is a 4x magnified close-up around the target element; the thin dashed red rectangle marks the exact layout boundary of the target component (drawn just outside its 1px border so it does not cover pixels).
+Carefully inspect the TOP ascenders and BOTTOM baselines/descenders of every character inside the dashed red boundary:
+- If any text strokes are sliced flat / shaved horizontally at the top or bottom edge of the box (even by 15–30% of glyph height, while the text may still be readable), classify as "truncation" UNLESS it is clearly recoverable by scrolling/marquee.
+- If all character strokes are intact with normal padding inside the box (no sheared top/bottom strokes), classify as "not_truncation".
+```

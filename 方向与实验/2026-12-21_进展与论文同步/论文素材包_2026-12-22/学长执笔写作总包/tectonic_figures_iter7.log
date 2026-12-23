@@ -1,6 +1,82 @@
 note: Running TeX ...
 warning: accessing absolute path `/System/Library/AssetsV2/com_apple_MobileAsset_Font8/86ba2c91f017a3749571a82f2c6d890ac7ffb2fb.asset/AssetData/PingFang.ttc`; build may not be reproducible in other environments
-note: Rerunning TeX because "_tmp_figures_preview.aux" changed ...
+note: Running BibTeX on _tmp_iter8_full_verify.aux ...
+note: downloading SHA256SUM
+note: downloading plain.bst
+note: Rerunning TeX because bibtex was run ...
+warning: _tmp_iter8_full_verify.bbl:11: Underfull \hbox (badness 10000) in paragraph at lines 4--11
+warning: _tmp_iter8_full_verify.bbl:11: Underfull \hbox (badness 10000) in paragraph at lines 4--11
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 5119) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:60: Underfull \hbox (badness 1253) in paragraph at lines 52--60
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 1502) in paragraph at lines 98--105
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 1132) in paragraph at lines 98--105
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 3623) in paragraph at lines 98--105
+warning: internal consistency problem when checking if _tmp_iter8_full_verify.bbl changed
+note: Rerunning TeX because "_tmp_iter8_full_verify.bbl" changed ...
+warning: _tmp_iter8_full_verify.bbl:11: Underfull \hbox (badness 10000) in paragraph at lines 4--11
+warning: _tmp_iter8_full_verify.bbl:11: Underfull \hbox (badness 10000) in paragraph at lines 4--11
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 5119) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:60: Underfull \hbox (badness 1253) in paragraph at lines 52--60
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 1502) in paragraph at lines 98--105
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 1132) in paragraph at lines 98--105
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 3623) in paragraph at lines 98--105
+warning: internal consistency problem when checking if _tmp_iter8_full_verify.bbl changed
+note: Rerunning TeX because "_tmp_iter8_full_verify.bbl" changed ...
+warning: _tmp_iter8_full_verify.bbl:11: Underfull \hbox (badness 10000) in paragraph at lines 4--11
+warning: _tmp_iter8_full_verify.bbl:11: Underfull \hbox (badness 10000) in paragraph at lines 4--11
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 5119) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:60: Underfull \hbox (badness 1253) in paragraph at lines 52--60
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 1502) in paragraph at lines 98--105
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 1132) in paragraph at lines 98--105
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 3623) in paragraph at lines 98--105
+warning: internal consistency problem when checking if _tmp_iter8_full_verify.bbl changed
+note: Rerunning TeX because "_tmp_iter8_full_verify.bbl" changed ...
+warning: _tmp_iter8_full_verify.bbl:11: Underfull \hbox (badness 10000) in paragraph at lines 4--11
+warning: _tmp_iter8_full_verify.bbl:11: Underfull \hbox (badness 10000) in paragraph at lines 4--11
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 5119) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:60: Underfull \hbox (badness 1253) in paragraph at lines 52--60
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 1502) in paragraph at lines 98--105
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 1132) in paragraph at lines 98--105
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 3623) in paragraph at lines 98--105
+warning: internal consistency problem when checking if _tmp_iter8_full_verify.bbl changed
+note: Rerunning TeX because "_tmp_iter8_full_verify.bbl" changed ...
+warning: _tmp_iter8_full_verify.bbl:11: Underfull \hbox (badness 10000) in paragraph at lines 4--11
+warning: _tmp_iter8_full_verify.bbl:11: Underfull \hbox (badness 10000) in paragraph at lines 4--11
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 5119) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:60: Underfull \hbox (badness 1253) in paragraph at lines 52--60
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 1502) in paragraph at lines 98--105
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 1132) in paragraph at lines 98--105
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 3623) in paragraph at lines 98--105
+warning: internal consistency problem when checking if _tmp_iter8_full_verify.bbl changed
+note: Rerunning TeX because "_tmp_iter8_full_verify.bbl" changed ...
+warning: _tmp_iter8_full_verify.bbl:11: Underfull \hbox (badness 10000) in paragraph at lines 4--11
+warning: _tmp_iter8_full_verify.bbl:11: Underfull \hbox (badness 10000) in paragraph at lines 4--11
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 5119) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:27: Underfull \hbox (badness 10000) in paragraph at lines 21--27
+warning: _tmp_iter8_full_verify.bbl:60: Underfull \hbox (badness 1253) in paragraph at lines 52--60
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 1502) in paragraph at lines 98--105
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 1132) in paragraph at lines 98--105
+warning: _tmp_iter8_full_verify.bbl:105: Underfull \hbox (badness 3623) in paragraph at lines 98--105
+warning: internal consistency problem when checking if _tmp_iter8_full_verify.bbl changed
+warning: TeX rerun seems needed, but stopping at 6 passes
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
 note: Running xdvipdfmx ...
-note: Writing `_tmp_figures_preview.pdf` (1.05 MiB)
-note: Skipped writing 1 intermediate files (use --keep-intermediates to keep them)
+note: Writing `_tmp_iter8_full_verify.pdf` (1.07 MiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
