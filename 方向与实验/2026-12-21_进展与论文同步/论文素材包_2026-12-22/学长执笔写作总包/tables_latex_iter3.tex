@@ -36,7 +36,7 @@ N4. Healthy baseline controls & Unmodified & \texttt{normal\_baseline} (unmutate
 \cmidrule(lr){1-6}
 \textbf{Negatives Subtotal} & \textbf{74 Unmod. + 85 Ctrl.} & \textbf{55 native single pages + 19 healthy controls + 85 recoverable} & \textbf{159} & \textbf{92} & \textbf{64} \\
 \midrule
-\textbf{Total Benchmark} & \textbf{119 OS Apps} & \textit{Containment: $N{=}393 \supset n{=}134\text{ (45 apps)} \supset n{=}37\text{ (live)} \supset n{=}32$} & \textbf{393} & \textbf{119} & \textbf{134} \\
+\textbf{Total Benchmark} & \textbf{119 OS Apps} & \textit{Containment: $\mathcal{D}_{\text{all}}\,(393) \supset \mathcal{D}_{\text{held-out}}\,(134) \supset \mathcal{D}_{\text{live37}}\,(37) \supset \mathcal{D}_{\text{live32}}\,(32)$} & \textbf{393} & \textbf{119} & \textbf{134} \\
 \bottomrule
 \end{tabular}%
 }
@@ -183,3 +183,30 @@ mixed-page \texttt{paint-top}$^{\ddagger}$ & 2 & 0 / 2 & 0 / 2 & \texttt{origBou
 $^{\ddagger}$Two positive targets located on \texttt{marquee-recovery} mixed pages whose box-level ground truth is top paint-level clipping (\texttt{origBounds == bounds}).
 \end{minipage}
 \end{table}
+
+
+% ----------------------------------------------------------------------------
+% TABLE 5: Cross-Framework UI Tree Export Audit (API Docs vs. Mate X5 Probes)
+% ----------------------------------------------------------------------------
+\begin{table*}[t]
+\centering
+\caption{Cross-framework audit of mobile UI/accessibility tree export capabilities across four mainstream toolkits (\S\ref{sec:background}). We explicitly distinguish API/documentation inspection (Android, Flutter, React Native) from physical hardware probes (HarmonyOS ArkUI on Huawei Mate~X5).}
+\label{tab:frameworks}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+\textbf{Framework} & \textbf{Inspector / Tree} & \textbf{Evidence} & \textbf{Scroll Budget?} & \textbf{Disabled Scroll?} & \textbf{Marquee Active?} & \textbf{Zero-Overflow Paint Clip Occurs?} \\
+\midrule
+Android (Views/Compose) & \texttt{uiautomator dump} & API / docs & No (\texttt{scrollable} only) & Partial (intercepts hidden) & No (\texttt{TextView} state) & Occurs (fixed-height \texttt{TextView}) \\
+Flutter & Semantics Tree & API / docs & No (\texttt{scrollExtentMax} rare) & No (\texttt{NeverScrollable}) & No (custom animation) & Occurs (\texttt{ClipRect}/\texttt{RenderParagraph}) \\
+React Native & Native A11y Tree & API / docs & No (maps to \texttt{ScrollView}) & No (\texttt{scrollEnabled=false}) & No & Occurs (\texttt{overflow:'hidden'}) \\
+HarmonyOS ArkUI & \texttt{uitest dumpLayout} & \textbf{Mate X5 probe} & \textbf{No} (\texttt{scrollable="true"}) & \textbf{No} (\texttt{scrollable="true"}) & \textbf{No} (\texttt{Text}/\texttt{Marquee}) & \textbf{Occurs} (\texttt{height(h)+clip(true)}: \texttt{orig==bounds}) \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+HarmonyOS probes on Huawei Mate~X5 (HarmonyOS 7.0, $1080{\times}2504$) confirm: (i)~\texttt{enableScrollInteraction(false)} still exports \texttt{scrollable="true"}; (ii)~standalone \texttt{Marquee(\{start:true\})} exports \texttt{type="Marquee"} without \texttt{start}/\texttt{loop} playback state; and (iii)~\texttt{Text.height(h)} without \texttt{.clip(true)} leaves glyphs overflowing intact, whereas adding \texttt{.clip(true)} shears strokes flat with zero layout overflow (\texttt{origBounds == bounds}).
+\end{minipage}
+\end{table*}

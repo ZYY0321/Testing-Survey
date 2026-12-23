@@ -1,6 +1,6 @@
 # Section 3 实证研究漏斗、真实开源 GitHub Commit 卡片与算子映射（学长执笔直接复用）
 
-> **核心用途（Iter-3 唯一实证口径）**：本文件将 **47 例开源鸿蒙真实 GitHub Commit（完整 47 条结构化编码表已导出至 [empirical_47_commits_iter3.tsv](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/学长执笔写作总包/empirical_47_commits_iter3.tsv)）→ 16 条严格文字字形裁切缺陷** 锁定为 Section 3 的**唯一主实证语料**；`125` 条商业问题单仅作脱敏工业界背景动机，不再与开源实证或受控基准混报；早期草稿中未建立逐例映射的 `108/18`、`5/18`、`14/16` 及 `45.1%` 重加权已在总账 [paper_numbers_iter3.tsv](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/学长执笔写作总包/paper_numbers_iter3.tsv) 置为 **`HOLD`** 并从正文草稿撤出。
+> **核心用途（Iter-3 唯一实证口径）**：本文件将 **47 例开源鸿蒙真实 GitHub Commit（完整 47 条结构化编码表已导出至 [empirical_47_commits_iter3.tsv](./empirical_47_commits_iter3.tsv)）→ 16 条严格文字字形裁切缺陷** 锁定为 Section 3 的**唯一主实证语料**；`125` 条商业问题单仅作脱敏工业界背景动机，不再与开源实证或受控基准混报；早期草稿中未建立逐例映射的 `108/18`、`5/18`、`14/16` 及 `45.1%` 重加权已在总账 [paper_numbers_iter3.tsv](./paper_numbers_iter3.tsv) 置为 **`HOLD`** 并从正文草稿撤出。
 
 ---
 
@@ -36,7 +36,7 @@
 
 ---
 
-## 四、对应矢量图与 LaTeX `\caption{}`（[Fig3_Empirical_Funnel_and_Grounding_v2.pdf](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/vector_plates/Fig3_Empirical_Funnel_and_Grounding_v2.pdf)）
+## 四、对应矢量图与 LaTeX `\caption{}`（[Fig3_Empirical_Funnel_and_Grounding_v2.pdf](../vector_plates/Fig3_Empirical_Funnel_and_Grounding_v2.pdf)）
 ```latex
 \caption{Empirical grounding of our problem formulation and mutation operators in 47 public HarmonyOS GitHub commits (\S\ref{sec:empirical}).
 (a)~Filtering funnel from 47 coded UI commits to 16 strictly in-scope text glyph-clipping bugs, alongside observed developer fix strategies (62.5\% add scroll reachability) and layout-tree observability (31.3\% exhibit \texttt{origBounds == bounds}).

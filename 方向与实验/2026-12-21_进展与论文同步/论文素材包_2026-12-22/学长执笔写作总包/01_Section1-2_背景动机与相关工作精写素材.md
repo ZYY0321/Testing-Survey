@@ -18,7 +18,7 @@
 
 ## 二、Section 2.1 背景核心：移动端 UI 渲染与树导出的三层机制（Three-Layer UI Pipeline）
 
-> **直接对应配图**：[Fig2_ThreeLayer_BlindSpots_v2.pdf](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/vector_plates/Fig2_ThreeLayer_BlindSpots_v2.pdf)
+> **直接对应配图**：[Fig2_ThreeLayer_BlindSpots_v2.pdf](../vector_plates/Fig2_ThreeLayer_BlindSpots_v2.pdf)
 
 ### 英文可直接复用段落（供 Section 2.1）
 > **Why Exported UI Trees Miss Text Clipping: A Three-Layer Perspective.**

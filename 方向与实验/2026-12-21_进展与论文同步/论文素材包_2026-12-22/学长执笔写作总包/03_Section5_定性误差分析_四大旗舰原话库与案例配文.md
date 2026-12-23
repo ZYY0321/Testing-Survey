@@ -67,7 +67,7 @@
 
 ## 二、4 张出版级矢量图的 LaTeX `\caption{}` 与正文精写段（直接复制粘贴）
 
-### Fig. 1（放 §1 引言 Teaser，100% 开源可公开）：[Fig1_Counterfactual_Teaser_v1.pdf](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/vector_plates/Fig1_Counterfactual_Teaser_v1.pdf)
+### Fig. 1（放 §1 引言 Teaser，100% 开源可公开）：[Fig1_Counterfactual_Teaser_v1.pdf](../vector_plates/Fig1_Counterfactual_Teaser_v1.pdf)
 - **LaTeX Caption**：
   ```latex
   \caption{Pixel-identical counterfactual pair (\texttt{P12}, open-source \textit{vela}, ``Network: off''; decoded initial RGB SHA-256 identical, $\text{MAE}{=}0.0$, see \texttt{counterfactual\_pairs\_iter3.tsv}).
@@ -75,7 +75,7 @@
   (b)~Under bounded physical Mate~X5 swiping, the recoverable control reveals the complete label, whereas the insufficient-scroll-budget variant exhausts its 204\,px scroll budget and leaves the trailing ``f'' clipped.}
   ```
 
-### Fig. 2（放 §2.1 背景机制）：[Fig2_ThreeLayer_BlindSpots_v2.pdf](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/vector_plates/Fig2_ThreeLayer_BlindSpots_v2.pdf)
+### Fig. 2（放 §2.1 背景机制）：[Fig2_ThreeLayer_BlindSpots_v2.pdf](../vector_plates/Fig2_ThreeLayer_BlindSpots_v2.pdf)
 - **LaTeX Caption**：
   ```latex
   \caption{Two structural evidence gaps in mobile UI layout trees (\S\ref{sec:background}).
@@ -83,7 +83,7 @@
   (b)~\textbf{Paint-level self-clipping:} shrinking \texttt{Text.height()} below glyph ink height with \texttt{clip=true} shears strokes flat while leaving zero layout overflow (\texttt{origBounds == bounds}); our Mate~X5 hardware probe confirms that removing \texttt{.clip(true)} leaves glyphs intact.}
   ```
 
-### Fig. 4（放 §5.2 定性错误分析）：[Fig4_Static_Failure_Cases_v3.pdf](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/vector_plates/Fig4_Static_Failure_Cases_v3.pdf)
+### Fig. 4（放 §5.2 定性错误分析）：[Fig4_Static_Failure_Cases_v3.pdf](../vector_plates/Fig4_Static_Failure_Cases_v3.pdf)
 - **LaTeX Caption**：
   ```latex
   \caption{Qualitative error analysis of high-information static baselines across three failure modes (\S\ref{sec:eval-static}).
@@ -92,7 +92,7 @@
   (c)~\textbf{Disabled scroll \& marquee}: static models miss \texttt{enableScrollInteraction(false)} (\textit{dailynews}) and cannot verify unexported \texttt{Marquee()} playback state without temporal observation.}
   ```
 
-### Fig. 5（放 §5.3 物理真机动态交互评测）：[Fig5_Dynamic_Trace_Breakdown_v3.pdf](file:///Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/vector_plates/Fig5_Dynamic_Trace_Breakdown_v3.pdf)
+### Fig. 5（放 §5.3 物理真机动态交互评测）：[Fig5_Dynamic_Trace_Breakdown_v3.pdf](../vector_plates/Fig5_Dynamic_Trace_Breakdown_v3.pdf)
 - **LaTeX Caption**：
   ```latex
   \caption{Dynamic verification on physical Huawei Mate~X5 ($n{=}37$, 27 positives + 10 negatives; \S\ref{sec:eval-live}).
