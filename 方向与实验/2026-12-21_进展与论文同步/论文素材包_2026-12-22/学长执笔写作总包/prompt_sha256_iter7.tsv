@@ -1,0 +1,7 @@
+prompt_id	condition	source_ref	char_len	sha256
+PROMPT_S1	S1 (Vision-Only Static, 393 targets)	run_q4_static_baselines_1220.py:L306-316	1010	0c2fc65472810b550d81117e132e5ba3145f9f461faab05acd3f67650443ca28
+PROMPT_S3	S3-orig & S3-noClip (Vision + Layout Tree Static, 393 targets)	run_q4_static_baselines_1220.py:L318-330	1285	daf7ffdacbfcd503c72c1273fd2594c88c4e55dc893e0da5aafcdf75494289e1
+AGENT_SYSTEM_PROMPT	Q5 (Live Autonomous Mate X5 Agent, n=37)	run_live_q5_q6_matex5_1222.py:L440-455	1765	6326009cef7fc891f64ce4b69b8eb903f684814a5fb2e35d651f5ce1908418b0
+E1_GUIDE_ADDENDUM	E1 C2_zoom4x_guide (4x Magnified Glyph Diagnostic, n=57)	run_ablation_e1_glyph_zoom_1222.py:L32-38	786	161f496c9bd3dff4641d3cfca07ec4725ce632996dfa59d21bff900733a17612
+E2_REPLAY_ADDENDUM	E2 Passive Replay Evidence (Mate X5 n=37)	run_ablation_e2_replay_evidence_1222.py:L36-41	485	0da27632ee0054959cf5598cbd1703d241e9b40661839da4711226aefa64f128
+PROMPT_S3_PLUS_E1_GUIDE	E1 C2 Composite (PROMPT_S3 + GUIDE_PROMPT_ADDENDUM)	run_ablation_e1_glyph_zoom_1222.py:L146	2071	3c838905d2fa5af006ad9158bd95f95212f2dc3c3caa3807a0e9d42adde08e9e

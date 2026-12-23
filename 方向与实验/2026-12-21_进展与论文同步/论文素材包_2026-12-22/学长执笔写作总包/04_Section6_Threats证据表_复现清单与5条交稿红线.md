@@ -15,10 +15,10 @@
 
 ## 二、Artifact 复现最小闭环清单（供 Section 6 / Artifact Appendix）
 
-> **三档交付范围透明区分**：全量 `393` 目标对应离线截图+布局树+预测重算包；其中 `44` 条具备本地可编译 `prepared-source.zip` 源码工程（最终 `37` 条在 Mate X5 零错误跑通）；面向第三方快速验收的公开 Artifact 另提供 **4 个精选端到端最小开源工程**。
+> **三档交付范围透明区分**：全量 `393` 目标对应离线截图+布局树+预测重算包（其中 `44` 条留出候选具备本地 `prepared-source.zip` 源码包，剔除 `7` 条构建/深层导航环境异常后，`37` 条在 Mate X5 零错误完成真机有效回放）；面向第三方快速验收的公开 Artifact 另提供 **4 个精选端到端最小开源工程**。
 
 1. **离线复现路线（零真机、一键重算脚本已就绪）**：
-   - 输入：脱敏后的全量 `393` 开源截图（模拟器 `1224 × 2776`）+ `dumpLayout` JSON + 冻结提示词模板（SHA-256）+ 四大旗舰与规则的原始预测 JSON。
+   - 输入：脱敏后的全量 `393` 开源截图（模拟器 `1224 × 2776`）+ `dumpLayout` JSON + 冻结提示词原文与 SHA-256 账本（[`prompts_verbatim_iter7.md`](./prompts_verbatim_iter7.md)、[`prompt_sha256_iter7.tsv`](./prompt_sha256_iter7.tsv)）+ 四大旗舰与规则的原始预测 JSON。
    - 一键脚本：[recompute_all_tables.py](./recompute_all_tables.py)（直接从原始 JSON 断言队列包含关系，生成 [paper_numbers_iter3.tsv](./paper_numbers_iter3.tsv) 131 条记录与 [empirical_47_commits_iter3.tsv](./empirical_47_commits_iter3.tsv)，另附 [counterfactual_pairs_iter3.tsv](./counterfactual_pairs_iter3.tsv) 16 对哈希与预测账本）。
 2. **物理真机复现路线（HarmonyOS Mate X5 最小闭环）**：
    - 环境配置：Huawei Mate X5（HarmonyOS 7.0，折叠直屏态 `1080 × 2504`，默认系统字号，中文环境；与静态基准 `1224 × 2776` 模拟器分辨率已显式区分）、DevEco Studio `hvigorw` + `hdc` + `uitest`。
