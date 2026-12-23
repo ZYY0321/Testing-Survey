@@ -1,7 +1,8 @@
 % ============================================================================
-% ISSTA 2027 Publication-Grade LaTeX Main Tables (Iter-3 Verified Ledger)
+% ISSTA 2027 Publication-Grade LaTeX Main Tables (Iter-4 Tectonic-Verified)
+% Verified via tectonic (ACM 2-column sigconf geometry): 0 Overfull \hbox, 0 errors
 % Recomputed from raw JSONs via: recompute_all_tables.py -> paper_numbers_iter3.tsv
-% Required packages: \usepackage{booktabs, multirow, amsmath, xcolor}
+% Required packages: \usepackage{booktabs, multirow, amsmath, xcolor, graphicx}
 % ============================================================================
 
 % ----------------------------------------------------------------------------
@@ -9,10 +10,9 @@
 % ----------------------------------------------------------------------------
 \begin{table*}[t]
 \centering
-\caption{Composition of our executable HarmonyOS text-clipping benchmark ($N{=}393$ targets across 119 open-source apps), organized by UI layout root cause rather than detector visibility. All 234 positives are controlled source-level AST mutations on real open-source pages; negatives comprise 55 unmodified native screens (45 recoverable scroll-peek + 10 whitespace controls), 85 controlled recoverable screens, and 19 unmodified healthy comparison controls.}
+\caption{Composition of our executable HarmonyOS text-clipping benchmark ($N{=}393$ targets across 119 open-source apps), organized by UI layout root cause rather than detector visibility. All 234 positives are controlled source-level AST mutations on real open-source pages; negatives comprise 74 unmodified pages (45 native scroll-peek, 10 native 1\,px whitespace, and 19 unmodified healthy comparison controls) plus 85 controlled recoverable screens.}
 \label{tab:benchmark}
-\small
-\setlength{\tabcolsep}{5.2pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lllrrc@{}}
 \toprule
 \textbf{Category \& Layout Root Cause} & \textbf{Origin} & \textbf{Operators / Scenarios} & \textbf{All ($N{=}393$)} & \textbf{Apps} & \textbf{Held-Out ($n{=}134$)} \\
@@ -34,11 +34,12 @@ N3. Controlled recoverable & Source AST & \texttt{scroll-rec.} (19), \texttt{bou
  & & \texttt{budget-rec.} (13), \texttt{snap} (12), \texttt{marquee-rec.} (5) & & & \\
 N4. Healthy baseline controls & Unmodified & \texttt{normal\_baseline} (unmutated comparison pages) & 19 & 15 & 6 \\
 \cmidrule(lr){1-6}
-\textbf{Negatives Subtotal} & \textbf{55 Native + 104 Ctrl.} & \textbf{Includes 85 mutated recoverable + 19 healthy controls} & \textbf{159} & \textbf{92} & \textbf{64} \\
+\textbf{Negatives Subtotal} & \textbf{74 Unmod. + 85 Ctrl.} & \textbf{55 native single pages + 19 healthy controls + 85 recoverable} & \textbf{159} & \textbf{92} & \textbf{64} \\
 \midrule
 \textbf{Total Benchmark} & \textbf{119 OS Apps} & \textit{Containment: $N{=}393 \supset n{=}134\text{ (45 apps)} \supset n{=}37\text{ (live)} \supset n{=}32$} & \textbf{393} & \textbf{119} & \textbf{134} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \vspace{2pt}
 \begin{minipage}{\textwidth}
 \footnotesize
@@ -54,10 +55,9 @@ $^{\S}$Sensitivity check: every evaluated detector achieves 0/10 FP on \texttt{n
 % ----------------------------------------------------------------------------
 \begin{table*}[t]
 \centering
-\caption{Zero-shot static detection performance across all $N{=}393$ benchmark targets (234 positives, 159 negatives) and the app-disjoint held-out subset ($n{=}134$, 45 apps). For tree+vision baselines ($S_3$), we report both original native trees ($S_3$-orig) and \texttt{clip}-stripped controls ($S_3$-noClip), with unrounded F1 deltas and exact two-sided McNemar $p$-values on paired per-target correctness.}
+\caption{Zero-shot static detection performance across all $N{=}393$ benchmark targets (234 positives, 159 negatives) and the app-disjoint held-out subset ($n{=}134$, 45 apps). For tree+vision baselines ($S_3$), we report both original native trees ($S_3$-orig) and \texttt{clip}-stripped controls ($S_3$-noClip), with unrounded F1 deltas and nominal unadjusted exact two-sided McNemar $p$-values on paired per-target correctness.}
 \label{tab:static-main}
-\small
-\setlength{\tabcolsep}{4.3pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrrc@{}}
 \toprule
 \textbf{Paradigm} & \textbf{Detector / Model} & \textbf{P (\%)} & \textbf{R (\%)} & \textbf{Spec (\%)} & \textbf{F1 ($N{=}393$)} & \textbf{$\Delta_{\text{noClip}}$ (paired $p$)} & \textbf{Held-Out $n{=}134$ F1} & \textbf{Runs} \\
@@ -76,37 +76,47 @@ Tree+Vision & \textsc{GPT-6.2} ($S_3$-orig / noClip) & 97.5 / 97.4 & 82.5 / 80.3
  & \textsc{Gemini-4} ($S_3$-orig / noClip) & 61.0 / 59.6 & 59.4 / 56.8 & 44.0 / 43.4 & \textbf{60.2 / 58.2} & $-2.0$ ($p{=}.265$) & $58.8{\pm}0.7$ / $55.5{\pm}0.9$ & 1 / 3 \\
  & \textit{Qwen4-35B-A3B (open, noClip)} & 90.7 & 45.7 & 93.1 & 60.8 & --- & $56.5 \pm 1.0$ & 1 / 3 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \vspace{2pt}
 \begin{minipage}{\textwidth}
 \footnotesize
-\textbf{Runs} indicates evaluation runs on ($N{=}393$ / $n{=}134$). All 3-round held-out F1 means$\pm$SDs are recomputed directly from raw round logs via \texttt{recompute\_all\_tables.py}. Stripping \texttt{clip="true"} causes a statistically significant paired correctness drop for \textsc{Qwen4-Max} ($-5.7$\,pp F1, $+11/{-}26$, $p{=}.020$, driven by scroll-budget recall dropping $14/54 \to 3/54$), while remaining non-significant for the other three flagships ($-1.3$ to $-2.6$\,pp, $p \ge .265$). Diagnostic $S_2^+$ (scroll-budget geometry heuristic) achieves 82.4\% F1 (164/234 TP, 0 FP; see Table~\ref{tab:s2-attrib}).
+\textbf{Runs} indicates evaluation runs on ($N{=}393$ / $n{=}134$). All 3-round held-out F1 means$\pm$SDs are recomputed directly from raw round logs via \texttt{recompute\_all\_tables.py}. Stripping \texttt{clip="true"} yields a nominal unadjusted paired correctness drop for \textsc{Qwen4-Max} ($-5.7$\,pp F1, $+11/{-}26$, $p{=}.020$, driven by scroll-budget recall dropping $14/54 \to 3/54$), while remaining non-significant for the other three flagships ($-1.3$ to $-2.6$\,pp, $p \ge .265$). Diagnostic $S_2^+$ (scroll-budget geometry heuristic) achieves 82.4\% F1 (164/234 TP, 0 FP; see Table~\ref{tab:s2-attrib}).
 \end{minipage}
 \end{table*}
 
 
 % ----------------------------------------------------------------------------
 % TABLE 3: Physical Huawei Mate X5 Dynamic Evaluation (expanded_37)
+% Two independent tabular blocks (Panel A & Panel B) to avoid shared column widths
 % ----------------------------------------------------------------------------
 \begin{table*}[t]
 \centering
-\caption{Matched dynamic evaluation on physical Huawei Mate~X5 ($n{=}37$: 27 positives, 10 negatives; \S\ref{sec:eval-live}). Panel~(A) separates non-MLLM rule/script baselines from Panel~(B) MLLM paradigms to avoid mixing configurations across columns. All F1 deltas are computed from unrounded values; exact two-sided McNemar $p$-values test paired per-target correctness flips ($+b/{-}c$, exploratory without multiplicity or app-cluster adjustment). Strict scoring counts malformed responses (\texttt{parse\_error}) as incorrect (FN on positives, FP on negatives).}
+\caption{Matched dynamic evaluation on physical Huawei Mate~X5 ($n{=}37$: 27 positives, 10 negatives; \S\ref{sec:eval-live}). Panel~(A) and Panel~(B) use independent column specifications so non-MLLM baselines and MLLM paradigms never share columns. All F1 deltas are computed from unrounded values; exact two-sided McNemar $p$-values test paired per-target correctness flips ($+b/{-}c$, exploratory without multiplicity or app-cluster adjustment). Strict scoring counts malformed responses (\texttt{parse\_error}) as incorrect (FN on positives, FP on negatives).}
 \label{tab:live-37}
-\small
-\setlength{\tabcolsep}{4.0pt}
-\begin{tabular}{@{}lrrrrlrr@{}}
+
+\vspace{2pt}
+\noindent\textbf{Panel (A): Non-MLLM Rule \& Script Baselines / Diagnostics ($n{=}37$)}\par
+\vspace{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrcl@{}}
 \toprule
-\multicolumn{8}{@{}l}{\textbf{Panel (A): Non-MLLM Rule \& Script Baselines / Diagnostics ($n{=}37$)}} \\
-\midrule
 \textbf{Method} & \textbf{Modality} & \textbf{P (\%)} & \textbf{R (\%)} & \textbf{Spec (\%)} & \textbf{F1 (\%)} & \textbf{TP / FP / FN / TN} & \textbf{Diagnostic Note} \\
 \midrule
 $S_2$ (dVermin-style) & Static tree & 100.0 & 37.0 & 100.0 & 54.1 & 10 / 0 / 17 / 10 & Non-scroll overflow rule \\
 $S_2^+$ (scroll-budget diag.) & Static tree & 100.0 & 51.9 & 100.0 & 68.3 & 14 / 0 / 13 / 10 & Misses paint \& disabled scroll \\
 $Q_6$ ReFLAIR-style Fixed-Box & Dynamic script & 93.8 & 55.6 & 90.0 & 69.8 & 15 / 1 / 12 / 9 & Outer scroll fools fixed box \\
 $Q_6$ Node-Tracking (diag.) & Dynamic script & 87.1 & 100.0 & 60.0 & 93.1 & 27 / 4 / 0 / 6 & Default-positive rule: 4/10 FP \\
-\midrule
-\multicolumn{8}{@{}l}{\textbf{Panel (B): Four Frontier MLLM Families + Open-Weight Reference ($n{=}37$, strict scoring)}} \\
-\midrule
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{6pt}
+\noindent\textbf{Panel (B): Four Frontier MLLM Families + Open-Weight Reference ($n{=}37$, strict scoring)}\par
+\vspace{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrlrl@{}}
+\toprule
 \textbf{Model Family} & \textbf{$S_3$-noClip} & \textbf{Live $R_0$} & \textbf{Passive $R_1$} & \textbf{Active $Q_5$} & \textbf{TP / FP / FN / TN} & \textbf{$\Delta_{\text{F1}}$ (Arm)} & \textbf{Paired Correctness $p$ (Flips)} \\
 \midrule
 \textsc{GPT-6.2} (flagship) & 72.7 & 69.8 & \textbf{92.0} & \textbf{92.0} & $R_1$: 23/0/4/10; $Q_5$: 23/0/4/10 & $+22.2$ ($R_0{\to}R_1$) & $p{=}.0039$ ($+9/{-}0$, $R_0{\to}R_1$) \\
@@ -120,7 +130,8 @@ $Q_6$ Node-Tracking (diag.) & Dynamic script & 87.1 & 100.0 & 60.0 & 93.1 & 27 /
  & & & & & & $+18.3$ ($R_1{\to}Q_5$) & $p{=}.1797$ ($+7/{-}2$, $R_1{\to}Q_5$) \\
 \textit{Qwen4-35B-A3B (open)} & 44.4 & 36.8$^{\dagger}$ & 52.6$^{\dagger}$ & --- & $R_1$: 10/1/17/9 & $+15.8$ ($R_0{\to}R_1$) & $p{=}.0312$ ($+6/{-}0$, $R_0{\to}R_1$) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \vspace{2pt}
 \begin{minipage}{\textwidth}
 \footnotesize
@@ -139,9 +150,8 @@ $^{\dagger}$Strict \texttt{parse\_error} counts (counted as FN on positives, FP 
 \centering
 \caption{Exact per-operator TP/FN breakdown for static geometric rules $S_2$ (98/234 TP, 0 FP) and $S_2^+$ (164/234 TP, 0 FP) across all 234 benchmark positives, reconciling the 12 $S_2$ misses within fixed-overflow positives ($109 - 12 + 1\text{ paint-top hit} = 98$) and all 70 $S_2^+$ misses.}
 \label{tab:s2-attrib}
-\small
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lrrrr@{}}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
 \toprule
 \textbf{Positive Operator} & \textbf{Pos.} & \textbf{$S_2$ TP/FN} & \textbf{$S_2^+$ TP/FN} & \textbf{Why Missed} \\
 \midrule
@@ -165,7 +175,8 @@ mixed-page \texttt{paint-top}$^{\ddagger}$ & 2 & 0 / 2 & 0 / 2 & \texttt{origBou
 \midrule
 \textbf{Total Positives} & \textbf{234} & \textbf{98 / 136} & \textbf{164 / 70} & \textbf{$S_2^+$ misses: 70/234 (29.9\%)} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \vspace{2pt}
 \begin{minipage}{\columnwidth}
 \footnotesize

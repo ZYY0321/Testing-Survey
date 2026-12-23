@@ -87,15 +87,23 @@ Row() {
 }.width(20.15).height(13.93).alignItems(VerticalAlign.Top)
 ```
 
-#### Listing 3：零包装层原容器滚动预算不足（`vela` — `HtmlPreview.ets:L76-78`）
-```ts
-// App's original horizontal toolbar Scroll — NO artificial wrapper added
-Scroll() {
-  Row({ space: 8 }) {
-    Button('Back to editor').fontSize(13).height(36).flexShrink(0)
-    // ... sibling toolbar buttons push "Network: off" past the Row's 1284px scroll limit on Mate X5 (viewport 1080px, B_max=204px; static emulator 1224px)
-  }
-}
+#### Listing 3：零包装层原容器滚动预算不足真实源码 Diff（`vela` — `HtmlPreview.ets:L75-85`，提取自 `prepared-source.zip`）
+```diff
+       Scroll() {
+         Row({ space: 8 }) {
+-          Button('Back to editor').fontSize(13).height(36)...
+-          Button('Refresh').fontSize(13).height(36)...
+-          Button(this.scripts ? 'Scripts: on' : 'Scripts: off').fontSize(13).height(36)...
+-          Button(this.network ? 'Network: on' : 'Network: off').fontSize(13).height(36)...
++          Button('Back to editor').fontSize(13).height(36)....flexShrink(0)
++          Button('Refresh').fontSize(13).height(36)....flexShrink(0)
++          Button(this.scripts ? 'Scripts: on' : 'Scripts: off').fontSize(13).height(36)....flexShrink(0)
++          Button(this.network ? 'Network: on' : 'Network: off').fontSize(13).height(36)....flexShrink(0)
+-        }.padding({ left: 8, right: 8, top: 4, bottom: 8 })
++        }.padding({ left: 8, right: 8, top: 4, bottom: 8 }).width(410.96).clip(false)
+       }.scrollable(ScrollDirection.Horizontal).scrollBar(BarState.Off).width('100%')
+// Zero synthetic Scroll wrapper added: constraining original Row to width(410.96vp) (=1284px on Mate X5)
+// with clip(false) leaves "Network: off" 63px past the 204px scroll budget on Mate X5 (viewport 1080px).
 ```
 
 #### Listing 4：跑马灯时间恢复配置（`todolist` — `EnterPage.ets:L33-36`）
