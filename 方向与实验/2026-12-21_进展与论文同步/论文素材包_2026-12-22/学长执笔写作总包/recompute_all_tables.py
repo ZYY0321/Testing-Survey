@@ -10,6 +10,7 @@ discrimination stats, and empirical 47->16 commit triage counts.
 Outputs:
   - paper_numbers_iter3.tsv (Master Ledger, every row recomputed from raw JSONs)
 """
+import argparse
 import csv
 import hashlib
 import json
@@ -18,11 +19,10 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
-SCR = Path("/Users/zhangyingying/.gemini/antigravity-cli/brain/99299e9b-075b-4145-9f0c-ef59468e99b6/scratch")
-PRIV_LIVE = Path("/Users/zhangyingying/data_private/live_q5_q6_matex5_1222")
-PAIRS_CSV = Path("/Users/zhangyingying/data_private/harmony-truncation-benchmark-245/pairs.csv")
-OUT_DIR = Path("/Users/zhangyingying/UX-Agent/docs/汇报/论文素材包_2026-12-22/学长执笔写作总包")
-OUT_TSV = OUT_DIR / "paper_numbers_iter3.tsv"
+DEFAULT_SCR = Path("/Users/zhangyingying/.gemini/antigravity-cli/brain/99299e9b-075b-4145-9f0c-ef59468e99b6/scratch")
+DEFAULT_PRIV_LIVE = Path("/Users/zhangyingying/data_private/live_q5_q6_matex5_1222")
+DEFAULT_PAIRS_CSV = Path("/Users/zhangyingying/data_private/harmony-truncation-benchmark-245/pairs.csv")
+DEFAULT_OUT_DIR = Path(__file__).resolve().parent
 
 
 def mcnemar_two_sided(b: int, c: int) -> float:
@@ -82,6 +82,20 @@ def mk(r):
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Recompute all ISSTA 2027 benchmark tables & ledgers from raw JSON logs.")
+    ap.add_argument("--scratch-dir", type=Path, default=DEFAULT_SCR, help="Directory holding static/ablation/empirical JSONs")
+    ap.add_argument("--live-dir", type=Path, default=DEFAULT_PRIV_LIVE, help="Directory holding live_q5_q6_sub60_results_1222.json")
+    ap.add_argument("--pairs-csv", type=Path, default=DEFAULT_PAIRS_CSV, help="Path to pairs.csv (16 counterfactual pairs)")
+    ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for TSV ledgers")
+    args = ap.parse_args()
+
+    SCR = args.scratch_dir
+    PRIV_LIVE = args.live_dir
+    PAIRS_CSV = args.pairs_csv
+    OUT_DIR = args.out_dir
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUT_TSV = OUT_DIR / "paper_numbers_iter3.tsv"
+
     # --- 1. Load raw per-target JSONs ---
     dev259 = json.load(open(SCR / "f2_350_dev259_r1_1221.json"))
     test134 = json.load(open(SCR / "q4_350_test134_opus5_results_1221.json"))

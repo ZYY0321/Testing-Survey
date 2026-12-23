@@ -1,0 +1,83 @@
+=== ISSTA 2027 Portable Cold-Start Verification Log (Iter-6) ===
+Timestamp: 2026-12-23T06:56:56Z
+Isolated dir: /tmp/issta27_coldstart_iter6
+
+--- Step 1: Cold-start recompute_all_tables.py ---
+[ASSERT OK] Strict containment: 393 ⊃ 383; 393 ⊃ 134 ⊃ 37 ⊃ 32
+[VERIFIED] EXCL_WS_383 vs ALL_393: ALL F1 diffs = 0.000pp; non-zero Spec shifts = -0.21 to -4.05pp
+  TEST_134 3R S1_gpt62          : [66.7, 67.6, 66.2] -> 66.8 ± 0.71
+  TEST_134 3R S3orig_gpt62      : [87.3, 85.5, 85.5] -> 86.1 ± 1.05
+  TEST_134 3R S3noClip_gpt62    : [82.6, 81.7, 81.7] -> 82.0 ± 0.56
+  TEST_134 3R S1_opus5          : [57.8, 52.7, 55.0] -> 55.2 ± 2.54
+  TEST_134 3R S3orig_opus5      : [58.0, 62.1, 65.4] -> 61.9 ± 3.72
+  TEST_134 3R S3noClip_opus5    : [56.9, 58.8, 56.6] -> 57.4 ± 1.23
+  TEST_134 3R S1_gemini4        : [55.8, 56.8, 56.8] -> 56.5 ± 0.54
+  TEST_134 3R S3orig_gemini4    : [58.7, 59.6, 58.3] -> 58.8 ± 0.68
+  TEST_134 3R S3noClip_gemini4  : [54.7, 55.4, 56.4] -> 55.5 ± 0.86
+  TEST_134 3R S1_qwen4_35b      : [48.5, 50.0, 48.6] -> 49.0 ± 0.84
+  TEST_134 3R S3noClip_qwen4_35b: [57.7, 56.1, 55.9] -> 56.5 ± 1.00
+
+=== UNROUNDED DELTA CHECK (LIVE_37 & LIVE_32) ===
+  LIVE_37 gpt62      R0->R1: 69.77->92.00 (unrounded delta +22.23, disp +22.2, +9/-0, p=0.0039)
+    LIVE_37 gpt62      S3-noClip -> Q5: 72.73->92.00 (unrounded delta +19.27, disp +19.3, +10/-2, p=0.0386)
+    LIVE_37 gpt62      R0 -> Q5       : 69.77->92.00 (unrounded delta +22.23, disp +22.2, +9/-0, p=0.0039)
+    LIVE_37 gpt62      R1 -> Q5       : 92.00->92.00 (unrounded delta +0.00, disp +0.0, +2/-2, p=1.0000)
+  LIVE_37 gemini4    R0->R1: 79.17->96.15 (unrounded delta +16.99, disp +17.0, +9/-1, p=0.0215)
+  LIVE_37 qwen4max   R0->R1: 69.77->68.29 (unrounded delta -1.47, disp -1.5, +1/-1, p=1.0000)
+    LIVE_37 qwen4max   S3-noClip -> Q5: 60.00->80.00 (unrounded delta +20.00, disp +20.0, +8/-1, p=0.0391)
+    LIVE_37 qwen4max   R0 -> Q5       : 69.77->80.00 (unrounded delta +10.23, disp +10.2, +6/-2, p=0.2891)
+    LIVE_37 qwen4max   R1 -> Q5       : 68.29->80.00 (unrounded delta +11.71, disp +11.7, +5/-1, p=0.2188)
+  LIVE_37 opus5      R0->R1: 25.00->50.00 (unrounded delta +25.00, disp +25.0, +7/-1, p=0.0703)
+    LIVE_37 opus5      S3-noClip -> Q5: 52.63->68.29 (unrounded delta +15.66, disp +15.7, +7/-2, p=0.1797)
+    LIVE_37 opus5      R0 -> Q5       : 25.00->68.29 (unrounded delta +43.29, disp +43.3, +12/-1, p=0.0034)
+    LIVE_37 opus5      R1 -> Q5       : 50.00->68.29 (unrounded delta +18.29, disp +18.3, +7/-2, p=0.1797)
+  LIVE_37 qwen4_35b  R0->R1: 36.84->52.63 (unrounded delta +15.79, disp +15.8, +6/-0, p=0.0312)
+  LIVE_32 gpt62      R0->R1: 66.67->90.48 (unrounded delta +23.81, disp +23.8, +8/-0, p=0.0078)
+    LIVE_32 gpt62      S3-noClip -> Q5: 70.27->90.48 (unrounded delta +20.21, disp +20.2, +9/-2, p=0.0654)
+    LIVE_32 gpt62      R0 -> Q5       : 66.67->90.48 (unrounded delta +23.81, disp +23.8, +8/-0, p=0.0078)
+    LIVE_32 gpt62      R1 -> Q5       : 90.48->90.48 (unrounded delta +0.00, disp +0.0, +2/-2, p=1.0000)
+  LIVE_32 gemini4    R0->R1: 78.05->95.45 (unrounded delta +17.41, disp +17.4, +8/-1, p=0.0391)
+  LIVE_32 qwen4max   R0->R1: 66.67->68.57 (unrounded delta +1.90, disp +1.9, +1/-0, p=1.0000)
+    LIVE_32 qwen4max   S3-noClip -> Q5: 54.55->78.95 (unrounded delta +24.40, disp +24.4, +7/-0, p=0.0156)
+    LIVE_32 qwen4max   R0 -> Q5       : 66.67->78.95 (unrounded delta +12.28, disp +12.3, +5/-1, p=0.2188)
+    LIVE_32 qwen4max   R1 -> Q5       : 68.57->78.95 (unrounded delta +10.38, disp +10.4, +4/-1, p=0.3750)
+  LIVE_32 opus5      R0->R1: 22.22->46.67 (unrounded delta +24.44, disp +24.4, +6/-1, p=0.1250)
+    LIVE_32 opus5      S3-noClip -> Q5: 54.55->68.57 (unrounded delta +14.03, disp +14.0, +6/-2, p=0.2891)
+    LIVE_32 opus5      R0 -> Q5       : 22.22->68.57 (unrounded delta +46.35, disp +46.3, +11/-1, p=0.0063)
+    LIVE_32 opus5      R1 -> Q5       : 46.67->68.57 (unrounded delta +21.90, disp +21.9, +6/-1, p=0.1250)
+  LIVE_32 qwen4_35b  R0->R1: 36.36->54.55 (unrounded delta +18.18, disp +18.2, +6/-0, p=0.0312)
+  PAIRS_16 S2_dVermin          : OK= 1/16 (  6.2%) | TT= 0 NN=15 REV= 0
+  PAIRS_16 S2plus_scroll_diag  : OK=15/16 ( 93.8%) | TT= 0 NN= 1 REV= 0
+  PAIRS_16 S1_gpt62            : OK= 1/16 (  6.2%) | TT=13 NN= 2 REV= 0
+  PAIRS_16 S1_qwen4max         : OK= 1/16 (  6.2%) | TT=11 NN= 4 REV= 0
+  PAIRS_16 S1_opus5            : OK= 2/16 ( 12.5%) | TT= 8 NN= 3 REV= 3
+  PAIRS_16 S1_gemini4          : OK= 0/16 (  0.0%) | TT=14 NN= 1 REV= 1
+  PAIRS_16 S3noClip_gpt62      : OK=13/16 ( 81.2%) | TT= 1 NN= 2 REV= 0
+  PAIRS_16 S3noClip_qwen4max   : OK= 1/16 (  6.2%) | TT= 1 NN=14 REV= 0
+  PAIRS_16 S3noClip_opus5      : OK= 2/16 ( 12.5%) | TT= 1 NN=13 REV= 0
+  PAIRS_16 S3noClip_gemini4    : OK= 1/16 (  6.2%) | TT=14 NN= 1 REV= 0
+
+[VERIFIED] Empirical q7_47: total=47, in_scope=16, fix_in={'增加可达路径(Scroll/横滑)': 10, '改成省略/换行/限行策略': 2, '给更多空间/改尺寸分配': 4}, tree_in={'树可见越界(orig!=bounds)': 8, '树无越界(orig==bounds)': 5, '无图树证据': 2, '节点未导出(消失)': 1}, fix_all={'给更多空间/改尺寸分配': 9, '增加可达路径(Scroll/横滑)': 28, '改成省略/换行/限行策略': 8, '调整位置避让(安全区/键盘/浮层)': 2}
+[DONE] Exported full 47-commit table to /tmp/issta27_coldstart_iter6/empirical_47_commits_iter3.tsv
+
+[DONE] Wrote 131 verified data rows (+1 header) to /tmp/issta27_coldstart_iter6/paper_numbers_iter3.tsv
+
+--- Step 2: Byte-for-byte SHA-256 match vs committed TSVs ---
+  paper_numbers_iter3.tsv: committed=d840d0806b19c843818b9747d9cae76cb8ea996255ab3ef11f6f0a8f57c36a0a coldstart=d840d0806b19c843818b9747d9cae76cb8ea996255ab3ef11f6f0a8f57c36a0a
+  empirical_47_commits_iter3.tsv: committed=23c45b860bf74c88975fb68940e1fb85464e3b00649c72146c74754976ee9e07 coldstart=23c45b860bf74c88975fb68940e1fb85464e3b00649c72146c74754976ee9e07
+[PASS] Byte-for-byte SHA-256 identity verified!
+
+--- Step 3: Isolated Tectonic 5-table compilation ---
+note: "version 2" Tectonic command-line interface activated
+note: Running TeX ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `main.log` (7.06 KiB)
+note: Writing `main.pdf` (93.36 KiB)
+note: Skipped writing 1 intermediate files (use --keep-intermediates to keep them)
+[PASS] Tectonic cold-start compile: 0 Overfull hbox, 0 Undefined references, 0 Errors!
+
+--- Step 4: Portable Relative Links & Rendered Figure PDF SHA-256 Check ---
+[PASS] Checked 56 relative markdown links across 7 files: 0 broken, 0 file:// remaining!
+[PASS] Verified rendered_pdf_sha256 across all 12 rows (5 vector PDFs) in figure_provenance_iter4.tsv!

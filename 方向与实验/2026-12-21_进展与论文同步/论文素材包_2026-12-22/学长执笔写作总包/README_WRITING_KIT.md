@@ -22,5 +22,5 @@
    ```bash
    python3 recompute_all_tables.py
    ```
-2. **ACM 双栏 LaTeX 表格真编译校验（0 `Overfull \hbox`）**：
-   - 详见编译预览 PDF [`tables_latex_iter3_preview.pdf`](./tables_latex_iter3_preview.pdf) 与日志 [`tectonic_compile_iter4.log`](./tectonic_compile_iter4.log)。
+2. **ACM 双栏 LaTeX 表格真编译与隔离冷启动校验（0 `Overfull \hbox` + 字节级重算一致）**：
+   - 详见编译预览 PDF [`tables_latex_iter3_preview.pdf`](./tables_latex_iter3_preview.pdf)、编译日志 [`tectonic_compile_iter4.log`](./tectonic_compile_iter4.log) 与隔离冷启动总验日志 [`coldstart_verification_iter6.log`](./coldstart_verification_iter6.log)。
