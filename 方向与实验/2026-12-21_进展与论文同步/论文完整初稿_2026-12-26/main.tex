@@ -1,0 +1,572 @@
+\documentclass[10pt,twocolumn]{article}
+% Note for Overleaf camera-ready submission: swap the line above to
+% \documentclass[sigconf,review,anonymous]{acmart} and keep the body/tables/figures verbatim.
+
+\usepackage[margin=0.72in,columnsep=0.25in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xeCJK}
+\setCJKmainfont{PingFang SC}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!2},
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=4pt,
+  belowskip=4pt
+}
+
+\title{\Large\bfseries Clipped or Just Out of Reach? An Empirical Study and Executable Benchmark of Mobile UI Text Clipping}
+\author{\normalsize Anonymous Author(s) --- Draft for Co-Author Revision (ISSTA 2027 Target)}
+\date{}
+
+\begin{document}
+\maketitle
+
+% ============================================================================
+% ABSTRACT
+% ============================================================================
+\begin{abstract}
+Text clipping---where visible characters are sheared by container or viewport boundaries---is a pervasive display defect in adaptive mobile interfaces.
+Yet glyphs cut at an edge in an initial screenshot are not always defective: developers routinely resolve overflow by introducing scrollable containers or auto-scrolling marquees, leaving legitimate content partially visible until scrolled or revealed over time.
+Determining whether initially clipped text constitutes a true defect therefore hinges on \emph{bounded interactive reachability} rather than static appearance alone.
+Existing detectors, however, rely on static layout-tree rules, single-frame screenshots, or static multimodal inspection, and existing UI defect benchmarks consist of static images that cannot be executed on live devices to verify recovery.
+
+We present an empirical study and an executable HarmonyOS benchmark for mobile text clipping.
+First, manually triaging 47 public HarmonyOS UI clipping commits yields 16 strictly in-scope text glyph-clipping defects, where adding scroll reachability is the dominant developer fix (10/16 = 62.5\%; 28/47 across all commits) and 5/16 exhibit zero geometric overflow (\texttt{origBounds == bounds}) in exported layout trees; a paired dual-posture hardware capture across 37 unmodified open-source apps further shows rigid clipping rising from 2.7\% folded to 8.1\% unfolded.
+Second, grounded in these mechanisms, we construct an executable benchmark of 393 targets across 119 open-source apps---combining 234 controlled source-level AST mutations, 159 negatives (including 74 unmodified pages and 85 controlled recoverable screens), and 16 pixel-identical counterfactual pairs---compiled into runnable binaries with detector-independent bounded-replay labels.
+
+Evaluating geometric rules, four frontier multimodal LLM families, an open-weight model, and dynamic interaction baselines across all 393 static targets and 37 physical Huawei Mate~X5 live targets exposes two structural observability gaps that persist even under HarmonyOS's dual-bound layout tree: (1)~exported trees omit runtime reachability physics (remaining scroll budget, disabled touch scrolling, and marquee playback), capping layout rules at 41.9\% recall and inducing multiple frontier MLLMs to over-trust \texttt{scrollable="true"} (causing scroll-budget recall to drop as low as 5.6\%--13.0\%); and (2)~paint-level glyph clipping leaves zero layout-bound overflow, accounting for 25 of 26 pooled zero-action misses by live autonomous agents.
+Supplying post-swipe runtime frames lifts F1 for three of four flagship families on physical hardware, while closed-loop live interaction breaks tree-prior collapse on the remaining models and shifts the residual bottleneck to sub-glyph visual acuity.
+\end{abstract}
+
+% ============================================================================
+% SECTION 1: INTRODUCTION
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Modern mobile applications render dense text and interactive controls across heterogeneous viewports spanning phones, foldables, tablets, and multi-window layouts.
+When container constraints fail to accommodate rendered text, character glyphs are sheared at container or screen edges, obscuring labels, values, or actions.
+However, visually cut glyphs in a static screenshot do not automatically signal a defect.
+Figure~\ref{fig:teaser-counterfactual} illustrates a pixel-identical counterfactual pair built from the open-source HarmonyOS app \texttt{vela}.
+Both compiled variants present the exact same initial frame $S_0$ ($\text{MAE}{=}0.0$; identical decoded RGB SHA-256) with the toolbar button \texttt{"Network: off"} cut at the right viewport boundary ($x{=}1080$), and both export the identical Layer-3 tree attribute \texttt{scrollable="true"} on the ancestor \texttt{Scroll} container.
+Under one horizontal swipe on a physical Huawei Mate~X5, the healthy control reveals \texttt{"Network: off"} intact, whereas the budget-exhausted variant hits its 204\,px scroll ceiling while leaving 63\,px (the trailing \texttt{"f"}) permanently off-screen.
+Distinguishing a real text-clipping defect from a recoverable look-alike therefore depends on a dynamic property---whether bounded user interaction reveals the missing glyphs---rather than on single-frame pixels alone.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/Fig1_Counterfactual_Teaser_v1.pdf}
+  \caption{Pixel-identical static screens diverge under bounded interaction (Pair~P12, open-source \texttt{vela}).
+  \textbf{(a)} Both compiled variants share an identical initial frame $S_0$ ($\text{MAE}=0.0$; identical decoded RGB SHA-256) with \texttt{"Network: off"} cut at the right viewport edge ($x=1080$) inside an ancestor \texttt{Scroll} whose Layer~3 tree exports \texttt{scrollable="true"} without exporting remaining scroll budget.
+  \textbf{(b1)} After one swipe on a physical Huawei Mate~X5, the healthy control reveals the full button intact (\texttt{not\_truncation}).
+  \textbf{(b2)} The budget-exhausted variant hits its 204\,px scroll ceiling while leaving 63\,px (\texttt{"f"}) off-screen (\texttt{truncation}).
+  Across all 16 pixel-identical pairs, deterministic vision-only classifiers receiving identical initial frames have a $0/16$ pairwise separation ceiling by construction, whereas stochastic MLLM runs achieve only $0$--$2/16$ via sampling noise.}
+  \label{fig:teaser-counterfactual}
+\end{figure*}
+
+Automated UI testing in practice relies predominantly on two lightweight static paradigms, each breaking down on one side of this reachability boundary.
+Layout-tree rule checkers, exemplified by dVermin~\cite{su2022dvermin}, compare recorded element rectangles against container bounds without invoking neural models.
+Although such rules avoid false alarms on scrollable containers, our evaluation shows that a dVermin-style overflow rule misses 58.1\% of benchmark positives (41.9\% recall), failing whenever clipping occurs inside a node with unchanged layout bounds or inside a scrollable container whose remaining scroll budget is insufficient.
+Conversely, screenshot-based detectors such as OwlEyes~\cite{liu2020owleyes}, Nighthawk~\cite{liu2023nighthawk}, and UI-Lens~\cite{xiang2026uilens} perceive sheared pixels directly, but a static image rarely indicates whether an edge belongs to a scrollable list, a snapping carousel, or a rigid cut; across four frontier vision models, 34.6\%--60.4\% of recoverable or normal negatives are misclassified as defects.
+Prior software engineering studies repeatedly encountered these look-alikes only as incidental false positives: dVermin~\cite{su2022dvermin} notes that screens flagged by OwlEyes \emph{``can be scrolled (i.e., not an issue)''}; ReFLAIR~\cite{he2026reflair} reports false alarms from \emph{``magnetic snapping''} carousels and auto-scrolling banners; A11yNavigator~\cite{jain2025a11ynavigator} documents locator drift after carousel transitions; and UI-Lens~\cite{xiang2026uilens} notes vision models mislabeling naturally clipped scrollable content as cropping defects.
+Yet none of these works isolates interactive reachability ambiguity as a primary object of empirical study and executable evaluation in native mobile apps.
+
+A natural question is whether supplying both static modalities---native-resolution target crops alongside the complete sanitized UI layout tree---to frontier multimodal LLMs (MLLMs) resolves text clipping statically.
+Our controlled evaluation across four flagship MLLM families (\textsc{GPT-6.2}, \textsc{Claude Opus-5.5}, \textsc{Qwen4-Max}, \textsc{Gemini-4}) and an open-weight reference (\textsc{Qwen4-35B-A3B}) shows that it does not.
+First, adding the layout tree leaves \textsc{Qwen4-Max}, \textsc{Gemini-4}, and \textsc{Qwen4-35B-A3B} at 58.2\%--72.0\% F1 and induces a striking \emph{scroll-budget metadata collapse}: on containers that are scrollable yet exhaust their scroll budget before revealing the target, providing the tree drops recall from 64.8\% to 25.9\% on \textsc{Qwen4-Max} (down to 5.6\% when synthetic \texttt{clip} attributes are stripped, including 0/18 on zero-wrapper native \texttt{Scroll} containers) and from 68.5\% to 38.9\% on \textsc{Qwen4-35B-A3B}, while on code-disabled touch scrolling (\texttt{scroll-viewport-clip}), adding the tree drops \textsc{Claude Opus-5.5} recall from 9/12 (75.0\%) to 1/12 (8.3\%) as models cite \texttt{scrollable="true"} as sufficient proof of recoverability.
+Second, even the two strongest static tree+vision baselines (\textsc{GPT-6.2} at 88.1\% F1 and \textsc{Claude Opus-5.5} at 83.8\% F1 clip-stripped) still hit irreducible static walls: \textsc{Claude Opus-5.5} detects only 5/18 (27.8\%) zero-wrapper scroll-budget bugs, 1/12 (8.3\%) disabled-scroll targets, and 15/33 (45.5\%) paint-level height clips, while \textsc{GPT-6.2} misses all 12/12 disabled-scroll targets, marquee look-alikes, and subtle paint-level self-clipping where \texttt{origBounds == bounds}.
+Moving to physical hardware interaction (Huawei Mate~X5, $n{=}37$ held-out targets) confirms that post-swipe frames substantially lift three of four flagship families, while closed-loop live agents overcome tree-prior collapse on the remaining models---yet 25 of 26 pooled residual active-agent misses occur with \emph{zero actions} on paint-level height-clipped glyphs that models fail to notice at $1\times$ resolution.
+
+Studying these failure mechanisms rigorously requires test cases whose rendered pixels, exported layout trees, and runtime touch physics remain mutually consistent.
+Static screenshot datasets or post-hoc image edits cannot sustain layout-tree inspection or physical gesture replay, nor can they faithfully reproduce framework-specific canvas clipping semantics.
+We therefore ground our study in 47 public HarmonyOS UI clipping commits (isolating 16 strictly in-scope text glyph-clipping defects) and a 37-app unmodified dual-posture hardware survey, using posture transitions solely as an exposing condition rather than building a foldable-adaptation tool.
+We then compile 119 open-source HarmonyOS apps into 393 runnable targets (234 controlled source-level AST mutations, 74 unmodified native/healthy pages, and 85 controlled recoverable screens, plus 16 pixel-identical counterfactual pairs) under an app-disjoint split and a detector-independent bounded-replay oracle.
+
+In summary, this paper makes three contributions:
+\begin{enumerate}
+  \item \textbf{Empirical characterization and dual observability-gap model.} Through manual source-and-runtime triage of 47 public HarmonyOS clipping commits (16 strictly in-scope text-clipping defects), a 37-app unmodified Mate~X5 dual-posture study, and physical hardware probes, we document developer fix habits (62.5\% add scroll reachability) and decouple static detection failure into two structural gaps that persist even under dual-bound (\texttt{origBounds}/\texttt{bounds}) UI trees: unexported runtime reachability physics and zero-overflow paint-level glyph clipping.
+  \item \textbf{Executable, leakage-audited HarmonyOS benchmark.} We build and release a source-compiled benchmark of 393 runnable targets across 119 open-source apps---strictly separating unmodified native negatives (74 pages) from controlled mutations, accompanied by 16 pixel-identical counterfactual pairs, a formal bounded-replay oracle protocol, and offline verification artifacts.
+  \item \textbf{Cross-paradigm static and physical-device evaluation.} Evaluating geometric rules, dynamic scripts, four flagship MLLM families, and an open-weight model across all 393 static targets and 37 physical Mate~X5 live targets, we pinpoint scroll-budget metadata collapse, fixed-box outer-scroll drift, passive-versus-active runtime evidence gains, and the residual zero-action sub-glyph bottleneck.
+\end{enumerate}
+
+% ============================================================================
+% SECTION 2: BACKGROUND
+% ============================================================================
+\section{Background: Three-Layer UI Rendering and Structural Observability Gaps}
+\label{sec:background}
+
+Across modern mobile UI toolkits---including Android Views/Compose~\cite{android_uiautomator_docs}, Flutter~\cite{flutter_semantics_docs}, React Native, and HarmonyOS ArkUI~\cite{harmonyos_arkui_docs}---text rendering and runtime inspection span three decoupled stages (Figure~\ref{fig:three-layer-gaps}):
+
+\begin{enumerate}
+  \item \textbf{Layer 1 (Measure \& Layout Pass).} Layout constraints propagate top-down to allocate each node an unclipped logical rectangle (\texttt{origBounds} in ArkUI) and a parent-clamped visible rectangle (\texttt{bounds}). When a child overflows a non-scrollable parent, Layer~1 records positive geometric overflow (\texttt{origBounds > bounds}). However, when a component's own height is explicitly constrained below its line height (e.g., \texttt{.height(9.96vp)} vs.\ \texttt{lineHeight(14vp)}), the layout engine allocates that shrunken box as the node's own logical rectangle, yielding \textbf{\texttt{origBounds == bounds}} (zero geometric overflow).
+  \item \textbf{Layer 2 (Canvas Paint \& Glyph Clipping Pass).} The text rasterizer (e.g., Skia/Rosen) paints glyph ink strokes whose ascenders or descenders extend beyond the shrunken box. Our physical Huawei Mate~X5 A/B probe on the open-source app \texttt{accounting} (bottom tab label ``统计'') confirms that shrinking \texttt{Text.height()} alone leaves glyphs overflowing intact when \texttt{clip=false}; strokes are sheared flat \emph{only} when canvas clipping (\texttt{.clip(true)}) is active on the node or an ancestor---altering rendered pixels without changing Layer-1 rectangles.
+  \item \textbf{Layer 3 (Inspection Tree Serialization).} Testing inspectors (\texttt{uiautomator dump}, \texttt{uitest dumpLayout}, Flutter Semantics) project Layer-1 rectangles and coarse boolean flags such as \texttt{scrollable="true"} into XML/JSON. They export neither Layer-2 glyph ink bounds nor runtime scroll physics---namely remaining scroll budget $B_{\max}$, touch-scroll enablement (\texttt{enableScrollInteraction}), or marquee playback state.
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/Fig2_ThreeLayer_BlindSpots_v2.pdf}
+  \caption{Three-layer rendering-to-tree projection and two structural observability gaps that persist even under HarmonyOS's dual-bound (\texttt{origBounds} + \texttt{bounds}) inspection tree.
+  \textbf{(a) Gap~1 (Unexported Runtime Reachability):} Layer~3 exports \texttt{scrollable="true"} but omits remaining scroll budget $B_{\max}$, touch-scroll enablement, and marquee playback state, causing static rules to miss scroll-budget defects and inducing flagship MLLMs to over-trust \texttt{scrollable="true"}.
+  \textbf{(b) Gap~2 (Paint-Level Glyph Clipping):} A physical Mate~X5 A/B probe on open-source \texttt{accounting} (\texttt{"统计"}) confirms that toggling \texttt{.clip(true)} shears bottom glyph strokes at Layer~2 while leaving Layer~1 rectangles unchanged (\texttt{origBounds == bounds}, zero geometric overflow).}
+  \label{fig:three-layer-gaps}
+\end{figure*}
+
+\paragraph{Why Dual-Bound ArkUI Trees Expose Structural Gaps.}
+Unlike Android \texttt{uiautomator} and iOS \texttt{XCTest}, which serialize only a single clipped rectangle per node, HarmonyOS \texttt{uitest dumpLayout} exports \emph{both} unclipped \texttt{origBounds} and clipped \texttt{bounds}.
+Table~\ref{tab:frameworks} audits tree-export capabilities across four mainstream mobile toolkits, explicitly separating API/documentation inspection (Android, Flutter, React Native) from physical hardware probes (HarmonyOS on Huawei Mate~X5).
+Demonstrating that dual-bound geometry rules still miss 58.1\% of benchmark positives and frontier MLLMs still suffer scroll-budget metadata collapse on HarmonyOS proves that these observability deficits stem from Layer-3 tree abstraction rather than solely from single-bound inspectors.
+We do not extrapolate quantitative detector scores from ArkUI to Android or iOS; rather, Table~\ref{tab:frameworks} documents the shared structural omissions across toolkit inspection APIs.
+
+\begin{table*}[t]
+\centering
+\caption{Cross-framework audit of mobile UI/accessibility tree export capabilities across four mainstream toolkits. We explicitly distinguish API/documentation inspection (Android, Flutter, React Native) from physical hardware probes (HarmonyOS ArkUI on Huawei Mate~X5).}
+\label{tab:frameworks}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+\textbf{Framework} & \textbf{Inspector / Tree} & \textbf{Evidence} & \textbf{Scroll Budget?} & \textbf{Disabled Scroll?} & \textbf{Marquee Active?} & \textbf{Zero-Overflow Paint Clip Occurs?} \\
+\midrule
+Android (Views/Compose) & \texttt{uiautomator dump} & API / docs & No (\texttt{scrollable} only) & Partial (intercepts hidden) & No (\texttt{TextView} state) & Occurs (fixed-height \texttt{TextView}) \\
+Flutter & Semantics Tree & API / docs & No (\texttt{scrollExtentMax} rare) & No (\texttt{NeverScrollable}) & No (custom animation) & Occurs (\texttt{ClipRect}/\texttt{RenderParagraph}) \\
+React Native & Native A11y Tree & API / docs & No (maps to \texttt{ScrollView}) & No (\texttt{scrollEnabled=false}) & No & Occurs (\texttt{overflow:'hidden'}) \\
+HarmonyOS ArkUI & \texttt{uitest dumpLayout} & \textbf{Mate X5 probe} & \textbf{No} (\texttt{scrollable="true"}) & \textbf{No} (\texttt{scrollable="true"}) & \textbf{No} (\texttt{Text}/\texttt{Marquee}) & \textbf{Occurs} (\texttt{height(h)+clip(true)}: \texttt{orig==bounds}) \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+HarmonyOS probes on Huawei Mate~X5 (HarmonyOS 7.0, $1080{\times}2504$) confirm: (i)~\texttt{enableScrollInteraction(false)} still exports \texttt{scrollable="true"}; (ii)~standalone \texttt{Marquee(\{start:true\})} exports \texttt{type="Marquee"} without \texttt{start}/\texttt{loop} playback state; and (iii)~\texttt{Text.height(h)} without \texttt{.clip(true)} leaves glyphs overflowing intact, whereas adding \texttt{.clip(true)} shears strokes flat with zero layout overflow (\texttt{origBounds == bounds}).
+\end{minipage}
+\end{table*}
+
+% ============================================================================
+% SECTION 3: EMPIRICAL STUDY
+% ============================================================================
+\section{Empirical Study of Real-World Mobile Text Clipping}
+\label{sec:empirical}
+
+To anchor our problem formulation and benchmark operators in developer practice, we first investigate \textbf{RQ1}: \emph{What causes text clipping in real mobile apps, how do developers fix it, and how often do confirmed defects leave geometric traces in exported layout trees?}
+
+\subsection{Corpus Collection and Triage Funnel}
+We curate two complementary open-source empirical corpora (strictly separated from any commercial bug reports, which serve only as offline industrial motivation and never enter our public counts):
+\begin{itemize}
+  \item \textbf{Corpus A (47 Public Open-Source HarmonyOS Commits/PRs).} We collected 47 public UI clipping commits and pull requests from open-source HarmonyOS repositories on GitHub/Gitee via layout-truncation keywords and manual source inspection. Each commit was manually triaged by symptom scope, fix strategy, and exported layout-tree observability.
+  \item \textbf{Corpus C (37 Unmodified Open-Source Apps under Dual Posture).} To observe wild clipping without any source edits, we installed 37 unmodified open-source HarmonyOS apps on a physical Huawei Mate~X5 and captured paired folded (single-screen) and unfolded (dual-screen) states (74 real screen states).
+\end{itemize}
+
+Figure~\ref{fig:empirical-funnel} summarizes the triage funnel over Corpus~A.
+Applying our strict glyph-clipping scope isolates \textbf{16 strictly in-scope text glyph-clipping defects} and separates \textbf{31 boundary exclusions}: 9 premature-ellipsis symptoms (intentional ellipsis triggering too early rather than raw glyph shearing), 6 widget/overlay occlusions, 5 whole widgets pushed off-screen, 5 recoverable scroll-peek interactions, 3 non-text image/icon clips, and 3 background-only container overflows whose glyphs remain intact.
+We explicitly keep symptom scope distinct from fix strategy: the 9 excluded premature-ellipsis cases reflect the reported symptom, whereas 8 commits across all 47 (2 in-scope, 6 out-of-scope) adopted ellipsis/wrapping as a fix.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/Fig3_Empirical_Funnel_and_Grounding_v2.pdf}
+  \caption{Empirical triage funnel over 47 public HarmonyOS UI clipping commits and grounding of our benchmark operators.
+  Manual source-and-runtime triage isolates 16 strictly in-scope text glyph-clipping defects (31 boundary items---including 9 premature-ellipsis symptoms, 6 occlusions, and 5 off-screen widgets---are separated rather than pooled).
+  Among the 16 in-scope fixes, developers most frequently add scroll reachability ($10/16 = 62.5\%$; $28/47 = 59.6\%$ across all 47 commits), and $5/16$ exhibit zero geometric overflow in the exported layout tree.}
+  \label{fig:empirical-funnel}
+\end{figure*}
+
+\subsection{Key Empirical Findings (RQ1)}
+\paragraph{Finding 1: Adding scroll reachability is the dominant developer fix.}
+Among the 16 strictly in-scope text-clipping commits, \textbf{10/16 (62.5\%)} are fixed by wrapping overflowing rows or panels in a horizontal or vertical \texttt{Scroll} container rather than shrinking font sizes or deleting text (4/16 expand container space; 2/16 adopt explicit ellipsis/wrapping).
+Across the broader 47-commit corpus, adding scroll reachability remains the top fix at \textbf{28/47 (59.6\%)}.
+Representative public fixes include \emph{Linys Browser} (commit \texttt{ab385ee1}, wrapping an overflowing history-edit bar in horizontal \texttt{Scroll}), \emph{Symbolu} (commit \texttt{1d5dd2c9}, adding horizontal scroll to clipped name pills), \emph{Ordo} (commit \texttt{56cb9a9c}, wrapping a bottom-clipped settings panel in vertical \texttt{Scroll}), \emph{Zhihu++} (commit \texttt{e2afdab5}), and \emph{NeriPlayer} (commit \texttt{af4ca38d}).
+Because developers fix clipping primarily by adding scroll containers, partially clipped glyphs at container edges become ubiquitous in healthy UIs---directly explaining why static single-frame visual detectors suffer severe false-positive rates and why reachability is the practical oracle.
+
+\paragraph{Finding 2: Zero-overflow clipping occurs repeatedly in real apps.}
+In our layout-tree audit of the 16 in-scope commits, \textbf{8/16} exhibit geometric overflow (\texttt{origBounds > bounds}), \textbf{5/16 (31.3\%)} exhibit \texttt{origBounds == bounds} with no geometric trace (e.g., \emph{Ordo}, \emph{Zhihu++}, \emph{NeriPlayer}, and \emph{WUST-Helper} PR~\#42), \textbf{1/16} has its squeezed zero-width node omitted from the exported tree altogether, and \textbf{2/16} lack runtime tree captures.
+We report 5/16 strictly as the observed zero-overflow count in this curated corpus rather than a market-wide prevalence estimate.
+
+\paragraph{Finding 3: Unfolding to a larger viewport can narrow local panes and trigger rigid clipping.}
+In Corpus~C (37 unmodified open-source apps on Mate~X5), rigid non-scrollable text clipping rises from \textbf{1/37 (2.7\%)} folded to \textbf{3/37 (8.1\%)} unfolded.
+For instance, \texttt{harmonygames} renders intact on the folded cover screen, but unfolding triggers ArkUI's two-column \texttt{Navigation} split, narrowing the left menu pane and slicing 49\,px off ``推箱子 开发中\ldots'' (confirmed $0$\,px displacement under live horizontal and vertical swipes); \texttt{hibikiplayer} similarly triggers an 88\,px clip only when unfolded.
+
+\subsection{Empirical-to-Operator Traceability}
+To ensure transparent benchmark grounding without overclaiming empirical provenance, we distinguish two categories of benchmark mechanisms:
+\begin{itemize}
+  \item \textbf{Directly empirically observed mechanisms:} Fixed/non-scroll container overflow and row-width competition (P1, grounded in \emph{Linys Browser}, \emph{Symbolu}, \emph{harmonygames}), paint-level zero-overflow self-clipping (P3, grounded in the 5/16 zero-overflow commits such as \emph{Ordo}, \emph{Zhihu++}, \emph{NeriPlayer}), and unmodified native scroll-peek look-alikes (N1, grounded in the 10/16 scroll-addition fix pattern and 34 unmodified apps).
+  \item \textbf{Controlled framework-physics diagnostic probes:} Insufficient scroll budget inside existing or nested \texttt{Scroll} containers (P2, testing Layer-3's omission of remaining scroll budget $B_{\max}$), code-disabled touch scrolling via \texttt{.enableScrollInteraction(false)} (P4, testing Layer-3's false \texttt{scrollable="true"} export; we explicitly note that disabled touch scrolling is a controlled boundary probe rather than a frequent wild bug), and controlled scroll/marquee recovery physics (N3: bounce, inertia, snap, budget-recovery, and marquee).
+\end{itemize}
+
+% ============================================================================
+% SECTION 4: BENCHMARK & ORACLE
+% ============================================================================
+\section{Executable Benchmark and Bounded-Replay Oracle}
+\label{sec:benchmark}
+
+\subsection{Bounded-Replay Oracle Protocol}
+\label{sec:oracle}
+Existing static datasets equate ``clipped pixels in $S_0$'' with a bug.
+We instead define a detector-independent, executable \textbf{Bounded-Replay Oracle Protocol} $\mathcal{P}$ over a target text component $u$ with initial visible box $B_0(u)$ on a fixed screen posture ($1224{\times}2776$\,px simulator for static captures; $1080{\times}2504$\,px physical Mate~X5 for live runs; cross-device matching uses \texttt{target\_id}, text content, and tree path rather than raw pixel coordinates):
+
+\begin{enumerate}
+  \item \textbf{Initial Screening.} If every character inside $B_0(u)$ renders with intact strokes, $u$ is \texttt{not\_truncation} (\texttt{normal\_baseline}). If explicit ellipsis styling (e.g., \texttt{TextOverflow.Ellipsis}) renders a canonical ellipsis without sheared half-glyphs, $u$ is excluded as \texttt{not\_truncation}. If clipping touches only empty padding whitespace with zero glyph ink loss, $u$ is labeled as an auxiliary \texttt{native\_whitespace\_1px} specificity control (\texttt{not\_truncation}).
+  \item \textbf{Bounded Interactive Replay.} Locate $u$'s nearest ancestor with \texttt{scrollable="true"} and perform at most \textbf{3 conventional swipes} along its primary axis in the container's central band (stroke length 50\%--60\% of viewport extent, avoiding system back-gesture margins $x{<}60$ or $x{>}W{-}60$), settling $2.0$--$3.0$\,s after each swipe before frame capture. Independently, reset to $S_0$ and wait \textbf{3.0\,s} without touch input to capture marquee motion. We strictly separate this oracle protocol budget ($\le 3$ swipes / 3\,s wait) from evaluated agents' action budgets (e.g., 10 actions in $Q_5$).
+  \item \textbf{Per-Glyph Cross-Frame Completeness.} Each glyph missing or sheared in $S_0$ must appear with complete strokes in at least one sampled stable frame ($S_0$, post-swipe settled frames, or $t{=}3.0$\,s frame). Different characters of a long string may appear in different frames, but \emph{a single character may never be pieced together from two half-glyph frames}. Build, navigation, or unexpected page-jump failures are tagged \texttt{env\_fail}/\texttt{inconclusive} and transparently excluded from the denominator rather than coerced into positive/negative labels.
+\end{enumerate}
+
+All benchmark labels are verified via replay frames and manual inspection rather than inferred solely from mutation parameters; a stratified 30-target two-annotator blind verification workbench is deployed to report pre-arbitration Cohen's $\kappa$ prior to camera-ready submission.
+
+\subsection{Why Source-Level AST Mutation}
+Rather than cropping screenshots or perturbing serialized JSON trees, we mutate ArkTS source files and recompile runnable \texttt{.hap} binaries for four reasons:
+(1)~\emph{Pixel--tree synchronization:} post-hoc image or JSON edits break layout-engine consistency between glyph pixels and \texttt{bounds}/\texttt{origBounds};
+(2)~\emph{Physical executability:} only compiled binaries exhibit genuine touch physics (inertia, bounce, snap, budget exhaustion, and marquee timers) on physical hardware;
+(3)~\emph{Authentic framework paint semantics:} our Mate~X5 probe shows that shrinking \texttt{Text.height()} shears glyphs only when \texttt{.clip(true)} is enabled, a Layer-2 behavior synthetic edits cannot faithfully reproduce; and
+(4)~\emph{Fix traceability:} every mutation corresponds to a concrete ArkTS layout pattern.
+
+\subsection{Benchmark Composition and Representative Listings}
+Table~\ref{tab:benchmark} details the complete benchmark of \textbf{393 targets across 119 open-source HarmonyOS apps}, organized by UI layout root cause rather than detector visibility.
+Following strict anti-mixing discipline, we separate \textbf{74 unmodified pages} (45 \texttt{native\_scroll\_peek}, 10 \texttt{native\_whitespace\_1px} auxiliary controls, and 19 unmutated healthy baseline controls) from controlled source mutations (234 positives and 85 controlled recoverable negatives).
+Apps are split disjointly into 74 development apps (259 targets) and \textbf{45 held-out test apps (134 targets: 70 positives, 64 negatives)} so no app appears in both partitions.
+In addition, we construct \textbf{16 pixel-identical counterfactual pairs} across open-source apps where paired variants share the exact same initial frame ($\text{MAE}{=}0.0$ on 16/16 pairs; identical target bounding box on 15/16; 0/16 identical full tree due to altered scroll-content or marquee parameters) yet diverge to opposite labels under bounded replay.
+
+\begin{table*}[t]
+\centering
+\caption{Composition of our executable HarmonyOS text-clipping benchmark ($N{=}393$ targets across 119 open-source apps), organized by UI layout root cause rather than detector visibility. All 234 positives are controlled source-level AST mutations on real open-source pages; negatives comprise 74 unmodified pages (45 native scroll-peek, 10 native 1\,px whitespace, and 19 unmodified healthy comparison controls) plus 85 controlled recoverable screens.}
+\label{tab:benchmark}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllrrc@{}}
+\toprule
+\textbf{Category \& Layout Root Cause} & \textbf{Origin} & \textbf{Operators / Scenarios} & \textbf{All ($N{=}393$)} & \textbf{Apps} & \textbf{Held-Out ($n{=}134$)} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{\textbf{Positives (Clipping Defects under Bounded Replay Protocol \S\ref{sec:oracle})}}} \\
+P1. Fixed / non-scroll overflow & Source AST & \texttt{fixed-parent} (27), \texttt{window-edge} (20), \texttt{child-overflow} (18), & 109 & 59 & 28 \\
+ & & \texttt{row-width-comp.} (18), \texttt{anc.-trans.} (12), \texttt{scale} (12), misc.\ (2) & & & \\
+P2. Insufficient scroll budget & Source AST & \texttt{scroll-content-budget} (36), \texttt{existing-scroll-budget} (18)$^{\dagger}$ & 54 & 38 & 18 \\
+P3. Paint-level self-clipping & Source AST & \texttt{height-clip} (33), \texttt{parent-clip} (12), \texttt{paint-top} (11), & 59 & 31 & 21 \\
+ & & \texttt{width-clip} (1), mixed-page \texttt{paint-top} (2)$^{\ddagger}$ & & & \\
+P4. Scroll disabled in code & Source AST & \texttt{scroll-viewport-clip} (\texttt{enableScrollInteraction(false)}) & 12 & 12 & 3 \\
+\cmidrule(lr){1-6}
+\textbf{Positives Subtotal} & \textbf{Controlled} & \textbf{All compilable ArkTS source mutations} & \textbf{234} & \textbf{93} & \textbf{70} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{\textbf{Negatives (Non-Clipping / Interactively Recoverable Controls)}}} \\
+N1. Native scroll-peek & Unmodified & \texttt{native\_scroll\_peek} (zero code edits) & 45 & 34 & 18 \\
+N2. Native 1\,px whitespace & Unmodified & \texttt{native\_whitespace\_1px} (auxiliary specificity control)$^{\S}$ & 10 & 10 & 3 \\
+N3. Controlled recoverable & Source AST & \texttt{scroll-rec.} (19), \texttt{bounce} (18), \texttt{inertia} (18), & 85 & 64 & 37 \\
+ & & \texttt{budget-rec.} (13), \texttt{snap} (12), \texttt{marquee-rec.} (5) & & & \\
+N4. Healthy baseline controls & Unmodified & \texttt{normal\_baseline} (unmutated comparison pages) & 19 & 15 & 6 \\
+\cmidrule(lr){1-6}
+\textbf{Negatives Subtotal} & \textbf{74 Unmod. + 85 Ctrl.} & \textbf{55 native single pages + 19 healthy controls + 85 recoverable} & \textbf{159} & \textbf{92} & \textbf{64} \\
+\midrule
+\textbf{Total Benchmark} & \textbf{119 OS Apps} & \textit{Containment: $\mathcal{D}_{\text{all}}\,(393) \supset \mathcal{D}_{\text{held-out}}\,(134) \supset \mathcal{D}_{\text{live37}}\,(37) \supset \mathcal{D}_{\text{live32}}\,(32)$} & \textbf{393} & \textbf{119} & \textbf{134} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+$^{\dagger}$Zero-wrapper native \texttt{Scroll} containers without synthetic outer wrappers.
+$^{\ddagger}$Two positive targets inside \texttt{marquee-recovery} mixed pages exhibit top paint-level clipping; listed here by box-level ground-truth mechanism.
+$^{\S}$Sensitivity check: every evaluated detector achieves 0/10 FP on \texttt{native\_whitespace\_1px}; excluding these 10 controls ($N{=}383$) leaves Precision, Recall, and F1 identical to $0.00$\,pp across all detectors, shifting only non-trivial Specificity by $-0.21$ to $-4.05$\,pp (geometric rules remain at 100.0\%).
+\end{minipage}
+\end{table*}
+
+Listings~\ref{lst:vela}--\ref{lst:accounting} illustrate three representative source-level ArkTS mutations extracted directly from our compiled app packages: zero-wrapper scroll-budget exhaustion in \texttt{vela} (\texttt{HtmlPreview.ets}), disabled touch scrolling on a native \texttt{Scroll} bar in \texttt{dailynews} (\texttt{NewsListView.ets}), and height-constrained paint clipping in \texttt{accounting} (\texttt{MainPage.ets}).
+
+\begin{lstlisting}[caption={Zero-wrapper scroll-budget mutation in \texttt{vela} (\texttt{HtmlPreview.ets}:L75--85). Constraining the native \texttt{Row} width leaves \texttt{"Network: off"} 63\,px past the 204\,px scroll ceiling on Mate~X5.},label={lst:vela}]
+Scroll() {
+  Row({ space: 8 }) {
+    Button('Back to editor')...flexShrink(0)
+    Button('Refresh')...flexShrink(0)
+    Button(this.scripts ? 'Scripts: on' : 'Scripts: off')...flexShrink(0)
+    Button(this.network ? 'Network: on' : 'Network: off')...flexShrink(0)
+  }.padding({ left: 8, right: 8, top: 4, bottom: 8 })
+   .width(410.96).clip(false)
+}.scrollable(ScrollDirection.Horizontal).width('100%')
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Disabled touch scroll in \texttt{dailynews} (\texttt{NewsListView.ets}:L156--159). Layer-3 \texttt{dumpLayout} still exports \texttt{scrollable="true"}.},label={lst:dailynews}]
+Scroll() {
+  Row({ space: 20 }) { ForEach(this.categories, (c) => Text(c)) }
+}.scrollable(ScrollDirection.Horizontal).width(209.54)
+ .enableScrollInteraction(false)
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Paint-level self-clipping in \texttt{accounting} (\texttt{MainPage.ets}:L360--367). Removing \texttt{.clip(true)} leaves glyphs intact on Mate~X5; enabling it shears bottom strokes with \texttt{origBounds == bounds}.},label={lst:accounting}]
+Row() {
+  Text(title).fontSize(10).lineHeight(14)
+    .height(9.9556).clip(true)
+}.width(20.15).height(13.93).alignItems(VerticalAlign.Top)
+\end{lstlisting}
+
+\subsection{Construction Leakage Audit}
+Before running evaluations, we audit all serialized layout trees for synthetic side-channels.
+First, our tree sanitizer removes internal metadata (\texttt{accessibilityId}, \texttt{hashcode}, \texttt{hostWindowId}, \texttt{bundleName}, \texttt{abilityName}, \texttt{pagePath}) and asserts that zero probe or operator substrings appear anywhere in serialized inputs.
+Second, because paint-clipping mutations inject \texttt{.clip(true)}, which ArkUI exports as a node-level \texttt{clip="true"} attribute, we evaluate every tree+vision model under both the original native tree ($S_3$-orig) and a controlled \texttt{clip}-stripped tree ($S_3$-noClip, holding the prompt verbatim) to quantify any reliance on \texttt{clip="true"} directly in Section~\ref{sec:eval-static}.
+
+% ============================================================================
+% SECTION 5: EVALUATION
+% ============================================================================
+\section{Empirical Evaluation}
+\label{sec:eval}
+
+Using our executable benchmark and physical hardware testbed, we answer two evaluation research questions:
+\begin{itemize}
+  \item \textbf{RQ2 (Static Paradigms \& Failure Mechanisms):} How effectively do layout-tree rules, single-frame vision models, and high-information tree+vision MLLMs distinguish true text clipping from recoverable look-alikes across all 393 targets, and what mechanisms drive their errors?
+  \item \textbf{RQ3 (Physical-Device Interaction \& Residual Bottlenecks):} On physical hardware ($n{=}37$), what gains do scripted dynamic baselines, passive post-swipe frames, and autonomous live agents deliver, and what residual failure modes remain?
+\end{itemize}
+
+\subsection{Experimental Setup and Baselines}
+\paragraph{Task Formulation.}
+Both static and live evaluations operate at the \emph{target level} (given a target widget's bounding box on a rendered screen, decide \texttt{truncation} vs.\ \texttt{not\_truncation}), decoupling reachability verification from full-screen localization.
+Every visual detector receives two standardized images: (1)~the full screen with a red bounding box (4\,px outward offset, resized to max dimension 1024\,px, JPEG $q{=}90$), and (2)~an unscaled $1{:}1$ native-resolution PNG crop with 120\,px padding and a 10\,px outward red box that never occludes glyph strokes.
+Tree-assisted models additionally receive the compact sanitized tree excerpt (root-to-target ancestor chain, direct children of scrollable ancestors, and target siblings).
+
+\paragraph{Evaluated Paradigms and Models.}
+We evaluate four paradigms, explicitly labeling adapted baselines rather than claiming verbatim re-execution of original research prototypes:
+(i)~\textbf{Layout-tree rules:} $S_2$ (a dVermin-style geometric overflow rule on non-scrollable ancestors) and $S_2^+$ (a diagnostic rule adding viewport-edge checks and scroll-content budget estimation);
+(ii)~\textbf{Vision-only static ($S_1$):} UI-Lens-style single-frame inspection across four flagship MLLM families---\textsc{GPT-6.2}, \textsc{Claude Opus-5.5}, \textsc{Qwen4-Max}, and \textsc{Gemini-4}---plus the open-weight \textsc{Qwen4-35B-A3B};
+(iii)~\textbf{Tree+vision static ($S_3$-orig / $S_3$-noClip):} the same five models receiving both crops and sanitized layout trees;
+(iv)~\textbf{Physical Huawei Mate~X5 live evaluation ($n{=}37$):} from the 134 held-out targets, we stratified-sampled 60 targets across all 7 mechanism groups; 44 had complete local source archives, and \textbf{37} (27 positives, 10 negatives) built and navigated cleanly on Mate~X5 (7 excluded due to build dependencies or deep-navigation failures, never counted as detector errors; an earlier 32-target cohort is strictly nested inside these 37). On these 37 live targets, we compare a ReFLAIR-style fixed-box swipe script ($Q_6$ Fixed-Box), a diagnostic node-tracking script ($Q_6$ Node-Tracking), live initial-frame MLLM inference ($R_0$), passive post-swipe visual replay ($R_1$/$E_2$, sharing base prompt \texttt{PROMPT\_S3} plus a 4-line runtime-frame addendum), and closed-loop autonomous live agents ($Q_5$, up to 10 actions / 180\,s with \texttt{swipe}/\texttt{wait}/\texttt{tap} tools and per-step pixel-change feedback).
+
+\paragraph{Strict Scoring and Stability.}
+All evaluations use strict JSON parsing: malformed responses (\texttt{parse\_error}) or API errors are retained in the denominator and scored as incorrect (FN on positives, FP on negatives).
+To quantify API sampling variance under default temperatures, we run 3 independent rounds on the 134 held-out targets for \textsc{GPT-6.2}, \textsc{Gemini-4}, \textsc{Qwen4-35B-A3B}, and reference \textsc{Claude Opus-5} (observed F1 SDs: 0.5\%--3.7\%; \textsc{Claude Opus-5.5} and \textsc{Qwen4-Max} are evaluated in single-round flagship runs).
+Paired per-target correctness comparisons report exact two-sided McNemar $p$-values (exploratory, unadjusted for multiplicity or within-app clustering).
+
+\subsection{RQ2: Static Detection Effectiveness and Failure Mechanisms}
+\label{sec:eval-static}
+
+Table~\ref{tab:static-main} reports zero-shot static performance across all 393 targets and the 134 held-out targets, and Table~\ref{tab:s2-attrib} breaks down exact geometric rule misses across all 234 positives.
+Three core findings emerge.
+
+\begin{table*}[t]
+\centering
+\caption{Zero-shot static detection performance across all $N{=}393$ benchmark targets (234 positives, 159 negatives) and the app-disjoint held-out subset ($n{=}134$, 45 apps). For tree+vision baselines ($S_3$), we report both original native trees ($S_3$-orig) and \texttt{clip}-stripped controls ($S_3$-noClip), with unrounded F1 deltas and nominal unadjusted exact two-sided McNemar $p$-values on paired per-target correctness.}
+\label{tab:static-main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrc@{}}
+\toprule
+\textbf{Paradigm} & \textbf{Detector / Model} & \textbf{P (\%)} & \textbf{R (\%)} & \textbf{Spec (\%)} & \textbf{F1 ($N{=}393$)} & \textbf{$\Delta_{\text{noClip}}$ (paired $p$)} & \textbf{Held-Out $n{=}134$ F1} & \textbf{Runs} \\
+\midrule
+Layout Rule & $S_2$ (dVermin-style overflow) & 100.0 & 41.9 & 100.0 & \textbf{59.0} & --- & 58.6 & det. \\
+\midrule
+Vision-Only & \textsc{Claude Opus-5.5} (flagship) & 75.7 & 77.4 & 63.5 & \textbf{76.5} & --- & 68.0 & 1 / 1 \\
+($S_1$) & \textsc{GPT-6.2} (flagship) & 74.1 & 73.5 & 62.3 & \textbf{73.8} & --- & $66.8 \pm 0.7$ & 1 / 3 \\
+ & \textsc{Qwen4-Max} (flagship) & 67.0 & 58.1 & 57.9 & \textbf{62.2} & --- & 58.7 & 1 / 1 \\
+ & \textsc{Gemini-4} (flagship) & 58.6 & 58.1 & 39.6 & \textbf{58.4} & --- & $56.5 \pm 0.5$ & 1 / 3 \\
+ & \textit{Qwen4-35B-A3B (open MoE)} & 59.8 & 49.6 & 50.9 & 54.2 & --- & $49.0 \pm 0.8$ & 1 / 3 \\
+\midrule
+Tree+Vision & \textsc{GPT-6.2} ($S_3$-orig / noClip) & 97.5 / 97.4 & 82.5 / 80.3 & 96.9 / 96.9 & \textbf{89.4 / 88.1} & $-1.3$ ($p{=}.332$) & $86.1{\pm}1.1$ / $82.0{\pm}0.6$ & 1 / 3 \\
+($S_3$) & \textsc{Claude Opus-5.5} ($S_3$-orig / noClip) & 92.3 / 94.6 & 76.5 / 75.2 & 90.6 / 93.7 & \textbf{83.6 / 83.8} & $+0.2$ ($p{=}.824$) & 77.4 / 79.3 & 1 / 1 \\
+ & \textsc{Qwen4-Max} ($S_3$-orig / noClip) & 94.4 / 95.2 & 58.1 / 50.9 & 95.0 / 96.2 & \textbf{72.0 / 66.3} & $-5.7$ ($p{=}.020$) & 73.0 / 66.7 & 1 / 1 \\
+ & \textsc{Gemini-4} ($S_3$-orig / noClip) & 61.0 / 59.6 & 59.4 / 56.8 & 44.0 / 43.4 & \textbf{60.2 / 58.2} & $-2.0$ ($p{=}.265$) & $58.8{\pm}0.7$ / $55.5{\pm}0.9$ & 1 / 3 \\
+ & \textit{Qwen4-35B-A3B (open, noClip)} & 90.7 & 45.7 & 93.1 & 60.8 & --- & $56.5 \pm 1.0$ & 1 / 3 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textbf{Runs} indicates evaluation runs on ($N{=}393$ / $n{=}134$). All 393 static runs have \texttt{parse\_error=0}. Stripping \texttt{clip="true"} yields a nominal paired drop for \textsc{Qwen4-Max} ($-5.7$\,pp F1, $+11/{-}26$, $p{=}.020$) while remaining non-significant for \textsc{GPT-6.2}, \textsc{Claude Opus-5.5} ($+0.2$\,pp, $+11/{-}9$, $p{=}.824$), and \textsc{Gemini-4} ($p \ge .265$). Diagnostic $S_2^+$ achieves 82.4\% F1 (164/234 TP, 0 FP; Table~\ref{tab:s2-attrib}). Earlier \textsc{Claude Opus-5} reference runs scored 58.3\% ($S_1$) and 62.2\%/59.6\% ($S_3$-orig/noClip).
+\end{minipage}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Exact per-operator TP/FN breakdown for static geometric rules $S_2$ (98/234 TP, 0 FP) and $S_2^+$ (164/234 TP, 0 FP) across all 234 benchmark positives.}
+\label{tab:s2-attrib}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+\textbf{Positive Operator} & \textbf{Pos.} & \textbf{$S_2$ TP/FN} & \textbf{$S_2^+$ TP/FN} & \textbf{Why Missed} \\
+\midrule
+\texttt{fixed-parent-clip} & 27 & 27 / 0 & 27 / 0 & --- \\
+\texttt{child-overflow-clip} & 18 & 18 / 0 & 18 / 0 & --- \\
+\texttt{row-width-competition} & 18 & 18 / 0 & 18 / 0 & --- \\
+\texttt{window-edge-clip} & 20 & 10 / 10 & 20 / 0 & $S_2$ skips screen edge \\
+\texttt{ancestor-translate-clip} & 12 & 11 / 1 & 12 / 0 & Ancestor viewport edge \\
+\texttt{content-scale-clip} & 12 & 11 / 1 & 12 / 0 & Scaled viewport edge \\
+\texttt{translate}/\texttt{ws-clip} & 2 & 2 / 0 & 2 / 0 & --- \\
+\midrule
+\texttt{scroll-content-budget} & 36 & 0 / 36 & 36 / 0 & Inside \texttt{scrollable=true} \\
+\texttt{existing-scroll-budget} & 18 & 0 / 18 & 18 / 0 & Inside native \texttt{Scroll} \\
+\midrule
+\texttt{height-clip} & 33 & 0 / 33 & 0 / 33 & \texttt{origBounds == bounds} \\
+\texttt{parent-clip} & 12 & 0 / 12 & 0 / 12 & \texttt{origBounds == bounds} \\
+\texttt{scroll-viewport-clip} & 12 & 0 / 12 & 0 / 12 & \texttt{scrollable=true}, touch off \\
+\texttt{paint-top-clip} & 11 & 1 / 10 & 1 / 10 & 10/11 have \texttt{orig == bounds} \\
+mixed-page \texttt{paint-top} & 2 & 0 / 2 & 0 / 2 & \texttt{origBounds == bounds} \\
+\texttt{width-clip} & 1 & 0 / 1 & 0 / 1 & \texttt{origBounds == bounds} \\
+\midrule
+\textbf{Total Positives} & \textbf{234} & \textbf{98 / 136} & \textbf{164 / 70} & \textbf{$S_2^+$ misses: 70/234 (29.9\%)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{1. Geometric rules suffer structural recall ceilings.}
+The dVermin-style rule $S_2$ achieves 100.0\% precision and 100.0\% specificity, yet detects only \textbf{98/234 positives (41.9\% recall, 59.0\% F1)}.
+Adding screen-edge checks and scroll-content budget estimation ($S_2^+$) recovers all 12 fixed-overflow misses and all 54 scroll-budget positives (lifting F1 to 82.4\%), yet still misses \textbf{70/234 positives (29.9\%)}: 58/59 paint-level self-clipping targets where \texttt{origBounds == bounds} (including 0/33 on \texttt{height-clip}) plus all 12 disabled-scroll targets (0/12).
+
+\paragraph{2. Vision-only MLLMs cannot separate recoverable look-alikes.}
+Even when prompts explicitly instruct models to exclude normal scrollable peeks and marquees, vision-only $S_1$ achieves only \textbf{54.2\%--76.5\% F1}, with specificity ranging from 39.6\% (\textsc{Gemini-4}) to 63.5\% (\textsc{Claude Opus-5.5}, still 58/159 false alarms).
+On our 16 pixel-identical counterfactual pairs, any deterministic single-frame visual classifier has a theoretical $0/16$ pairwise separation ceiling; stochastic $S_1$ runs achieve only 0--1/16 across flagships (\textsc{GPT-6.2} 1/16, \textsc{Claude Opus-5.5} 1/16, \textsc{Qwen4-Max} 1/16, \textsc{Gemini-4} 0/16).
+
+\paragraph{3. Tree+vision MLLMs exhibit metadata-trust collapse on unexported reachability.}
+Supplying layout trees raises overall F1 (e.g., \textsc{GPT-6.2} $73.8\% \to 89.4\%$, \textsc{Claude Opus-5.5} $76.5\% \to 83.6\%$, \textsc{Qwen4-Max} $62.2\% \to 72.0\%$), yet produces severe regressions wherever \texttt{scrollable="true"} hides unexported physics (Figure~\ref{fig:static-failures}a): on the 54 scroll-budget positives, \textsc{Qwen4-Max} recall drops from \textbf{35/54 (64.8\%)} under $S_1$ to \textbf{14/54 (25.9\%)} under $S_3$-orig and \textbf{3/54 (5.6\%)} under $S_3$-noClip (including \textbf{0/18} on zero-wrapper \texttt{existing-scroll-budget-clip}), and open-weight \textsc{Qwen4-35B-A3B} drops from \textbf{68.5\%} to \textbf{38.9\%}; on code-disabled scrolling (\texttt{scroll-viewport-clip}), \textsc{Claude Opus-5.5} drops from \textbf{9/12 (75.0\%)} under $S_1$ to \textbf{1/12 (8.3\%)} under $S_3$, while also catching only \textbf{5/18 (27.8\%)} zero-wrapper scroll-budget defects and \textbf{15/33 (45.5\%)} paint-level \texttt{height-clip} targets.
+Verbatim model rationales confirm over-reliance on \texttt{scrollable="true"}: on \texttt{vela}, \textsc{Opus-5} states \emph{``its parent Scroll container is scrollable, so this is normal horizontal scroll peek content that can be scrolled into view,''} and on \texttt{dailynews} (disabled scroll), \textsc{GPT-6.2} concludes \emph{``its row extends to x=1524, so scrolling can reveal the full label.''}
+Meanwhile, \textsc{Gemini-4} largely fails to exploit tree structure, still misflagging 33/45 (73.3\%) unmodified \texttt{native\_scroll\_peek} targets.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/Fig4_Static_Failure_Cases_v3.pdf}
+  \caption{Representative static failure modes across our 393-target HarmonyOS benchmark with verbatim model rationales.
+  \textbf{(a) Scroll-budget metadata collapse (\texttt{vela}):} Providing the layout tree causes Qwen4-Max and Claude Opus-5 to cite \texttt{scrollable="true"} and miss budget-exhausted clipping.
+  \textbf{(b) Paint-level 0-action miss (\texttt{accounting}):} At $1\times$ resolution with \texttt{origBounds == bounds}, models overlook subtle bottom-stroke shearing; $4\times$ magnification with boundary guidance lifts GPT-6.2 F1 from 59.3\% to 97.3\% ($n=57$).
+  \textbf{(c) Disabled touch scrolling (\texttt{dailynews}) and standalone \texttt{Marquee()} probe:} Neither disabled scrolling nor active marquee playback is exported in the static tree.}
+  \label{fig:static-failures}
+\end{figure*}
+
+\subsection{RQ3: Physical Mate X5 Dynamic Evaluation and Residual Bottlenecks}
+\label{sec:eval-live}
+
+Table~\ref{tab:live-37} and Figure~\ref{fig:dynamic-breakdown} summarize matched dynamic performance on the 37 physical Mate~X5 targets (27 positives, 10 negatives).
+
+\begin{table*}[t]
+\centering
+\caption{Matched dynamic evaluation on physical Huawei Mate~X5 ($n{=}37$: 27 positives, 10 negatives). Panel~(A) and Panel~(B) use independent column specifications. F1 deltas are unrounded; exact two-sided McNemar $p$-values test paired per-target correctness flips ($+b/{-}c$, exploratory). Strict scoring counts malformed responses (\texttt{parse\_error}) as incorrect.}
+\label{tab:live-37}
+
+\vspace{2pt}
+\noindent\textbf{Panel (A): Non-MLLM Rule \& Script Baselines / Diagnostics ($n{=}37$)}\par
+\vspace{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrcl@{}}
+\toprule
+\textbf{Method} & \textbf{Modality} & \textbf{P (\%)} & \textbf{R (\%)} & \textbf{Spec (\%)} & \textbf{F1 (\%)} & \textbf{TP / FP / FN / TN} & \textbf{Diagnostic Note} \\
+\midrule
+$S_2$ (dVermin-style) & Static tree & 100.0 & 37.0 & 100.0 & 54.1 & 10 / 0 / 17 / 10 & Non-scroll overflow rule \\
+$S_2^+$ (scroll-budget diag.) & Static tree & 100.0 & 51.9 & 100.0 & 68.3 & 14 / 0 / 13 / 10 & Misses paint \& disabled scroll \\
+$Q_6$ ReFLAIR-style Fixed-Box & Dynamic script & 93.8 & 55.6 & 90.0 & 69.8 & 15 / 1 / 12 / 9 & Outer scroll fools fixed box \\
+$Q_6$ Node-Tracking (diag.) & Dynamic script & 87.1 & 100.0 & 60.0 & 93.1 & 27 / 4 / 0 / 6 & Default-positive rule: 4/10 FP \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{6pt}
+\noindent\textbf{Panel (B): Four Frontier MLLM Families + Open-Weight Reference ($n{=}37$, strict scoring)}\par
+\vspace{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrlrl@{}}
+\toprule
+\textbf{Model Family} & \textbf{$S_3$-noClip} & \textbf{Live $R_0$} & \textbf{Passive $R_1$} & \textbf{Active $Q_5$} & \textbf{TP / FP / FN / TN} & \textbf{$\Delta_{\text{F1}}$ (Arm)} & \textbf{Paired Correctness $p$ (Flips)} \\
+\midrule
+\textsc{GPT-6.2} (flagship) & 72.7 & 69.8 & \textbf{92.0} & \textbf{92.0} & $R_1$: 23/0/4/10; $Q_5$: 23/0/4/10 & $+22.2$ ($R_0{\to}R_1$) & $p{=}.0039$ ($+9/{-}0$, $R_0{\to}R_1$) \\
+ & & & & & & $+19.3$ ($S_3{\to}Q_5$) & $p{=}.0386$ ($+10/{-}2$, $S_3{\to}Q_5$) \\
+\textsc{Gemini-4} (flagship) & 50.0 & 79.2$^{\dagger}$ & \textbf{96.2}$^{\dagger}$ & --- & $R_1$: 25/0/2/10 & $+17.0$ ($R_0{\to}R_1$) & $p{=}.0215$ ($+9/{-}1$, $R_0{\to}R_1$) \\
+\textsc{Qwen4-Max} (flagship) & 60.0 & 69.8 & 68.3 & \textbf{80.0} & $R_1$: 14/0/13/10; $Q_5$: 18/0/9/10 & $-1.5$ ($R_0{\to}R_1$) & $p{=}1.000$ ($+1/{-}1$, $R_0{\to}R_1$) \\
+ & & & & & & $+20.0$ ($S_3{\to}Q_5$) & $p{=}.0391$ ($+8/{-}1$, $S_3{\to}Q_5$) \\
+ & & & & & & $+11.7$ ($R_1{\to}Q_5$) & $p{=}.2188$ ($+5/{-}1$, $R_1{\to}Q_5$) \\
+\textsc{Claude Opus-5.5} (flagship) & 68.2 & 72.7 & \textbf{85.7} & \textit{TBD}$^{\ddagger}$ & $R_0$: 16/1/11/9; $R_1$: 21/1/6/9 & $+13.0$ ($R_0{\to}R_1$) & $p{=}.1797$ ($+7/{-}2$, $R_0{\to}R_1$) \\
+\textit{Qwen4-35B-A3B (open)} & 44.4 & 36.8$^{\dagger}$ & 52.6$^{\dagger}$ & --- & $R_1$: 10/1/17/9 & $+15.8$ ($R_0{\to}R_1$) & $p{=}.0312$ ($+6/{-}0$, $R_0{\to}R_1$) \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textbf{Configuration note:} $Q_5$ differs from $R_1$ in action budget (up to 10 actions), closed-loop visual/tree feedback, and an explicit prompt reminder not to blindly trust \texttt{scrollable="true"}; comparisons evaluate complete system configurations rather than single-variable causal controls.
+$^{\dagger}$Strict \texttt{parse\_error} counts under the 1,200-token non-GPT cap in $R_0$/$R_1$: \textsc{Gemini-4} (4/$R_0$, 1/$R_1$), \textsc{Qwen4-35B} (4/$R_0$, 4/$R_1$); \textsc{Claude Opus-5.5} (8,000-token budget), \textsc{GPT-6.2}, \textsc{Qwen4-Max}, and all $Q_5$ arms had 0 errors.
+$^{\ddagger}$Active live-device $Q_5$ on Mate~X5 for \textsc{Claude Opus-5.5} is scheduled once hardware reconnects; earlier \textsc{Claude Opus-5} reference runs achieved $R_0$ 25.0\% $\to$ $R_1$ 50.0\% $\to$ $Q_5$ 68.3\% (14/0/13/10, $p{=}.0034$).
+\textbf{Zero-FP uncertainty:} 0/10 FP yields a two-sided 95\% Clopper--Pearson FPR upper endpoint of 30.8\% (one-sided: 25.9\%) per model.
+\end{minipage}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/Fig5_Dynamic_Trace_Breakdown_v3.pdf}
+  \caption{Physical Huawei Mate~X5 live evaluation breakdown ($n=37$ held-out targets: 27 positives, 10 negatives).
+  Comparing static initial observation ($S_3\text{-noClip}$), passive post-swipe visual replay ($E_2$, sharing base prompt \texttt{PROMPT\_S3} plus a 4-line runtime-frame addendum), active autonomous agents ($Q_5$), and ReFLAIR-style scripted swipe baselines ($Q_6$) shows that post-swipe frames lift F1 for three of four flagship families (GPT-6.2 F1 $69.8\% \rightarrow 92.0\%$, Gemini-4 F1 $79.2\% \rightarrow 96.2\%$, Claude Opus-5 F1 $25.0\% \rightarrow 50.0\%$), active device probing further lifts Qwen4-Max (F1 $68.3\% \rightarrow 80.0\%$) and Claude Opus-5 (F1 $50.0\% \rightarrow 68.3\%$), and 25 of 26 pooled residual active-agent misses across GPT-6.2 ($4/4$), Qwen4-Max ($9/9$), and Claude Opus-5 ($12/13$) occur with zero actions on paint-level height-clipped glyphs.}
+  \label{fig:dynamic-breakdown}
+\end{figure*}
+
+\paragraph{1. Scripted dynamic heuristics fail on nested scroll drift and visual semantics.}
+ReFLAIR-style fixed-box pixel differencing ($Q_6$ Fixed-Box) reaches only \textbf{69.8\% F1 (55.6\% recall)}.
+On \texttt{pdftool} (``PDF 工具'', 36\,px horizontal overflow inside an outer vertical list), a vertical swipe translates the outer list so new text enters the fixed screen region (\texttt{fixed\_diff}=0.325 $>0.12$), fooling the heuristic into marking the scrolled-away target as ``recovered.''
+Adding node-identity tracking ($Q_6$ Node-Tracking) lifts recall to 100.0\% (27/27), but because pure geometry lacks visual semantics, its default-positive fallback misflags 4/10 healthy or recoverable negatives (specificity drops to 60.0\%, e.g., \texttt{todolist} normal baseline).
+
+\paragraph{2. Post-swipe runtime evidence lifts three of four flagship families, while active probing breaks tree-prior collapse.}
+Appending scripted post-swipe frames ($R_0 \to R_1$) lifts three of four flagship families---\textsc{GPT-6.2} ($69.8\% \to 92.0\%$ F1, $+9/{-}0$, $p{=}.0039$), \textsc{Gemini-4} ($79.2\% \to 96.2\%$ F1, $+9/{-}1$, $p{=}.0215$), and \textsc{Claude Opus-5.5} ($72.7\% \to 85.7\%$ F1, $+7/{-}2$, $p{=}.1797$, 0 parse errors)---as well as open-weight \textsc{Qwen4-35B} ($36.8\% \to 52.6\%$, $p{=}.0312$).
+By contrast, \textsc{Qwen4-Max} remains flat ($69.8\% \to 68.3\%$, $p{=}1.000$): even with post-swipe frames attached, it still cites \texttt{scrollable="true"} on \texttt{vela} and \texttt{dailynews} and misses all 5 scroll-budget/disabled-scroll targets.
+Under the active live-agent configuration ($Q_5$), however, \textsc{Qwen4-Max} executes multiple swipes, observes 0.000 pixel change after exhausting the 204\,px budget on \texttt{vela} and four zero-movement swipes on \texttt{dailynews}, flips all 7 scroll-budget and disabled-scroll cases to TP, and rises to \textbf{80.0\% F1} ($S_3{\to}Q_5$ $p{=}.0391$); \textsc{Claude Opus-5} similarly rises to \textbf{68.3\% F1} ($R_0{\to}Q_5$ $p{=}.0034$).
+
+\paragraph{3. Residual live-agent misses concentrate in zero-action sub-glyph blindness.}
+Across all three active live agents, we observe \textbf{0/10 FP} on negatives (each carrying a 95\% Clopper--Pearson upper bound of 30.8\% two-sided due to $n_{\text{neg}}{=}10$), while \textbf{25 of 26 (96.2\%)} pooled residual misses (\textsc{GPT-6.2} 4/4, \textsc{Qwen4-Max} 9/9, \textsc{Opus-5} 12/13) occur with \emph{zero actions taken} on paint-level height-clipped glyphs where \texttt{origBounds == bounds} (e.g., \texttt{accounting} ``统计'' and \texttt{wavecast} ``应用详情'').
+Because models perceive the slightly sheared glyphs as intact at $1\times$ resolution (e.g., \textsc{GPT-6.2}: \emph{``Both characters in the highlighted `统计' tab label are fully visible, with no clipped strokes''}), they terminate immediately without acting.
+In a follow-up composite visual diagnostic ($E_1$, pairing paint-clipped positives with healthy/scroll negatives), providing a $4\times$ magnified crop with a 1\,px dashed target boundary and stroke-inspection addendum lifts \textsc{GPT-6.2} F1 from \textbf{59.3\% to 97.3\%} ($n{=}57$), \textsc{Qwen4-Max} from \textbf{48.0\% to 78.8\%} ($n{=}38$ held-out), and \textsc{Claude Opus-5.5} from \textbf{48.0\% to 78.8\%} ($n{=}38$ held-out, Spec 94.7\%, $+7/{-}1$, $p{=}.0703$), whereas \textsc{Gemini-4} already reaches 94.4\% at $1\times$, confirming that once interaction resolves reachability, sub-glyph visual acuity becomes the primary residual bottleneck.
+
+% ============================================================================
+% SECTION 6: RELATED WORK & THREATS TO VALIDITY
+% ============================================================================
+\section{Related Work and Threats to Validity}
+\label{sec:related-threats}
+
+\subsection{Related Work}
+\paragraph{Visual UI Display Defect Detection.}
+OwlEyes~\cite{liu2020owleyes} and Nighthawk~\cite{liu2023nighthawk} train deep visual classifiers and localizers on static Android screenshots to spot display issues including text overlap, occlusion, and component clipping.
+UI-Lens~\cite{xiang2026uilens} benchmarks general MLLMs on multilingual UI display defects, and XBIDetective~\cite{grewal2026xbidetective} applies VLMs to cross-browser visual inconsistencies.
+These single-frame visual methods check pixel anomaly existence rather than whether missing glyphs are interactively recoverable, leading to high false-positive rates on native scrollable peeks.
+
+\paragraph{Cross-Configuration Layout and Setting Testing.}
+dVermin~\cite{su2022dvermin} detects mobile font-scaling defects by comparing layout trees across default and enlarged display scales; SUDFinder~\cite{huang2026sudfinder} renders XML layouts across Android system settings to spot setting-related display bugs; Trident~\cite{liu2025trident} uses visual semantics for non-crash functional bugs.
+Whereas these tools use cross-configuration inconsistency as their oracle, our work focuses on interactive reachability within a fixed posture and demonstrates that even dual-bound layout trees miss zero-overflow paint clipping and unexported scroll physics.
+
+\paragraph{Dynamic Accessibility and Reflow Testing.}
+A11yNavigator~\cite{jain2025a11ynavigator} and TIMESTUMP~\cite{mehralian2025timestump} analyze screen-reader navigation barriers and dynamic content announcements, targeting assistive-technology focusability rather than sub-glyph visual completeness.
+PinATA~\cite{chevrot2025pinata} evaluates autonomous web test agents on natural-language test cases.
+Closest to our dynamic baselines, ReFLAIR~\cite{he2026reflair} combines scrolling and LLM-guided expansion to detect responsive web reflow faults.
+Our native mobile evaluation reveals failure modes specific to nested mobile scrolling---notably fixed-box outer-scroll drift and zero-action sub-glyph misses---and contributes an executable mobile benchmark with pixel-identical counterfactual pairs.
+
+\subsection{Threats to Validity}
+\paragraph{Construct Validity.}
+Our bounded-replay oracle ($\le 3$ swipes / 3.0\,s wait) captures stable settled frames rather than high-frequency continuous video; consequently, all positive labels strictly denote \emph{not revealed under our bounded replay protocol} rather than universal permanent unreachability (very slow marquees or deep multi-swipe lists fall outside protocol bounds).
+In dynamic evaluation, $Q_5$ differs from $R_1$/$E_2$ in action budget, closed-loop per-step $1{:}1$ crops/trees, and an explicit prompt reminder not to blindly trust \texttt{scrollable="true"}; similarly, $E_1$ bundles $4\times$ magnification, tighter padding, dashed boundaries, and stroke-inspection wording.
+We therefore report $Q_5$ vs.\ $R_1$ strictly as system-configuration comparisons and $E_1$ as an exploratory composite visual diagnostic rather than single-variable causal ablations.
+
+\paragraph{Internal Validity.}
+All 234 positive targets are controlled source-level AST mutations on real open-source apps; unmodified native pages contribute 74 negatives but zero wild positives.
+While stripping \texttt{clip="true"} affects \textsc{GPT-6.2}, \textsc{Opus-5}, and \textsc{Gemini-4} minimally ($-1.3$ to $-2.6$\,pp, $p \ge .265$), it causes a nominal $-5.7$\,pp drop ($p{=}.020$) on \textsc{Qwen4-Max}, and removing one attribute cannot rule out all subtler structural cues (such as \texttt{origBounds} deltas).
+In addition, the 1,200-token cap used for non-GPT models in $R_0$/$R_1$ caused 1--4 truncated \texttt{parse\_error}s on reasoning models (zero on \textsc{GPT-6.2}, \textsc{Qwen4-Max}, $Q_5$, and all 393 static runs); increasing token budgets for thinking models is a priority artifact update.
+
+\paragraph{External Validity.}
+Our executable benchmark targets HarmonyOS ArkUI and our physical live evaluation uses a single device (Huawei Mate~X5, $n{=}37$).
+We strictly isolate five denominators throughout the paper---all 393 targets (119 apps), 134 held-out targets (45 apps), 37 physical live targets (nesting 32), 47$\to$16 public commits, and 37 unmodified dual-posture apps (74 screen states)---and never extrapolate quantitative scores across platforms or equate controlled positive ratios with wild prevalence.
+
+\paragraph{Conclusion Validity.}
+Default API sampling introduces modest variance (3-round held-out F1 SD 0.5\%--3.7\%).
+All exact McNemar $p$-values are exploratory without multiplicity or app-cluster adjustments, and observing 0/10 FP on live agents carries a two-sided 95\% Clopper--Pearson upper endpoint of 30.8\% per model.
+Two-annotator blind inter-rater reliability ($\kappa$) on a stratified 30-target sample will be finalized and reported prior to camera-ready submission.
+
+% ============================================================================
+% SECTION 7: CONCLUSION
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Text clipping in mobile UIs is fundamentally an interactive reachability problem rather than a static pixel-cutting problem.
+Through an empirical study of 47 public HarmonyOS clipping commits (16 strictly in-scope defects) and 37 unmodified dual-posture apps, an executable source-compiled benchmark of 393 targets across 119 open-source apps (including 16 pixel-identical counterfactual pairs), and a cross-paradigm evaluation spanning static rules, five MLLMs, dynamic scripts, and physical Huawei Mate~X5 live execution, we show that static detection faces two structural observability gaps---unexported runtime scroll/marquee physics and zero-overflow paint-level glyph clipping---that persist even under dual-bound layout trees.
+Runtime interaction resolves reachability ambiguity and breaks tree-prior collapse, shifting the remaining challenge to fine-grained sub-glyph visual perception.
+Our executable benchmark, replay protocol, and verification artifacts provide a grounded testbed for developing reachability-aware mobile UI testing tools.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

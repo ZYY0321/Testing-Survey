@@ -1,0 +1,76 @@
+% ISSTA 2027 Publication-Grade Figure Environments (Iter 8 Final Signoff)
+% Copy-paste ready ACM two-column figure* blocks pointing to the 5 DOM-audited,
+% 100% open-source vector PDFs in figs/ (plus optional Fig_E2 lift chart).
+% Every caption is calibrated against the 5 submission redlines and Iter-8 3-model audit.
+
+% -------------------------------------------------------------------------
+% Figure 1: Counterfactual Teaser (Section 1 / Page 1)
+% -------------------------------------------------------------------------
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/Fig1_Counterfactual_Teaser_v1.pdf}
+  \caption{Pixel-identical static screens diverge under bounded interaction (Pair~P12, open-source \texttt{vela}).
+  \textbf{(a)} Both compiled variants share an identical initial frame $S_0$ ($\text{MAE}=0.0$; identical decoded RGB SHA-256) with \texttt{"Network: off"} cut at the right viewport edge ($x=1080$) inside an ancestor \texttt{Scroll} whose Layer~3 tree exports \texttt{scrollable="true"} without exporting remaining scroll budget.
+  \textbf{(b1)} After one swipe on a physical Huawei Mate~X5, the healthy control reveals the full button intact (\texttt{not\_truncation}).
+  \textbf{(b2)} The budget-exhausted variant hits its 204\,px scroll ceiling while leaving 63\,px (\texttt{"f"}) off-screen (\texttt{truncation}).
+  Across all 16 pixel-identical pairs, deterministic vision-only classifiers receiving identical initial frames have a $0/16$ pairwise separation ceiling by construction, whereas stochastic MLLM runs achieve only $0$--$2/16$ via sampling noise.}
+  \label{fig:teaser-counterfactual}
+\end{figure*}
+
+% -------------------------------------------------------------------------
+% Figure 2: Three-Layer UI Pipeline & Two Structural Evidence Gaps (Section 2)
+% -------------------------------------------------------------------------
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/Fig2_ThreeLayer_BlindSpots_v2.pdf}
+  \caption{Three-layer rendering-to-tree projection and two structural observability gaps that persist even under HarmonyOS's dual-bound (\texttt{origBounds} + \texttt{bounds}) inspection tree.
+  \textbf{(a) Gap~1 (Unexported Runtime Reachability):} Layer~3 exports \texttt{scrollable="true"} but omits remaining scroll budget $B_{\max}$, touch-scroll enablement, and marquee playback state, causing static rules to miss scroll-budget defects and inducing flagship MLLMs to over-trust \texttt{scrollable="true"}.
+  \textbf{(b) Gap~2 (Paint-Level Glyph Clipping):} A physical Mate~X5 A/B probe on open-source \texttt{accounting} (\texttt{"统计"}) confirms that toggling \texttt{.clip(true)} shears bottom glyph strokes at Layer~2 while leaving Layer~1 rectangles unchanged (\texttt{origBounds == bounds}, zero geometric overflow).}
+  \label{fig:three-layer-gaps}
+\end{figure*}
+
+% -------------------------------------------------------------------------
+% Figure 3: Empirical Study Funnel & Taxonomy Grounding (Section 3)
+% -------------------------------------------------------------------------
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/Fig3_Empirical_Funnel_and_Grounding_v2.pdf}
+  \caption{Empirical triage funnel over 47 public HarmonyOS UI clipping commits and grounding of our benchmark operators.
+  Manual source-and-runtime triage isolates 16 strictly in-scope text glyph-clipping defects (31 boundary items—including 9 premature-ellipsis symptoms, 6 occlusions, and 5 off-screen widgets—are separated rather than pooled).
+  Among the 16 in-scope fixes, developers most frequently add scroll reachability ($10/16 = 62.5\%$; $28/47 = 59.6\%$ across all 47 commits), and $5/16$ exhibit zero geometric overflow in the exported layout tree.}
+  \label{fig:empirical-funnel}
+\end{figure*}
+
+% -------------------------------------------------------------------------
+% Figure 4: Qualitative Static Failure Cases (Section 5.1)
+% -------------------------------------------------------------------------
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/Fig4_Static_Failure_Cases_v3.pdf}
+  \caption{Representative static failure modes across our 393-target HarmonyOS benchmark with verbatim model rationales.
+  \textbf{(a) Scroll-budget metadata collapse (\texttt{vela}):} Providing the layout tree causes Qwen4-Max and Claude Opus-5 to cite \texttt{scrollable="true"} and miss budget-exhausted clipping.
+  \textbf{(b) Paint-level 0-action miss (\texttt{accounting}):} At $1\times$ resolution with \texttt{origBounds == bounds}, models overlook subtle bottom-stroke shearing; $4\times$ magnification with boundary guidance lifts GPT-6.2 F1 from 59.3\% to 97.3\% ($n=57$).
+  \textbf{(c) Disabled touch scrolling (\texttt{dailynews}) and standalone \texttt{Marquee()} probe:} Neither disabled scrolling nor active marquee playback is exported in the static tree.}
+  \label{fig:static-failures}
+\end{figure*}
+
+% -------------------------------------------------------------------------
+% Figure 5: Physical Mate X5 Dynamic Trace Breakdown (Section 5.2)
+% -------------------------------------------------------------------------
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/Fig5_Dynamic_Trace_Breakdown_v3.pdf}
+  \caption{Physical Huawei Mate~X5 live evaluation breakdown ($n=37$ held-out targets: 27 positives, 10 negatives).
+  Comparing static initial observation ($S_3\text{-noClip}$), passive post-swipe visual replay ($E_2$, sharing base prompt \texttt{PROMPT\_S3} plus a 4-line runtime-frame addendum), active autonomous agents ($Q_5$), and ReFLAIR-style scripted swipe baselines ($Q_6$) shows that post-swipe frames lift F1 for three of four flagship families (GPT-6.2 F1 $69.8\% \rightarrow 92.0\%$, Gemini-4 F1 $79.2\% \rightarrow 96.2\%$, Claude Opus-5 F1 $25.0\% \rightarrow 50.0\%$), active device probing further lifts Qwen4-Max (F1 $68.3\% \rightarrow 80.0\%$) and Claude Opus-5 (F1 $50.0\% \rightarrow 68.3\%$), and 25 of 26 pooled residual active-agent misses across GPT-6.2 ($4/4$), Qwen4-Max ($9/9$), and Claude Opus-5 ($12/13$) occur with zero actions on paint-level height-clipped glyphs.}
+  \label{fig:dynamic-breakdown}
+\end{figure*}
+
+% -------------------------------------------------------------------------
+% Optional / Appendix Figure: Four-Family E2 Evidence Lift Chart
+% -------------------------------------------------------------------------
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{figs/Fig_E2_FourFamily_Evidence_Lift.pdf}
+%   \caption{Passive replay evidence lift ($E_2$, F1) across four flagship MLLM families on the 37 physical Mate~X5 targets (holding model, sanitized tree, and base prompt \texttt{PROMPT\_S3} fixed while adding a 4-line runtime-frame addendum).}
+%   \label{fig:e2-lift}
+% \end{figure}
