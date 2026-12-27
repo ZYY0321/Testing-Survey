@@ -1,20 +1,19 @@
-# ISSTA 2027 论文完整初稿交付包（2026-12-28 给共同一作）
+# ISSTA 2027 论文完整初稿（2026-12-28 v3 交接版）
 
-本目录包含可直接上传 Overleaf 排版与修改的英文完整 LaTeX 稿、已编译 PDF 及逐节对应的中文完整稿。所有实验数字均统一基于终版 `452-20261225-icon-pairs-labels` 基准（统一计分主集 **$N=493$**，最新四旗舰 **GPT-6.3-Astra / Claude Opus-5.5 / Gemini-4 / Qwen4-Max** + 开源 **Qwen4-35B-A3B** + **GPT-6.3-Astra 动态 Agent**），物理 Mate X5 真机 37 题作为独立真机验证小节。
+本目录可直接打包上传 Overleaf（`XeLaTeX`）或本地 `tectonic -X compile main.tex` 一键编译。
 
 ## 文件清单
+- `main.tex` / `main.pdf`：完整英文稿源码与已编译 PDF（零编译报错、零未解析引用/标签、含全部 5 张矢量图与 9 张核心实验表）。
+- `references.bib`：16 篇逐篇核对原文的 BibTeX 文献库（含 `AccessiText ESEC/FSE'22`、`GUIPilot ISSTA'25`、`ReFLAIR FSE'26`、`SUDFinder TSE'26`、`PinATA ISSTA'25`、`TIMESTUMP ICSE'25`、`A11yNavigator ASE'25`、`dVermin ASE'22` 等）。
+- `论文完整初稿_中文版.md`：与 `main.tex` 逐节、逐表、逐数字 100% 对齐的中文完整稿。
+- `figs/`：5 张通过 Chromium 几何审计的矢量图（`Fig1`–`Fig5`）。
 
-- **`main.tex`** — 完整英文 LaTeX 稿（Abstract + §1–§7，零未定义引用、零 `Overfull \hbox`，可直接传 Overleaf 或切换 `acmart` 模板）。
-- **`main.pdf`** — Tectonic 编译成品 PDF（内嵌 5 张矢量图与 6 张完整表格）。
-- **`references.bib`** — 14 条核对过原 PDF 首页的规范 BibTeX 参考文献。
-- **`论文完整初稿_中文版.md`** — 与 `main.tex` 逐节、逐表、逐数字严格对应的无废话中文完整稿，便于快速审阅与改稿。
-- **`figs/`** — 5 张经 Chromium 几何自检（0 溢出、0 遮挡、最小字号 ≥10.5px）导出的矢量 PDF 插图：
-  - `Fig1_Counterfactual_Teaser_v2.pdf`（初态同图反事实对照 `vela`）
-  - `Fig2_ThreeLayer_BlindSpots_v3.pdf`（三层渲染管线与两个结构性观测缺口）
-  - `Fig3_Empirical_Funnel_and_Grounding_v2.pdf`（47 条公开 Commit 分诊漏斗与算子依据）
-  - `Fig4_Static_Failure_Cases_v4.pdf`（静态失败机制与旗舰模型原话案例）
-  - `Fig5_Dynamic_Trace_Breakdown_v4.pdf`（物理 Mate X5 真机 37 题动态对比）
+## v3 核心升级（2026-12-28）
+1. **统一主线与学术措辞收敛**：全篇收束至核心科学问题 *“When is static observation insufficient for detecting mobile UI clipping defects?”*，压缩摘要密度，移除所有推销式表述，修正中文摘要跑马灯笔误，将相关工作（Section 6）与效度威胁（Section 7）独立成章，并按 ISSTA 2027 CFP 增补 `Data Availability`。
+2. **新增 6 组 `scrollable` 元数据因果干预实验（Table 5，$n=74$，888 次调用 0 报错）**：跨 `GPT-6.3-Astra` / `Claude Opus-5.5` / `Qwen4-Max` 因果证明 `scrollable="true"` 与 `type="Scroll"` 压制视觉推理，且补齐 Layer-3 运行时滚动物理字段后三款模型直接升至 `89.8%–100.0% F1`（负例特异度 100%）。
+3. **新增单次脚本被动回放 $R_1$ vs 闭环自主 Agent 拆解（Table 7，$n=65$）+ 选择性分层分流（$N=493$）**：证明单次被动回放（4–8 s）已将三款模型收敛至 `84.4%–87.0% F1`（解开 4–5/5 字节全同对），自主规划再降 7 例误报（+6.4 pp F1 / +20.0 pp Spec）；`S2+` Tier-1 分流可零损失保持 `99.20%`（g2）/ `99.04%`（严格）F1 并省 45.2% 平均耗时与 43.3% Token。
+4. **新增严格独立未修改开源野生验证集（Table 8，$n=30$，跨 21 开源仓库，0 报错）**：19 野生正例 + 11 野生负例（含 5 组官方修复前后配对），复现 0/7 内部裁切盲区并揭示 $S_2^+$ 在野生背景裁切上精确率跌至 73.3%。
+5. **补齐应用级统计严谨性**：140 应用聚类 Bootstrap（$B=10,000$，$\Delta\text{F1}=+4.24\text{ pp}$ 95% CI $[+2.60,+6.15]\text{ pp}$）、按应用/算子宏平均、467/493（94.7% = 99.15% 静态 F1）vs 26/493（5.3% = 0.0% 静态）结构分解、双动态 F1 口径（99.20% / 99.04%）、双耗时口径（3.7× / 6.8×）及 Mate X5 跨设备重叠透明披露。
 
-## 附注（详细材料索引，不占正文篇幅）
-
-- 完整提示词与 SHA-256 校验、29 算子逐条回注测量档案、原始 CSV/JSON 账本与复现脚本均保存在同仓库 `论文素材包_2026-12-22/` 及 `harmony-truncator/docs/` 中，按需查阅。
+## 截稿前仍需人工配合项（1 月 11 日前）
+- **独立双人盲标一致性（Cohen's $\kappa$）**：建议优先对 20 对同图对（40 目标）+ 70 图标 + 26 禁滚/跑马灯 + 静动分歧目标完成独立盲标并填入 Section 7。
