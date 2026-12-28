@@ -2,9 +2,11 @@
 
 ## Abstract
 
-Determining whether a partially cut UI element constitutes a clipping defect is a fundamental test-oracle problem in mobile GUI testing. Static snapshots capture only what is currently drawn, not whether missing content can appear through user interaction or runtime behavior; visual detectors therefore flag healthy scrollable views, while layout checkers that exempt scrollable containers overlook real defects. We investigate when screenshots and exported UI hierarchies suffice to detect text and icon clipping and when testing must exercise the application.
+Automated detection of text and icon clipping in mobile UIs is widely evaluated on static screenshots or layout snapshots, where partially cut content is treated as defective without checking whether user interaction or runtime display behavior reveals the rest.
 
-Grounded in an empirical study of real-world display fixes and content visibility across screen sizes, we build an executable benchmark of 493 targets across 140 open-source apps alongside 30 targets from unmodified apps. Evaluating layout checkers, five multimodal models, fixed gesture scripts, and autonomous GUI agents shows that exported hierarchies resolve many scroll-range overflows, yet static methods remain blind to paint-level clipping and unexported runtime behaviors. Controlled build pairs demonstrate that working and defective apps can expose pixel-identical initial screenshots and identical serialized hierarchies while behaving oppositely after interaction, and scrollability metadata can even mislead multimodal models into missing true defects. Exercising the app bridges most of this observability gap: a single fixed gesture script matches the recall of autonomous GUI agents at a fraction of the model latency, whereas unconstrained agents can miss scrolling defects by altering unrelated layout elements to uncover the target and often stop without acting on physical devices. Skipping interactive runs on layout alarms avoids 40.8% of agent executions on our benchmark without changing verdicts, though background-only clipping still causes false alarms in unmodified apps.
+Grounded in an empirical study of real-world display fixes and content visibility across screen sizes, we build an executable clipping benchmark spanning 493 targets across 140 open-source mobile apps alongside 30 targets from unmodified apps. Rather than labeling single frames by visual appearance, the benchmark defines ground truth through live execution, enabling systematic comparison of layout checkers, five multimodal models, fixed gesture scripts, and autonomous GUI agents on the same runnable apps.
+
+Our evaluation exposes failure modes that static benchmarks conceal. Supplying richer UI hierarchies is not monotonically beneficial: while unclipped layout bounds resolve many overflows, working and defective builds can expose identical screenshots and serialized hierarchies, reaching an intrinsic static observability limit, and scrollability metadata can mislead multimodal models into missing true defects. Greater agent autonomy likewise does not ensure a stronger test oracle: a single fixed gesture script matches the recall of autonomous GUI agents at a fraction of the model latency, whereas autonomous agents often stop without acting on physical devices and can mask scrolling defects by altering unrelated layout elements to reveal the target. In unmodified apps, geometric overflow alarms also misfire when only background padding crosses a boundary. By making static observability limits, metadata pitfalls, and interactive oracle failures measurable on runnable apps, our benchmark enables reproducible evaluation of both static and interactive clipping detectors.
 
 ## 1 Introduction
 
@@ -111,15 +113,22 @@ These two errors have different implications for test design. Inspecting the ren
 
 ## 4 An Executable Benchmark for Clipping Detection
 
-In *Zhihu++*, the developer changed both the padding and the width of a field. Comparing the two revisions shows what was repaired, but leaves several clues a detector could use. To determine whether a particular clue suffices, we constructed builds in which the same label looks identical at first and only one build lets the user reveal its last character. We varied how far a view could scroll and whether it responded to a swipe.
+Static screenshot benchmarks cannot separate visual ambiguity from missing runtime information: when a real fix such as *Zhihu++* edits both padding and width, comparing two revisions still leaves confounded cues. We therefore design an executable benchmark around three goals: defining ground truth by live execution rather than single-frame appearance, constructing paired builds with identical initial screens and opposite swipe or wait outcomes to isolate static observability limits, and combining controlled source mutations with unmodified controls.
 
-Each test case identifies a build of an application, the steps to reach a GUI state, a target in that state and the expected verdict. We count targets because a single screen may contain several labels and icons with different verdicts.
+Each test case identifies a runnable build, the steps to reach a GUI state, a target in that state and its execution-verified verdict. We count targets because a single screen may contain several labels and icons with different verdicts.
 
 ### 4.1 Mutation Operators
 
 Following prior work on mutation testing of mobile applications [7] and accessibility testing tools [8], we first identified the types of changes required to introduce instances of each defect. Our analysis of fixes involving adjustments to the size of a container suggested two ways in which the available space could be restricted. The first consists of modifying the constraints imposed by an enclosing component, e.g., by reducing the width of a row while maintaining the widths of its children. A similar effect can be achieved by modifying the position or scale of a child relative to its parent. The second consists of restricting the size of the target itself and enabling clipping during painting, as illustrated in Fig. 2.
 
 Following the change to row width in *NextE*, we adjusted the content extent so that scrolling stopped just before or just after the last character came into view. We varied the range in both existing and newly added scroll views. A separate operator disabled touch scrolling without changing the layout (Fig. 4). Controls included content revealed after a bounce, inertial scrolling or snapping, and labels that moved without a gesture.
+
+```ts
+Scroll() {
+  Row({ space: 20 }) { ForEach(this.categories, (c) => Text(c)) }
+}.scrollable(ScrollDirection.Horizontal).width(209.54)
+ .enableScrollInteraction(false)
+```
 
 **Figure 4.** Disabling touch scrolling in the category list of *dailynews*. The exported tree still identifies the container as scrollable.
 
@@ -232,7 +241,7 @@ For RQ4 we combined the recorded verdicts, action sequences, model times and tok
 |  | Qwen4-35B-A3B | 87.71 | 50.16 | 63.82 | 4 |
 | Interaction | GPT-6.3-Astra | 99.04 | 99.04 | 99.04 | 18 |
 
-The ancestor check in Table 5 reported 132 of 313 defects. It raised no false alarms, but it also passed every faulty scroll view in the 19 swipe pairs. In Fig. 1, for example, the check stops at the edge of the viewport even though the two toolbars allow different amounts of movement.
+Static evaluation reveals a sharp divide (Table 5): exported logical bounds resolve many scroll-range overflows, yet paint-level clipping and unexported runtime behaviors remain systematically hidden, and scrollability metadata can actively mislead multimodal models. The ancestor check reported 132 of 313 defects without false alarms, but passed every faulty scroll view in the 19 swipe pairs. In Fig. 1, for example, the check stops at the edge of the viewport even though the two toolbars allow different amounts of movement.
 
 Accounting for the scroll range increased recall from 42.17% to 64.22% without introducing false alarms. Of the 69 additional detections, 54 involved insufficient range, including all 18 cases in existing scroll views and all 36 in newly added views.
 
@@ -270,11 +279,11 @@ We removed `scrollable` from the path to the target or replaced true values alon
 
 With the property set to false, GPT-6.3-Astra flagged four more unresponsive views and four more working ones. Opus-5.5 and Qwen4-Max each flagged six more unresponsive views and raised three and four new false alarms, respectively. Changing the reported property shifted the errors from one group to the other without changing how any view responded to a swipe.
 
-*Answer to RQ1.* The layout can rule out a successful swipe if the remaining travel is too short. Sufficient room to move provides no corresponding guarantee that the view will respond. Five pairs with opposite verdicts had identical inputs even with the hierarchy included.
+*Answer to RQ1.* Exported logical bounds let static checks rule out insufficient scroll ranges (14 of 19 swipe pairs), but bounds checks miss almost all paint-level clipping (3 of 76, and 0 of 39 fixed-height labels). Worse, five swipe pairs with opposite outcomes share identical images and serialized hierarchies, hitting an intrinsic static observability limit, while scrollability metadata can mislead multimodal models into missing real defects (Table 6).
 
 ### 6.2 RQ2. When Does Interaction Improve Detection?
 
-The static model with the highest F1 accepted views that ignored a swipe and rejected labels that moved on their own. We let this model, GPT-6.3-Astra, operate the application on the same 493 targets. It corrected 27 of its 31 errors and introduced two, increasing F1 from 94.96% to 99.04% (95% CI for the gain, 2.40 to 6.08 percentage points).
+To test whether closing this static gap requires autonomous planning or merely executing a fixed gesture—and what failure modes autonomy itself introduces—we compare autonomous agents with fixed-script replay across the emulator and the physical phone. Letting GPT-6.3-Astra operate the application on all 493 targets corrected 27 of its 31 static errors and introduced two, increasing F1 from 94.96% to 99.04% (95% CI for the gain, 2.40 to 6.08 percentage points).
 
 **Table 7.** Changes in detection errors when GPT-6.3-Astra operates the application.
 
@@ -333,11 +342,11 @@ Some changes in verdict in Table 9 occurred without new visual evidence. GPT-6.2
 
 A separate check on the phone illustrates why we tracked the target during replay. In *pdftool*, scrolling the outer container brought unrelated text into the original screen region. Following the node instead of comparing pixels at fixed coordinates raised F1 from 69.8% to 93.1%, although the node check raised four false alarms.
 
-*Answer to RQ2.* A scripted observation sufficed for GPT-6.3-Astra to distinguish all five pairs with identical static inputs. On the 65 common targets, autonomous testing took 42.6 rather than 4.4 seconds of model time per target. It removed seven false alarms at the expense of two missed defects. A further swipe tested whether the toolbar had reached its limit. Collapsing the panel let the agent see the icon without ever establishing that scrolling worked.
+*Answer to RQ2.* Interaction resolves 22 of the 25 net static errors on disabled scrolling and auto-scrolling text, and a single scripted observation already lets GPT-6.3-Astra separate all five identical-input pairs at 4.4 rather than 42.6 seconds of model time per target. Greater autonomy is a double-edged sword: it removes seven false alarms on the 65-target subset, yet introduces two oracle-fidelity failures by collapsing an unrelated panel in *HomeNapod*, while premature zero-action stops account for 25 of 26 agent misses on the physical phone.
 
 ### 6.3 RQ3. Can Static Tests Recognize Developer Fixes?
 
-Section 3.2 suggested that comparing a label's bounds would recognize the fix in *NeriPlayer* but miss the one in *Zhihu++*. Both layout checks behaved as predicted (Table 10). Wrapping the row in *NeriPlayer* eliminated the 66-pixel overflow and the report. In *Zhihu++*, both checks accepted the value `#0066` before the developer restored the two missing Fs. They also accepted both versions of the bus destination in *WUST*. All eight defects with coincident bounds went undetected by both checks.
+To test whether static behavior generalizes from mutated builds to unmodified applications and real developer fixes, we evaluated 30 original targets from Section 3, including four before-and-after repair pairs. As Section 3.2 predicted, both layout checks recognized the wrap fix in *NeriPlayer* but missed the coincident-bounds fix in *Zhihu++* (Table 10). Wrapping the row in *NeriPlayer* eliminated the 66-pixel overflow and the report. In *Zhihu++*, both checks accepted the value `#0066` before the developer restored the two missing Fs. They also accepted both versions of the bus destination in *WUST*. All eight defects with coincident bounds went undetected by both checks.
 
 In *CampusFlow*, the developer removed a 248-pixel overflow to the right of a map, part of which still extended below the viewport. The scroll range check flagged both versions. The ancestor check flagged only the repaired version.
 
@@ -372,7 +381,7 @@ Would it suffice to look for an alarm that disappeared after a change? In *Petre
 | Accept reports, skip 46 more runs | 246 | 280 | 8 | 2 | 17.46 | 2.13 |
 | Static model on all targets | 0 | 0 | 10 | 21 | 9.50 | 1.06 |
 
-GPT-6.3-Astra used 35.15 seconds of model time per target as an agent, compared with 9.50 seconds for a static verdict. Setup and navigation brought the agent's total to 64.40 seconds. The two groups in RQ2 explain most of the improvement, but selecting them before testing would require knowing which views ignore swipes or move on their own. We therefore examined a decision a tester can make from the initial layout.
+Because live interaction is substantially slower than static inspection (35.15 versus 9.50 seconds of model time per target for GPT-6.3-Astra, and 64.40 seconds including setup and navigation), we examine when the initial hierarchy already justifies skipping an agent run. The two groups in RQ2 explain most of the improvement, but selecting them before testing would require knowing which views ignore swipes or move on their own. We therefore evaluate policies driven solely by the initial layout.
 
 *When the layout already indicates clipping.* The agent agreed with all 201 reports of the scroll range check (Table 11). Of these targets, 123 had a scrollable ancestor, including all 69 additional detections in RQ1. In the faulty build in Fig. 1, for instance, the last letter remains clipped even if the toolbar moves as far as the layout allows.
 
@@ -391,6 +400,8 @@ All seven were labels that scrolled automatically. For two labels in *nativeplay
 Suppose a regression test for the toolbar in Fig. 1 still sees a partial label after a swipe. One explanation is that the toolbar reached its limit. Another is that the gesture never reached the toolbar. We observed the latter in a commercial shopping application. A category name was partially visible at the right edge of the screen. Swiping from that edge triggered the system back gesture. Reopening the application and swiping inside the category bar revealed the full name. Even when the gesture reaches the application, scrolling can replace the text at the original coordinates, as in *pdftool*. To interpret a screenshot taken after a swipe, the test needs to establish which view moved and where the original target went.
 
 The point at which the test evaluates its assertion also matters. In *HomeNapod*, the agent's execution supplies evidence for two different tests. A user looking for the search icon can reach it by collapsing the RSS panel. A developer testing the scroll view needs the result of the swipes with the panel open. Checking only the final screen loses the evidence of failure that the agent had already obtained. A regression test derived from this trace should check the icon immediately after the swipes, before allowing a change to the panel.
+
+Our findings also point to two concrete design lessons for GUI testing infrastructure and multimodal agents. On the framework side, exporting `scrollable=true` without runtime interaction state such as `enableScrollInteraction` or effective scroll extent creates avoidable ambiguity that misleads both rules and multimodal models. On the agent side, pairing scoped gesture execution with guards against premature zero-action exits—especially when legible words still lose outer strokes—can preserve oracle fidelity without incurring unnecessary autonomous exploration.
 
 ## 8 Threats to Validity
 
@@ -420,9 +431,9 @@ Xiong et al. [13] analyze the symptoms, causes and test oracles of functional bu
 
 ## 10 Conclusion
 
-Static screenshots and exported UI hierarchies suffice to detect many text and icon clipping defects, including scroll-range overflows when unclipped logical bounds are available, yet they fail systematically on paint-level clipping and unexported runtime behaviors such as disabled touch scrolling and auto-scrolling text, where scrollability metadata can even mislead multimodal models. Across 493 executable targets, 30 unmodified original-app targets, and 37 physical-phone targets, our evaluation shows that interacting with the application closes most of this static observability gap, with scripted replay capturing the core reachability gain at far lower model latency than autonomous agents.
+We studied when static screenshots and exported UI hierarchies suffice to detect text and icon clipping and when live interaction is required, introducing an executable benchmark of 493 targets across 140 open-source mobile apps alongside 30 targets from unmodified apps. Across layout checks, five multimodal models, fixed gesture scripts, and autonomous GUI agents, our evaluation uncovers failure modes concealed by static datasets: richer UI hierarchies do not monotonically improve detection because working and defective builds can share identical static inputs and scrollability metadata can mislead multimodal models; meanwhile, greater agent autonomy does not guarantee a stronger test oracle, as fixed gesture scripts match agent recall at far lower latency whereas autonomous agents can mask scrolling defects by altering unrelated layout elements or stop without acting on physical devices.
 
-Our findings also underscore two practical requirements for regression testing of UI fixes. First, skipping agent runs on layout-check alarms can save 40.8% of executions on our benchmark, yet background-only clipping still induces false alarms in unmodified apps, requiring visual confirmation of what crossed the boundary. Second, what a test verifies depends on when it checks its assertion: if scrolling is meant to reveal a clipped control while a panel remains open, revealing that control by collapsing the panel cannot establish that the fix worked.
+For practical regression testing, our results clarify both the payoff and the limits of combining static and interactive checks. Accepting scroll-range layout alarms saves 40.8% of agent executions on our benchmark without changing verdicts, yet unmodified apps still require visual verification to separate real content loss from harmless background clipping, and interactive oracles must check their assertions immediately after the intended gesture rather than after unrelated layout changes.
 
 ## Appendix A. Screening Whole Pages for Clipping
 
