@@ -1,0 +1,27 @@
+﻿目标,应用,类别,滑动,等待,点击,判断正确,动作顺序
+1b685d8f5057cb0bc976,miniledger,disabled,3,0,0,1,swipe swipe swipe
+415b13e65b42a28a6c6f,dailynews,disabled,2,1,1,1,swipe swipe tap wait_ms
+7615f5aea8f8fba8d776,moontide,disabled,2,0,0,1,swipe swipe
+60cb3903bff786fde780,emocollector,disabled,3,0,0,1,swipe swipe swipe
+129e74be4c53bb679d27,onekeyauthenticator,auto,1,1,0,1,swipe wait_ms
+cf43c55f7e18e32af252,hibikiplayer,auto,1,1,0,1,swipe wait_ms
+886fe1fd83e4ee1bfbad,nativeplayer,auto,0,4,0,1,wait_ms wait_ms wait_ms wait_ms
+245208e3dc8143fe8c20,homenapod,disabled,3,0,0,1,swipe swipe swipe
+03378a65cbb4fb93cb19,chengyugame,auto,0,1,0,1,wait_ms
+6694b96ef651214f5cb1,todolist,auto,1,0,0,1,swipe
+892860da8c3577cefd32,homenapod,disabled,2,0,1,0,swipe swipe tap
+756f5780ed0e5b2a6a0c,8319scheduleharmony,disabled,3,0,0,1,swipe swipe swipe
+4cd09cc0e21412a78651,classcount,disabled,2,0,0,1,swipe swipe
+ac6f7a1b50ddbc155bad,homenapod,disabled,2,0,1,0,swipe swipe tap
+949097326183c4668062,nativeplayer,auto,0,1,0,1,wait_ms
+26fc9ac6bfeb1e22c8de,dataanalysis,disabled,3,0,0,1,swipe swipe swipe
+e040aae962e18ede222f,llmhelper,disabled,3,0,0,1,swipe swipe swipe
+b30d984491c4c01ee26c,nativeplayer,auto,1,3,0,0,wait_ms wait_ms wait_ms swipe
+43a1fccf77e3bc3e9a43,netnewswire,disabled,3,0,0,1,swipe swipe swipe
+79819c7e4eb96e915518,joplin,disabled,2,0,0,1,swipe swipe
+f7bf5d7d16a5733cd8be,subisle,disabled,3,0,0,1,swipe swipe swipe
+769a1534bad39d8cb8b2,subisle,auto,1,1,0,1,swipe wait_ms
+0c81d09a89417cea1f0e,sstv,disabled,3,0,0,1,swipe swipe swipe
+8f34b4cbe35409f13095,joplin,auto,1,6,0,0,wait_ms wait_ms wait_ms wait_ms wait_ms swipe wait_ms
+ad01792eeca2647ef8a2,talkbook,auto,1,0,0,1,swipe
+4d3f32efcdce8615e987,personalasset,disabled,3,0,0,1,swipe swipe swipe

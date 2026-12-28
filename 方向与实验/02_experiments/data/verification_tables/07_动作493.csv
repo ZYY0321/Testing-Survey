@@ -1,0 +1,494 @@
+﻿key,policy2,status,count,sequence,swipe,wait_ms,tap
+ae3d17445010a0a68066,dynamic,answered,1,swipe,1,0,0
+995b24e811aa3f1d9886,dynamic,answered,1,swipe,1,0,0
+3a3de3781782e0f30e3f,dynamic,answered,1,swipe,1,0,0
+ce669eb5573a1276cd70,rule,answered,0,,0,0,0
+b81c94626e3ee9437769,rule,answered,0,,0,0,0
+1b685d8f5057cb0bc976,dynamic,answered,3,swipe swipe swipe,3,0,0
+25f5cb52fa6d7db65461,dynamic,answered,1,swipe,1,0,0
+845bdfd22616ecc0b49c,dynamic,answered,2,wait_ms swipe,1,1,0
+099ee64dda5d0f7b9334,rule,answered,2,swipe swipe,2,0,0
+febe767f44db859c70af,rule,answered,2,swipe swipe,2,0,0
+fa1c356a6ac1e1992ed4,dynamic,answered,1,swipe,1,0,0
+8f1d10381e53baddfadd,rule,answered,0,,0,0,0
+3e5d74b37b6e3ea8ad5f,dynamic,answered,1,swipe,1,0,0
+2be117eb0010c4ef6918,dynamic,answered,1,swipe,1,0,0
+cc65c50cda4a028d8c18,static,answered,0,,0,0,0
+0ce81fb347b374022ba3,rule,answered,2,wait_ms swipe,1,1,0
+6ddd722a2629b5bd317e,rule,answered,2,swipe wait_ms,1,1,0
+7cc0b890cbe821ddf2bc,dynamic,answered,1,swipe,1,0,0
+ceac39ba36ad718f6d2d,dynamic,answered,1,swipe,1,0,0
+b9a7356ebdaa15d4a7d5,rule,answered,1,swipe,1,0,0
+d2575ceb8582327dcc31,dynamic,answered,1,swipe,1,0,0
+0887b309d2482abaf8dc,static,answered,0,,0,0,0
+fc494dc0bfbcb45273d5,dynamic,answered,1,swipe,1,0,0
+a92f5e794e0d1901f232,rule,answered,2,swipe wait_ms,1,1,0
+7f2a6141dd3f59cbac9d,dynamic,answered,1,swipe,1,0,0
+f7f2a99696e317241353,rule,answered,2,swipe swipe,2,0,0
+415b13e65b42a28a6c6f,dynamic,answered,4,swipe swipe tap wait_ms,2,1,1
+de7b57f9d3f8ed4a1fe8,rule,answered,1,swipe,1,0,0
+7615f5aea8f8fba8d776,dynamic,answered,2,swipe swipe,2,0,0
+e23c87e5d0a0a9217082,dynamic,answered,1,swipe,1,0,0
+f1afbe12d2a3315ce657,dynamic,answered,1,swipe,1,0,0
+51adfb8bc57285c30ef6,dynamic,answered,1,swipe,1,0,0
+0a15e51a2f9d87039ecd,rule,answered,0,,0,0,0
+af6bbb12a06a250e2124,rule,answered,1,swipe,1,0,0
+60cb3903bff786fde780,dynamic,answered,3,swipe swipe swipe,3,0,0
+04a97ce0859d883cc6ce,rule,answered,2,swipe swipe,2,0,0
+2b9e7c93f62b2991f838,dynamic,answered,1,swipe,1,0,0
+342a5f8ff59e05c624f4,rule,answered,0,,0,0,0
+e32af81b35ce1b169468,dynamic,answered,1,swipe,1,0,0
+bab1425ce5dce17dd5fe,dynamic,answered,1,swipe,1,0,0
+735b7e17b5bbd3d97e0d,dynamic,answered,2,swipe wait_ms,1,1,0
+9c18a373a25b8452a4d5,rule,answered,2,swipe wait_ms,1,1,0
+129e74be4c53bb679d27,dynamic,answered,2,swipe wait_ms,1,1,0
+a61cc89803c59065574b,dynamic,answered,1,swipe,1,0,0
+bbfba95097d8b739ef7d,rule,answered,2,swipe wait_ms,1,1,0
+dc72ba7dfe678d1af8a5,rule,answered,1,swipe,1,0,0
+c71c3be8975dd245e5d0,dynamic,answered,1,swipe,1,0,0
+2286cabc1e2fcc9a362a,rule,answered,1,swipe,1,0,0
+9f96375e8f068b14260e,dynamic,answered,1,swipe,1,0,0
+4356c476e4b44372c41c,rule,answered,2,swipe wait_ms,1,1,0
+af46d091d819a8ec6263,dynamic,answered,1,swipe,1,0,0
+b144a295c6214be1305e,rule,answered,2,wait_ms swipe,1,1,0
+52b55e6bc864d57cb57d,dynamic,answered,1,swipe,1,0,0
+ec52cf289fcc7a3a725c,rule,answered,2,swipe wait_ms,1,1,0
+b54b6288fb3e91c61b2e,static,answered,1,swipe,1,0,0
+5eb3c8f39d07c3009dd3,rule,answered,2,swipe wait_ms,1,1,0
+7cf129725ff45b4823da,rule,answered,0,,0,0,0
+a3dca5cc86c40e6b008b,dynamic,answered,1,swipe,1,0,0
+c56a0d80bb9960c12b74,dynamic,answered,1,swipe,1,0,0
+2f5ba6e3d848704d4dc5,dynamic,answered,1,swipe,1,0,0
+b6b55b919ae827238385,dynamic,answered,1,swipe,1,0,0
+a0e599d20a575c1b3832,rule,answered,1,swipe,1,0,0
+06efab73afa2131dfa13,rule,answered,2,wait_ms swipe,1,1,0
+55195dd282e3b9266ada,dynamic,answered,1,swipe,1,0,0
+104fd27f35f7f2e35d9b,rule,answered,1,swipe,1,0,0
+22d153a4b45cba831360,dynamic,answered,1,swipe,1,0,0
+784d0122c50448610cf5,dynamic,answered,1,swipe,1,0,0
+78373a7488dfb1211182,rule,answered,2,swipe wait_ms,1,1,0
+4ef7c73176450206e40b,rule,answered,1,swipe,1,0,0
+dff275c27544f87522da,dynamic,answered,1,swipe,1,0,0
+54f484e17014daf9c2d7,rule,answered,2,wait_ms swipe,1,1,0
+e628cbc78bd883420302,dynamic,answered,1,swipe,1,0,0
+6020aefa84c305d84273,rule,answered,2,swipe wait_ms,1,1,0
+6f8333b25da2c2e47e0a,dynamic,answered,1,swipe,1,0,0
+22bca24e16d0eafa0cd9,dynamic,answered,1,swipe,1,0,0
+85edbb5983f6e47be375,rule,answered,1,swipe,1,0,0
+6501cd2a910248a4ad59,static,answered,1,swipe,1,0,0
+3cd72fe91887e36ec46a,dynamic,answered,0,,0,0,0
+1557bfa42bf467ac08a1,dynamic,answered,1,swipe,1,0,0
+53f9efe8dc93e9a93ecc,dynamic,answered,1,swipe,1,0,0
+cc7659b9e0045b8b3262,dynamic,answered,1,swipe,1,0,0
+491d9a4f1e83b4b43d8e,dynamic,answered,1,swipe,1,0,0
+cf43c55f7e18e32af252,static,answered,2,swipe wait_ms,1,1,0
+b45aea2f8ea3b0a4b7f0,rule,answered,2,swipe wait_ms,1,1,0
+50f061ca94906c9a58e6,rule,answered,0,,0,0,0
+886fe1fd83e4ee1bfbad,static,answered,4,wait_ms wait_ms wait_ms wait_ms,0,4,0
+9ccd39dced7dc7f30e2f,dynamic,answered,1,swipe,1,0,0
+4ae93f02db7f3410dd16,dynamic,answered,1,swipe,1,0,0
+245208e3dc8143fe8c20,dynamic,answered,3,swipe swipe swipe,3,0,0
+a700b78267b77b815b18,dynamic,answered,1,swipe,1,0,0
+fa452a3f43be95ce753d,rule,answered,1,swipe,1,0,0
+90743868ef9f5f794a9e,static,answered,1,swipe,1,0,0
+0105eeccab3b47935c06,rule,answered,2,swipe wait_ms,1,1,0
+8d2ad7f0b95a7f72327e,dynamic,answered,1,swipe,1,0,0
+0feda8e21c8512f109e5,dynamic,answered,1,swipe,1,0,0
+1135b3fa85aae7ab4d08,dynamic,answered,1,swipe,1,0,0
+57f541a884b4353cf137,dynamic,answered,1,swipe,1,0,0
+4e86e80baeb4a6a6f998,dynamic,answered,2,swipe swipe,2,0,0
+330b59e535c5b97e2dc4,rule,answered,1,swipe,1,0,0
+d8fa1ed70f27567c9b4b,dynamic,answered,1,swipe,1,0,0
+9e34adc543abaa18a29c,static,answered,1,swipe,1,0,0
+d4739a98de17c36637ce,rule,answered,2,swipe swipe,2,0,0
+9310a666719193906794,rule,answered,2,wait_ms swipe,1,1,0
+7f41d24c58142bd236a7,rule,answered,2,swipe wait_ms,1,1,0
+1fb8ce8e8704747ff18f,rule,answered,2,wait_ms swipe,1,1,0
+538f5425047749c68732,dynamic,answered,1,swipe,1,0,0
+bd4379f751f249c07161,rule,answered,1,swipe,1,0,0
+eb0c8e503fa7a804d818,rule,answered,2,swipe wait_ms,1,1,0
+a0a57057f6ca7244405a,dynamic,answered,2,swipe wait_ms,1,1,0
+03378a65cbb4fb93cb19,dynamic,answered,1,wait_ms,0,1,0
+3bbb43281e0c4d4f6f98,dynamic,answered,0,,0,0,0
+29b092d97e5824c10891,dynamic,answered,1,swipe,1,0,0
+5727be99199b48032a5d,static,answered,1,swipe,1,0,0
+bea2faa2539866b83b0b,dynamic,answered,1,swipe,1,0,0
+fca90d774f364962eb77,static,answered,0,,0,0,0
+f29b3164999f16ed6fcc,static,answered,1,swipe,1,0,0
+8c96d7311e34db5825c3,rule,answered,2,swipe swipe,2,0,0
+fdf10b3ce9ad6c15cda5,dynamic,answered,1,swipe,1,0,0
+7494911fec5ea86918b1,rule,answered,2,swipe wait_ms,1,1,0
+69450330e63f219c7d94,dynamic,answered,1,swipe,1,0,0
+b14a1acfb489b9ba9d4b,rule,answered,2,swipe wait_ms,1,1,0
+0d7a127ba7a795539d77,static,answered,1,swipe,1,0,0
+ccb152d3538f6eb651c7,dynamic,answered,1,swipe,1,0,0
+20acec6833d2955d8aee,rule,answered,2,swipe wait_ms,1,1,0
+e5ca581e421af5f53845,dynamic,answered,1,swipe,1,0,0
+ebef7336a886da745cab,dynamic,answered,1,swipe,1,0,0
+850f7ac7d98782d2343d,dynamic,answered,2,swipe wait_ms,1,1,0
+81c523dafa7141db8f29,dynamic,answered,1,swipe,1,0,0
+a2c40638ec3c1f012ec7,rule,answered,2,swipe wait_ms,1,1,0
+2adba675902118f8d57d,dynamic,answered,1,swipe,1,0,0
+9c5fdf24a9a9cae50c73,static,answered,0,,0,0,0
+75f47b9bbc9fbe1756b1,rule,answered,2,swipe wait_ms,1,1,0
+9cc2f671008dfd7b2655,static,answered,1,swipe,1,0,0
+2a2d086502c3a4ee8cee,rule,answered,2,swipe wait_ms,1,1,0
+576b0ec5ca69d3c20a2f,dynamic,answered,0,,0,0,0
+cd1e4da9c3335540bd9d,rule,answered,1,swipe,1,0,0
+675e8854cc7808cc631c,dynamic,answered,4,swipe swipe swipe swipe,4,0,0
+9267a9cfceb822f53e9d,rule,answered,2,swipe wait_ms,1,1,0
+900d55c1ea1176cd75b4,rule,answered,2,swipe wait_ms,1,1,0
+80f6200cfb53d520b1f0,rule,answered,2,swipe swipe,2,0,0
+e95e46b81f9eab42c9dc,rule,answered,2,wait_ms swipe,1,1,0
+26d03ff9e9c52861d601,dynamic,answered,1,swipe,1,0,0
+e47e6a4ef3e5325bb55f,rule,answered,2,swipe wait_ms,1,1,0
+ff959f6965e83706a54b,static,answered,1,swipe,1,0,0
+ded44ceb0a2b34923d4b,dynamic,answered,2,wait_ms swipe,1,1,0
+ccabe9c4ed44b29ebb36,rule,answered,2,swipe wait_ms,1,1,0
+6753c6f9625cdd2c1157,dynamic,answered,1,swipe,1,0,0
+ecadc6e8cb994694c0b7,static,answered,1,swipe,1,0,0
+6b179651327987dbb208,dynamic,answered,1,swipe,1,0,0
+6909a9e5a6cb69833b17,rule,answered,2,swipe wait_ms,1,1,0
+70191cbcf26725703443,rule,answered,2,wait_ms swipe,1,1,0
+8e501107557141e209a5,rule,answered,1,swipe,1,0,0
+c182f24c283709a91774,rule,answered,1,swipe,1,0,0
+36e180e189e79c1bf0ad,dynamic,answered,1,swipe,1,0,0
+65601853f30e56600b82,dynamic,answered,1,swipe,1,0,0
+6a105035fe06a5f18207,dynamic,answered,1,swipe,1,0,0
+3de85431bc9dd71af6e4,dynamic,answered,1,swipe,1,0,0
+5a889d00ce3f8ed4d060,dynamic,answered,1,swipe,1,0,0
+659a1e44c448327abcff,dynamic,answered,0,,0,0,0
+dd5a6321c86063990426,rule,answered,2,swipe wait_ms,1,1,0
+e0fbdf76e4f4a186af76,dynamic,answered,1,swipe,1,0,0
+d1260ea42ae7f8efcae4,dynamic,answered,1,swipe,1,0,0
+091f74e37684225c0cd1,rule,answered,2,swipe swipe,2,0,0
+281e8de101c7133aa492,rule,answered,2,swipe wait_ms,1,1,0
+6694b96ef651214f5cb1,static,answered,1,swipe,1,0,0
+a38bb7d29476238fc028,dynamic,answered,1,swipe,1,0,0
+d32e5cb81e2cb5cfd4fe,dynamic,answered,1,swipe,1,0,0
+20ee154c030fee003e1b,rule,answered,2,swipe wait_ms,1,1,0
+3d1e4bc6935a9286b021,dynamic,answered,1,swipe,1,0,0
+e5ecf66f921445fae01a,rule,answered,2,swipe wait_ms,1,1,0
+ee29b039bd5be4d664f6,dynamic,answered,1,swipe,1,0,0
+19f4856b5f3ee9123d98,rule,answered,2,wait_ms swipe,1,1,0
+fac29635f1c4d5943939,dynamic,answered,0,,0,0,0
+dbeb050e1538f75889a0,dynamic,answered,1,swipe,1,0,0
+830f9ec6be7535936920,rule,answered,2,swipe wait_ms,1,1,0
+d089631e36f0a45bfefd,rule,answered,2,swipe wait_ms,1,1,0
+06fb125c05ced917f0d0,rule,answered,1,swipe,1,0,0
+91fec92900b102e2d029,static,answered,0,,0,0,0
+861a15daa7f5ff4ab37d,dynamic,answered,1,swipe,1,0,0
+6eebbc6c1e48f7609b6a,rule,answered,2,wait_ms swipe,1,1,0
+967a57b6dae5beaca232,rule,answered,1,swipe,1,0,0
+4f2837a034c2e0af59a8,dynamic,answered,1,swipe,1,0,0
+7092d7646a123a7fddcb,dynamic,answered,1,swipe,1,0,0
+f23ae7a4638a7050cd19,static,answered,1,swipe,1,0,0
+5f33ab90ba3971b8cf6c,rule,answered,3,swipe swipe wait_ms,2,1,0
+9eacb298511d10025a79,rule,answered,2,swipe wait_ms,1,1,0
+0f8305d8e0a074b55015,rule,answered,2,swipe wait_ms,1,1,0
+a0439df3ee8fa15ba4d4,dynamic,answered,1,swipe,1,0,0
+db55882d689468a76cca,static,answered,1,swipe,1,0,0
+2194202ac81405c95e2b,rule,answered,1,swipe,1,0,0
+11d7b02bdc6ab4f29775,rule,answered,0,,0,0,0
+d21696a6d7bcb421022f,rule,answered,0,,0,0,0
+989371248802c6fcc45b,rule,answered,1,swipe,1,0,0
+d90c3f2f077c7e77ba68,rule,answered,2,swipe swipe,2,0,0
+04a420c30bf4069dc1aa,rule,answered,1,swipe,1,0,0
+6145607eddcac15ae95b,rule,answered,2,swipe wait_ms,1,1,0
+cc23865cfec2b7a8b3ba,rule,answered,2,wait_ms swipe,1,1,0
+5f546afcab29c25df1ee,rule,answered,2,wait_ms swipe,1,1,0
+38c9da0c4621bcd697ab,static,answered,0,,0,0,0
+0e8652cc52a8aff0c2dd,dynamic,answered,1,swipe,1,0,0
+6670cfd099ca64bf732b,rule,answered,2,wait_ms swipe,1,1,0
+21d4396b2b3f5cce231f,rule,answered,1,swipe,1,0,0
+ea37e8cd1410fc44a197,dynamic,answered,0,,0,0,0
+b67c7f953909f9072ae9,dynamic,answered,1,swipe,1,0,0
+b86f029fc298a30a889b,dynamic,answered,1,swipe,1,0,0
+5a810262b849ca6d4dad,rule,answered,2,swipe swipe,2,0,0
+af7bc6f1872871c8796d,rule,answered,2,wait_ms swipe,1,1,0
+892860da8c3577cefd32,dynamic,answered,3,swipe swipe tap,2,0,1
+7c8160b0000796838fb6,dynamic,answered,1,swipe,1,0,0
+5440427182361ab2cc15,rule,answered,2,wait_ms swipe,1,1,0
+61c1675432334a16859d,static,answered,1,swipe,1,0,0
+158c0bf5dea650d79435,rule,answered,2,swipe wait_ms,1,1,0
+4c8f11fc65ef20957073,dynamic,answered,1,swipe,1,0,0
+46e0b6b9e4f54fb0415a,rule,answered,2,wait_ms swipe,1,1,0
+5caca295adea152935ae,rule,answered,2,swipe wait_ms,1,1,0
+8532bebea232082582dd,rule,answered,2,wait_ms swipe,1,1,0
+edcd2f8b90109d286c09,rule,answered,2,swipe wait_ms,1,1,0
+1dab6a8b250539db6e67,dynamic,answered,1,swipe,1,0,0
+a1b57bc809033848a20f,rule,answered,2,swipe wait_ms,1,1,0
+ad78cd6de847d97e35d6,dynamic,answered,1,swipe,1,0,0
+b6821fb1029b0b631aed,rule,answered,1,swipe,1,0,0
+72852b639dfdf24aa43c,rule,answered,2,swipe swipe,2,0,0
+ad55f31e829004ac6503,dynamic,answered,0,,0,0,0
+fe2a333de0e41ace7496,rule,answered,2,swipe wait_ms,1,1,0
+aecd1efd4e0e6ed5a686,dynamic,answered,1,swipe,1,0,0
+05e973208db89a662cfd,dynamic,answered,1,swipe,1,0,0
+89d6e5652ac2dae12201,dynamic,answered,2,swipe wait_ms,1,1,0
+c7c6868ea72006f806b3,rule,answered,2,swipe swipe,2,0,0
+3dbb9de1a37e64fff1c3,dynamic,answered,1,swipe,1,0,0
+54563e12f55753f0e16f,rule,answered,2,swipe wait_ms,1,1,0
+dda419603b0bd5440a26,static,answered,1,swipe,1,0,0
+93cf7b9e9f43b2e714ed,rule,answered,0,,0,0,0
+4ea1c468b16d203d2b83,rule,answered,0,,0,0,0
+043c0493d35ba67c95aa,rule,answered,2,swipe wait_ms,1,1,0
+6bb00b7a6fdbfb555e06,dynamic,answered,2,swipe swipe,2,0,0
+41975c095ae922f1abaa,dynamic,answered,2,swipe wait_ms,1,1,0
+240c3341a2d27050ee6f,dynamic,answered,1,swipe,1,0,0
+d07f4a22ccebe2756ae7,dynamic,answered,1,swipe,1,0,0
+74777ea3ebc61031b267,dynamic,answered,0,,0,0,0
+ae55a7a56eef2fe0b4a0,dynamic,answered,2,swipe wait_ms,1,1,0
+dbfd6a53697c458b5069,rule,answered,1,swipe,1,0,0
+c792ca11fe3a9476bb3c,rule,answered,1,swipe,1,0,0
+c27be6262a80b6940577,dynamic,answered,1,swipe,1,0,0
+a859867fbb4672617f2b,rule,answered,2,swipe wait_ms,1,1,0
+dd46a62268c77659c8d1,dynamic,answered,1,swipe,1,0,0
+b82df8f53e6814728f83,rule,answered,2,wait_ms swipe,1,1,0
+756f5780ed0e5b2a6a0c,dynamic,answered,3,swipe swipe swipe,3,0,0
+365d3180e2c2edda5bfb,dynamic,answered,0,,0,0,0
+e2d6bee27bd60c4c4631,dynamic,answered,2,swipe swipe,2,0,0
+da1e364e965ad4eb6a6a,dynamic,answered,1,swipe,1,0,0
+c52ffc3dd8038867b3ea,static,answered,0,,0,0,0
+b83ac3d3c2eeb0dce1a0,dynamic,answered,0,,0,0,0
+20e66887b9811a3dc9da,dynamic,answered,1,swipe,1,0,0
+75f1860101e3914a3a53,rule,answered,2,wait_ms swipe,1,1,0
+d332156fbcec97f7b292,dynamic,answered,1,swipe,1,0,0
+25d6d1b0f1647a6b5e00,rule,answered,2,wait_ms swipe,1,1,0
+05a2e400bda42797e063,static,answered,1,wait_ms,0,1,0
+4cd09cc0e21412a78651,dynamic,answered,2,swipe swipe,2,0,0
+f31f9c33b804a2d8f05c,dynamic,answered,1,swipe,1,0,0
+826ef051054ece556ddb,rule,answered,2,wait_ms swipe,1,1,0
+c38635499fa0e3abd566,rule,answered,1,swipe,1,0,0
+1544cba31539265966ea,dynamic,answered,1,swipe,1,0,0
+495ee399a6accdcb3ae3,rule,answered,2,wait_ms swipe,1,1,0
+363ccd2d10b397ce8273,rule,answered,1,wait_ms,0,1,0
+593b4a2bd92033258fea,static,answered,0,,0,0,0
+bc00dcf213c786a0447c,dynamic,answered,1,swipe,1,0,0
+4f93d9f60df6c99357d1,rule,answered,1,swipe,1,0,0
+16cfb19fc7e284311ac3,dynamic,answered,1,swipe,1,0,0
+8d07d6aed58f55b9a7b8,rule,answered,2,swipe wait_ms,1,1,0
+46382d8954206a9af736,dynamic,answered,0,,0,0,0
+85a705d0b5357b96a87c,dynamic,answered,1,swipe,1,0,0
+ffcb90de38e48750d243,dynamic,answered,1,swipe,1,0,0
+074685e1773168c5b0c6,dynamic,answered,1,swipe,1,0,0
+ac6f7a1b50ddbc155bad,dynamic,answered,3,swipe swipe tap,2,0,1
+f8d558123aff8ef05e64,dynamic,answered,1,swipe,1,0,0
+45b6b7adb4eb24129860,dynamic,answered,1,swipe,1,0,0
+97942b625278c88bf14b,dynamic,answered,0,,0,0,0
+1cbdf7f403cbcc7af9e0,dynamic,answered,2,wait_ms swipe,1,1,0
+7e80bc8c629d1e1205ac,dynamic,answered,1,swipe,1,0,0
+c97fa87f5084f34f2bd4,dynamic,answered,1,swipe,1,0,0
+355f7ceebdb7b3dbedfc,dynamic,answered,1,swipe,1,0,0
+6410d7b23f8355df5125,rule,answered,1,tap,0,0,1
+9580812927f6d61ef377,dynamic,answered,1,swipe,1,0,0
+f17f672ed70a239b6cfd,dynamic,answered,1,swipe,1,0,0
+e817e05c0a1c5cace56a,dynamic,answered,1,swipe,1,0,0
+3bbbf0fcca3d47706605,rule,answered,2,swipe swipe,2,0,0
+cc5930697e20e096ce81,rule,answered,1,swipe,1,0,0
+413ddad0f90c0f1203c0,rule,answered,1,swipe,1,0,0
+f692931751cefae790fb,rule,answered,2,swipe wait_ms,1,1,0
+70908f0e8759280cd9e0,rule,answered,2,swipe wait_ms,1,1,0
+bb4a6e5833c8cc3f6380,dynamic,answered,1,swipe,1,0,0
+f78149abfe0612b7e326,dynamic,answered,1,swipe,1,0,0
+526246589d14506ae548,dynamic,answered,1,swipe,1,0,0
+fcff162a82d228099031,rule,answered,3,swipe swipe swipe,3,0,0
+8c923ec9bab03ce5cb68,rule,answered,1,swipe,1,0,0
+0baffaad6a88947b351f,dynamic,answered,1,swipe,1,0,0
+b94eaddffadb1fa45f96,rule,answered,1,swipe,1,0,0
+c29f52d2ee80e95c2b05,rule,answered,2,swipe wait_ms,1,1,0
+dca27f0fd5a61f4a219a,rule,answered,0,,0,0,0
+74cffe827bb2b84b8d8f,static,answered,1,swipe,1,0,0
+949097326183c4668062,static,answered,1,wait_ms,0,1,0
+9db9cbbbedb74f1aafc3,rule,answered,2,wait_ms swipe,1,1,0
+2110e95ad07c6f1815df,dynamic,answered,1,swipe,1,0,0
+6e850fe27de61242a2e7,static,answered,1,swipe,1,0,0
+d366657f749257071559,static,answered,1,swipe,1,0,0
+14fb459841a885a1973e,rule,answered,2,swipe wait_ms,1,1,0
+44d27bfa5932cb12ca9f,rule,answered,2,swipe wait_ms,1,1,0
+9882a4497f2b976fb995,rule,answered,2,swipe swipe,2,0,0
+b281592163442ed33a27,rule,answered,1,swipe,1,0,0
+8467b53b6b1703794397,dynamic,answered,1,swipe,1,0,0
+c6b8af740e25140c6e03,dynamic,answered,1,swipe,1,0,0
+c2b510a37bea5855c214,dynamic,answered,1,swipe,1,0,0
+695435a44911ee75203b,dynamic,answered,1,swipe,1,0,0
+9ccf9100151894d8c57b,dynamic,answered,1,swipe,1,0,0
+7101ba94050423d73ea0,dynamic,answered,1,swipe,1,0,0
+ae98b094584c8dd4e4f1,rule,answered,2,swipe wait_ms,1,1,0
+0e2cdbd31a92ebfae7f1,dynamic,answered,1,swipe,1,0,0
+780f885904d00e5fafaa,rule,answered,2,swipe wait_ms,1,1,0
+325d6f6b3c5228665379,dynamic,answered,1,swipe,1,0,0
+661ec60a536703780466,dynamic,answered,0,,0,0,0
+7fa6ec0f334ff355f781,rule,answered,2,swipe swipe,2,0,0
+a247dd3f92d274b9fd80,rule,answered,1,swipe,1,0,0
+c2006d2169a8324094b8,dynamic,answered,1,swipe,1,0,0
+73c29de157f7e8fc0da9,static,answered,1,swipe,1,0,0
+64f3f0e09be87ffbefc6,static,answered,0,,0,0,0
+8fc95685e0990001cd4c,dynamic,answered,1,swipe,1,0,0
+179c1500220f60685ba9,rule,answered,1,swipe,1,0,0
+f77606803da12122e797,dynamic,answered,1,swipe,1,0,0
+463ce1e3ed9eda3a6ee1,rule,answered,2,swipe wait_ms,1,1,0
+ae9b665db20988c11cba,rule,answered,2,swipe swipe,2,0,0
+6f6ea58bbe19a2c59498,rule,answered,2,swipe swipe,2,0,0
+4eb91df8c9d3e3b58d2c,dynamic,answered,1,swipe,1,0,0
+f165a37cf84a59817c83,rule,answered,1,swipe,1,0,0
+ce8a76e87b9b95fcd84c,dynamic,answered,1,swipe,1,0,0
+f49c832e8c429efa3e67,dynamic,answered,1,swipe,1,0,0
+ad7275c614be0bd4a43d,rule,answered,2,swipe wait_ms,1,1,0
+9770eac6382b03bb6e8a,dynamic,answered,1,swipe,1,0,0
+495aaee03dac4f20523a,static,answered,2,wait_ms swipe,1,1,0
+9fd8c70aa56cabcf04c2,rule,answered,2,swipe swipe,2,0,0
+bd3202177f1a502761d0,rule,answered,0,,0,0,0
+2dd7488f918ff24c8324,dynamic,answered,1,swipe,1,0,0
+4f0c91d9f3b8bfe8bd48,dynamic,answered,2,swipe swipe,2,0,0
+aebf69139af969337281,dynamic,answered,3,wait_ms swipe swipe,2,1,0
+1fab9afd3ffacff95694,dynamic,answered,1,swipe,1,0,0
+d46c25d26c25a76fdaa5,rule,answered,2,swipe swipe,2,0,0
+da7fca478fe1d287432d,rule,answered,2,swipe wait_ms,1,1,0
+33f6d4bf220a1a40a933,dynamic,answered,0,,0,0,0
+45a2aa4f51a3718b5dcb,dynamic,answered,0,,0,0,0
+55f5c983ea23ec484d31,static,answered,1,swipe,1,0,0
+25c80e9d5836cd9880c0,rule,answered,1,swipe,1,0,0
+db7d721ce45bf3f956c9,rule,answered,2,swipe wait_ms,1,1,0
+cc7b32e2c8372ba2e408,rule,answered,1,swipe,1,0,0
+b0e90e2401cd87afd165,rule,answered,0,,0,0,0
+60c19d207b5e8b869701,dynamic,answered,1,swipe,1,0,0
+c788c1cd3ec4e84a696c,rule,answered,2,wait_ms swipe,1,1,0
+a13d923cc03e08a14561,rule,answered,1,swipe,1,0,0
+ff2f823a58b0914ca78d,static,answered,1,swipe,1,0,0
+43bc3c664bbc74957ca8,static,answered,1,swipe,1,0,0
+82110698184994e7a3a9,dynamic,answered,1,swipe,1,0,0
+dc0c8fe96dd23a359ad8,dynamic,answered,1,swipe,1,0,0
+ff469db9f13fbcacf722,dynamic,answered,1,swipe,1,0,0
+6abc8a76b4ad17ca7a52,dynamic,answered,1,swipe,1,0,0
+2e95b9c9b098f69844a4,rule,answered,1,swipe,1,0,0
+26fc9ac6bfeb1e22c8de,dynamic,answered,3,swipe swipe swipe,3,0,0
+460ce599c05fd503c240,dynamic,answered,0,,0,0,0
+4ee25f04292fa0057d6c,dynamic,answered,1,swipe,1,0,0
+5bfa3fd6fe4c1a9e1c3b,rule,answered,2,swipe swipe,2,0,0
+3193cd832527829e739e,rule,answered,2,wait_ms swipe,1,1,0
+cbb88a7856d49a4e9a90,dynamic,answered,2,swipe wait_ms,1,1,0
+e50f4a3ace969982ad82,dynamic,answered,1,swipe,1,0,0
+1656058a62d635535c79,dynamic,answered,1,swipe,1,0,0
+7dcad7f9e9877c960318,dynamic,answered,1,swipe,1,0,0
+89bb6623fee409e863e1,dynamic,answered,2,swipe wait_ms,1,1,0
+b75951f7800c6a31b4a1,static,answered,0,,0,0,0
+52f16d97c8b2580706dc,rule,answered,2,swipe wait_ms,1,1,0
+5204038326ae9be3b188,static,answered,1,swipe,1,0,0
+b255ca673df2be0bc7cb,dynamic,answered,1,swipe,1,0,0
+9eee26e3f8f8502b133a,rule,answered,2,swipe wait_ms,1,1,0
+b7a7998489802a102e91,dynamic,answered,1,swipe,1,0,0
+9138c835dcb669cfaaf9,dynamic,answered,1,swipe,1,0,0
+e040aae962e18ede222f,dynamic,answered,3,swipe swipe swipe,3,0,0
+b533e20e16f346a21ccb,static,answered,0,,0,0,0
+55954d6a1430e354d3b0,rule,answered,2,swipe swipe,2,0,0
+abbdefb2c35111628eb3,rule,answered,2,swipe wait_ms,1,1,0
+7301344414a9a8f05744,rule,answered,1,swipe,1,0,0
+8625ca976c472d7a4a96,dynamic,answered,1,swipe,1,0,0
+6a4bb56c6fac8cffb141,dynamic,answered,1,swipe,1,0,0
+c396081a2c3e574c6fe5,rule,answered,2,swipe swipe,2,0,0
+07497957369cecbf0a84,rule,answered,2,swipe wait_ms,1,1,0
+f34e01dbee55f537c781,dynamic,answered,1,swipe,1,0,0
+77699e739d585f24f135,rule,answered,1,swipe,1,0,0
+b30d984491c4c01ee26c,static,answered,4,wait_ms wait_ms wait_ms swipe,1,3,0
+dd9b20c754476870ea4d,dynamic,answered,1,swipe,1,0,0
+43a1fccf77e3bc3e9a43,dynamic,answered,3,swipe swipe swipe,3,0,0
+ee1882ddeafa73925acf,dynamic,answered,0,,0,0,0
+e1e383fd080120b33b52,rule,answered,1,swipe,1,0,0
+de79ef3942558f10e929,rule,answered,2,swipe wait_ms,1,1,0
+4ebf43d0683cceed0d92,dynamic,answered,1,swipe,1,0,0
+7ba913761f246629301d,rule,answered,1,swipe,1,0,0
+3015d5d3185201fe20e9,dynamic,answered,1,swipe,1,0,0
+eaa097d97223081e8c8e,dynamic,answered,1,swipe,1,0,0
+e454156ddce14026d9c7,dynamic,answered,1,swipe,1,0,0
+14267414e2372fb135ae,rule,answered,1,swipe,1,0,0
+05b4ccd3d9980822798e,rule,answered,1,swipe,1,0,0
+d1c45ece1ee1dfc98fa9,dynamic,answered,1,swipe,1,0,0
+e461757d29f6da6ba7bf,static,answered,0,,0,0,0
+082ca14ad69efbe509e1,dynamic,answered,1,swipe,1,0,0
+38d318d524f94ccc846c,rule,answered,2,swipe wait_ms,1,1,0
+79819c7e4eb96e915518,dynamic,answered,2,swipe swipe,2,0,0
+4b5811222670e45ac584,dynamic,answered,1,swipe,1,0,0
+4785166efa42c0a012e1,rule,answered,0,,0,0,0
+f7bf5d7d16a5733cd8be,dynamic,answered,3,swipe swipe swipe,3,0,0
+6b0e9c08988b7904e501,dynamic,answered,1,swipe,1,0,0
+3a73e5dd838f743cad1a,rule,answered,1,swipe,1,0,0
+6f331f57b6cce3ac6295,dynamic,answered,1,swipe,1,0,0
+9d9f0c0ed858a55ab89c,dynamic,answered,0,,0,0,0
+86c3152af1655dd3a674,rule,answered,0,,0,0,0
+f4a94d95e429ae9864b3,rule,answered,2,swipe wait_ms,1,1,0
+457c8d6710257543d3c8,dynamic,answered,1,swipe,1,0,0
+53db43f1fcf89ad8b0ef,dynamic,answered,1,swipe,1,0,0
+60bd399a451d88047275,rule,answered,1,swipe,1,0,0
+f6777c6c5f30ee6d5f4c,rule,answered,2,swipe wait_ms,1,1,0
+1190d4096633b21d23ad,rule,answered,2,wait_ms swipe,1,1,0
+77ee91dff9066dadbfd8,rule,answered,1,swipe,1,0,0
+87fae494bdb943b06ca2,dynamic,answered,1,swipe,1,0,0
+10b7f0c10d1bb7899bff,rule,answered,2,wait_ms swipe,1,1,0
+785da287cbf059235f68,rule,answered,1,swipe,1,0,0
+76ea3f284d6e21c22185,dynamic,answered,2,swipe wait_ms,1,1,0
+5cade22e4a691bdc03da,rule,answered,1,swipe,1,0,0
+532e1130bfb7364c28bf,rule,answered,1,swipe,1,0,0
+b222c8744a4446f3efc6,rule,answered,1,swipe,1,0,0
+45b33edfc299269b0175,dynamic,answered,1,swipe,1,0,0
+e440a93420405c2358e9,dynamic,answered,1,swipe,1,0,0
+1c60762c756cd91dd099,static,answered,3,wait_ms swipe swipe,2,1,0
+61e41df830821c0a29e2,static,answered,1,swipe,1,0,0
+c9aca775db239cf7888b,rule,answered,1,swipe,1,0,0
+265a912a382f07320869,rule,answered,1,swipe,1,0,0
+769a1534bad39d8cb8b2,dynamic,answered,2,swipe wait_ms,1,1,0
+0c81d09a89417cea1f0e,dynamic,answered,3,swipe swipe swipe,3,0,0
+1ee1a7d80f1cb8707d49,rule,answered,2,swipe wait_ms,1,1,0
+1453f409eeb93e79594d,dynamic,answered,1,swipe,1,0,0
+1b8cb4135e3ba2b09d09,rule,answered,1,swipe,1,0,0
+38f7b9ea52a57c5fb8ed,rule,answered,2,wait_ms swipe,1,1,0
+cb183847708eccd3feee,rule,answered,1,swipe,1,0,0
+ead3ff5c11cdc589efb3,rule,answered,2,wait_ms swipe,1,1,0
+22ea853a4e9c8dfd0868,dynamic,answered,0,,0,0,0
+1afcb8c9e8149b50e12d,rule,answered,2,swipe wait_ms,1,1,0
+c42016b5461b5329454d,rule,answered,2,wait_ms swipe,1,1,0
+b7f105da139f7cbd4883,rule,answered,3,swipe swipe wait_ms,2,1,0
+4c57b1ab52045cb42676,dynamic,answered,1,swipe,1,0,0
+be0094f6d1209e8350d7,dynamic,answered,1,swipe,1,0,0
+e1278ff735f4e705f1da,dynamic,answered,1,swipe,1,0,0
+f12e64750a06eeb0c05b,dynamic,answered,1,swipe,1,0,0
+439d3d42610cae640bd1,dynamic,answered,1,swipe,1,0,0
+8619526b5ef310c0a8c2,dynamic,answered,1,swipe,1,0,0
+9fd6c9a313bfa96d5be5,dynamic,answered,0,,0,0,0
+fb3d8081738e9ce51e90,dynamic,answered,1,swipe,1,0,0
+4ef4ad53ce16817c6759,rule,answered,2,swipe wait_ms,1,1,0
+2097f64129457d4c6ada,dynamic,answered,1,swipe,1,0,0
+1502ffcc3f975796fe81,dynamic,answered,1,swipe,1,0,0
+d919b3390136c813c67f,rule,answered,2,wait_ms swipe,1,1,0
+8f34b4cbe35409f13095,static,answered,7,wait_ms wait_ms wait_ms wait_ms wait_ms swipe wait_ms,1,6,0
+ddf1319bd5b5dbf3c524,dynamic,answered,1,swipe,1,0,0
+d3784553f8de2d5fbb3b,dynamic,answered,1,swipe,1,0,0
+6188a1e190f702637c1c,dynamic,answered,1,swipe,1,0,0
+6463f6bfa1bb3597bc93,dynamic,answered,1,swipe,1,0,0
+4f3c7955fdd5fb4f9b21,dynamic,answered,1,swipe,1,0,0
+133da7083f096171dc8a,dynamic,answered,0,,0,0,0
+e44b6428a4c564f479d5,dynamic,answered,1,swipe,1,0,0
+fb180fdd511ed0c87ab2,rule,answered,1,swipe,1,0,0
+ad01792eeca2647ef8a2,static,answered,1,swipe,1,0,0
+a275980bc6b58b6fc722,rule,answered,0,,0,0,0
+3b06204e13270815758a,rule,answered,2,wait_ms swipe,1,1,0
+4d3f32efcdce8615e987,dynamic,answered,3,swipe swipe swipe,3,0,0
+70cc8679b74ca77073ed,dynamic,invalid_action,1,swipe,1,0,0
+6f4ac53e58fcb922b612,dynamic,answered,1,swipe,1,0,0
+eae2babc87f72bbe78cf,dynamic,answered,1,swipe,1,0,0
+af8d5ca5883d07968662,rule,answered,2,swipe wait_ms,1,1,0
+ebf157e95a0e5ca713bb,rule,answered,1,swipe,1,0,0
+125fc57c9ea4dd242a97,dynamic,answered,1,swipe,1,0,0
+541317820a701e7419d4,static,answered,1,swipe,1,0,0
+1bfb7d295d83626ae621,dynamic,answered,1,swipe,1,0,0
+8c3167bf6eeaca8112da,dynamic,answered,1,swipe,1,0,0
+368de61bedaacb99152a,rule,answered,2,swipe wait_ms,1,1,0
+cc867bf559694e1e1142,dynamic,answered,2,swipe swipe,2,0,0
+7a10495aee0913f98e81,dynamic,answered,1,swipe,1,0,0
+b5c0d7ed52d8d3bff9d0,dynamic,answered,1,swipe,1,0,0
+b0179c204f05f9e02d9a,dynamic,answered,2,swipe swipe,2,0,0
+ee61c36086649b56b75d,rule,answered,2,wait_ms swipe,1,1,0
+ff40529fe3018dca9c3d,dynamic,answered,1,swipe,1,0,0
+2b60f7a570953b03fee0,dynamic,answered,1,swipe,1,0,0
+7955da95628e655d2e50,dynamic,answered,1,swipe,1,0,0
+0b5d24c3d12ad1900b4a,rule,answered,2,swipe wait_ms,1,1,0

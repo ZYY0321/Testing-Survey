@@ -1,0 +1,11 @@
+﻿method,TP,FP,FN,TN,F1,range14,touch5
+bounds,0,0,30,35,0.00,0,0
+rangecheck,25,0,5,35,90.91,14,0
+static_gpt63_astra,22,8,8,27,73.33,14,0
+static_opus55,15,13,15,22,51.72,9,0
+static_qwen4max,1,9,29,26,5.00,1,0
+script,30,14,0,21,81.08,2,5
+replay_gpt63_astra,30,9,0,26,86.96,12,5
+replay_opus55,27,7,3,28,84.38,12,4
+replay_qwen4max,27,6,3,29,85.71,12,5
+agent,28,2,2,33,93.33,14,3

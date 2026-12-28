@@ -1,0 +1,31 @@
+﻿key,app,truth,flags,control,marq,bounds,rangecheck,scroll,match,same,gpt63_astra,opus55,gemini4,qwen4max,qwen4_35b
+W01_D03_CampusFlow,CampusFlow,1,1,1,0,0,1,1,1,0,1,1,1,1,0
+W02_D04_CubeChat,Cube Chat,1,0,0,0,1,1,0,1,0,1,1,1,1,0
+W03_D05_CourseSel,选课系统,1,0,1,0,1,1,1,1,0,1,1,1,1,1
+W04_D07_WUSTBus,武科大助手,1,0,0,0,0,0,0,1,1,1,1,1,1,1
+W05_D09_ZhihuColor,知乎++,1,1,1,0,0,0,1,1,1,0,1,1,1,0
+W06_D11_HotspotID,Hotspot,1,0,1,0,1,1,1,1,0,1,1,1,1,1
+W07_D12_HotspotBtn,Hotspot,1,0,1,0,1,1,1,1,0,1,1,1,1,1
+W08_D13_iStoreArch,iStore Pilot,1,1,1,0,0,0,1,1,1,0,0,0,0,0
+W09_D14_KeyBoxPIN,KeyBox,1,0,0,0,1,1,0,1,0,1,1,1,1,1
+W10_D15_LinysRemove,Linys Browser,1,0,0,0,1,1,0,1,0,1,1,1,1,1
+W11_D16_LocalChat,邻聊,1,0,0,0,1,1,0,1,0,1,1,1,1,1
+W12_D17_MathSheet,MathSheet,1,0,0,0,1,1,0,1,0,1,1,1,1,1
+W13_D19_NeriPlayer,NeriPlayer,1,0,0,0,1,1,0,1,0,1,1,1,1,1
+W14_D23_Symbolu,Symbolu,1,0,0,0,1,1,0,1,0,1,1,1,1,1
+W15_D28_OpenBitFun,OpenBitFun,1,0,0,0,0,0,0,1,1,1,0,0,1,1
+W16_D30_SiteMark,Site Mark,1,0,1,0,0,0,1,1,1,1,1,1,1,1
+W17_D37_MovieClaw,MovieClaw,1,1,1,0,0,0,1,1,1,0,0,0,0,0
+W18_D39_ZhihuTail,知乎++,1,1,1,0,0,0,1,1,1,1,1,1,0,0
+W19_D42_TiebaIcon,贴吧轻量版,1,0,0,0,0,0,0,1,1,0,0,0,0,0
+W20_D03_AfterFix,CampusFlow,0,1,1,0,1,1,1,1,0,1,1,0,1,0
+W21_D07_AfterFix,武科大助手,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+W22_D09_AfterFix,知乎++,0,1,1,0,0,0,1,1,1,0,0,0,0,0
+W23_D19_AfterFix,NeriPlayer,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+W24_D21_AfterFix,Petrelgram,0,0,1,0,0,0,1,1,1,0,0,0,0,0
+W25_D08_BgOnly,武科大助手,0,0,1,0,1,1,1,1,0,0,1,0,0,0
+W26_D20_BgOnly,NextE,0,0,1,0,0,1,1,1,0,0,1,1,0,0
+W27_D21_BgOnly,Petrelgram,0,0,1,0,0,1,1,1,0,1,1,1,1,0
+W28_R01_DSHScroll,DSH鸿蒙伴侣,0,1,1,0,0,0,1,1,0,0,0,0,0,0
+W29_R03_WUSTScroll,武科大助手,0,1,1,0,0,0,1,1,0,0,0,0,0,0
+W30_R04_XbotScroll,xbot,0,1,1,0,0,0,1,1,0,0,0,0,0,0
