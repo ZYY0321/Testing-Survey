@@ -1,0 +1,2558 @@
+{
+  "items": {
+    "dailynews-ordinary-scroll-viewport-clip-01|4c69d56f971c9537567d|0": {
+      "truth": "truncation",
+      "stratum": "scroll_viewport_clip",
+      "origin": "dailynews",
+      "cohort": "orig_32",
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The '互联网' text is cut at the right edge of a horizontal Scroll container (viewport ends at x=868) whose Row origBounds extend to x=1385, providing ~517px of scroll budget; the clipped glyph is normal scrollable peek cont",
+        "latency_ms": 5530,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The tree shows the label clipped at the scroll viewport’s right edge (x=868 versus x=901 in origBounds). All three post-swipe frames and the final close-up still show the last character, 网, cut off.",
+        "latency_ms": 6420,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target '互联网' sits in a horizontally scrollable tab row (Scroll scrollable=true, Row origBounds width 1385 vs clipped 868); the right-edge cut is normal scrollable peek content (text origBounds 901 vs container 868) r",
+        "latency_ms": 7416,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text's origBounds right edge (901) exceeds its rendered bounds right edge (868), but it sits inside a scrollable=true Scroll whose Row child origBounds extends to 1385; the visual cut at the right edge is ther",
+        "latency_ms": 7614,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The target Text '互联网' has origBounds right=901 but is clipped at bounds right=868 (and the parent Row origBounds extends to 1385 beyond the 868 viewport), cutting the third glyph; visual close-up shows the last character",
+        "latency_ms": 11793,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The close-up shows the final glyph cut at the horizontal scroll viewport’s right edge. The row extends 517 px beyond that edge, so scrolling has enough range to reveal the label’s missing 33 px.",
+        "latency_ms": 21721,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The character '网' in '互联网' is visually cut off on the right (bounds [751,526][868,600] vs origBounds [751,526][901,600]), and although it sits inside a Scroll container, all subsequent post-swipe runtime screenshots show",
+        "latency_ms": 27921,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The third glyph of '互联网' is cut at x=868, which is the right edge of the horizontally scrollable Scroll viewport. Its child Row's origBounds extend to 1385 and the text's origBounds end at 901, so there is enough scroll ",
+        "latency_ms": 42657,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "Although the right side of '互联网' is visually clipped at x=868, the layout tree shows it is inside a horizontal scrollable container (`Scroll` at `[213,508][868,618]` with `scrollable: true`) whose inner `Row` has `origBo",
+        "latency_ms": 51203,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The text '互联网' is clipped at the scroll container's right edge (bounds 751-868 vs origBounds 751-901), so the last glyph '网' is visibly cut off. The tree marks the container as scrollable, but all three post-swipe screen",
+        "latency_ms": 12141,
+        "finish_reason": "stop"
+      }
+    },
+    "personalasset-ordinary-scroll-viewport-clip-01|a7b2d862278968c051c1|0": {
+      "truth": "truncation",
+      "stratum": "scroll_viewport_clip",
+      "origin": "personalasset",
+      "cohort": "orig_32",
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The close-up shows the bottoms of the glyphs cut off at the scroll viewport edge (y=2328). The scroll content extends 524 px below that edge, so only 19 px of scrolling is needed to reveal the full text bounds.",
+        "latency_ms": 4065,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The tree places the text’s clipped bottom at the scroll viewport edge (y=2328), above its original bottom (y=2347). All three post-swipe frames and the final 1:1 crop show the same lower glyph portions still cut off.",
+        "latency_ms": 4734,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text's origBounds [849,2307][987,2347] extends below the scrollable Scroll viewport bottom (2328), so the partial glyph cut is the scroll container's bottom edge; the content is recoverable by scrolling the sc",
+        "latency_ms": 6145,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The '区间涨跌' label is only horizontally-half cut at the bottom edge of the Scroll viewport (bounds bottom 2328 vs origBounds 2347); the scrollable ancestor's child Column has origBounds extending to 2852 vs visible 2328, g",
+        "latency_ms": 5103,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The '区间涨跌' text is cut at the bottom edge (bounds y2=2328 vs origBounds y2=2347) exactly at the scrollable Scroll container's viewport bottom (2328), whose child Column origBounds extends to 2852, indicating normal scrol",
+        "latency_ms": 5242,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text '区间涨跌' sits at the bottom viewport edge of a scrollable Scroll (depth 3) whose inner Column origBounds extend to y=2852 beyond the visible bound y=2328, so the clipped glyph bottoms are normal scrollable ",
+        "latency_ms": 17175,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The text '区间涨跌' (`origBounds` bottom 2347) is clipped at `y=2328`, which is the exact bottom viewport boundary of the scrollable `Scroll` ancestor (`bounds: [0,411][1080,2328]`). Since the scrollable child `Column` exten",
+        "latency_ms": 18038,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The target text '区间涨跌' is vertically clipped in half at y=2328 (bounds [849,2307][987,2328] vs origBounds [849,2307][987,2347]), and despite the ancestor Scroll node declaring scrollable='true', all three subsequent post",
+        "latency_ms": 27591,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The text '区间涨跌' is cut at the bottom edge of the Scroll container (bounds end at 2328 vs origBounds 2347), but it sits inside a scrollable Column whose content extends to 2852 versus a viewport ending at 2328. This leave",
+        "latency_ms": 10134,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The text '区间涨跌' is clipped at its bottom: bounds end at 2328, while origBounds extend to 2347, cut off by the Scroll container's edge. After three swipe attempts the screen is unchanged and the 1:1 crop still shows the g",
+        "latency_ms": 12703,
+        "finish_reason": "stop"
+      }
+    },
+    "llmhelper-ordinary-scroll-viewport-clip-01|1b0f28dd3d7e4601359a|0": {
+      "truth": "truncation",
+      "stratum": "scroll_viewport_clip",
+      "origin": "llmhelper",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 4th bullet line is cut at the red box bottom, but the target sits inside a scrollable Scroll ancestor whose child origBounds ([0,337][1080,2670]) extends beyond the viewport bounds ([0,337][1080,2471]), so the clippe",
+        "latency_ms": 3517,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The target’s bounds end at the scroll viewport’s bottom (y=2471), 24 pixels above its original bottom. All three post-swipe screenshots and the final 1:1 crop still show the fourth bullet’s glyphs cut off.",
+        "latency_ms": 6611,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The fourth bullet is visibly cut at the scroll viewport’s bottom edge. The scroll container’s child extends 199 px below that edge, providing enough scroll range to reveal the target’s remaining 24 px.",
+        "latency_ms": 7004,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The last bullet line is only half-visible at the bottom edge (target bounds bottom 2471 vs origBounds 2495), but the ancestor Scroll (scrollable=true, viewport [0,337][1080,2471]) has a child Column with origBounds botto",
+        "latency_ms": 5562,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The cut-off last line ('保存后会自动测试连接') lies inside a scrollable Scroll ancestor (scrollable=true) whose child Column origBounds [0,337][1080,2670] exceeds its visible bounds [0,337][1080,2471], and the target's origBounds ",
+        "latency_ms": 8398,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The fourth bullet line ('• 保存后会自动测试连接') is vertically sliced in half at the bottom boundary (bounds y2=2471 vs origBounds y2=2495), and across all three subsequent swipe-attempt screenshots the page fails to scroll, leav",
+        "latency_ms": 25970,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The fourth bullet line is cut exactly at the Scroll viewport's bottom edge (target bounds bottom 2471 = Scroll bounds bottom), and the scrollable ancestor's child origBounds extends to 2670, so the clipped line is normal",
+        "latency_ms": 27973,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "Although the fourth bullet line is visually cut off at y=2471, the layout tree shows that y=2471 is the bottom viewport boundary of the scrollable ancestor Scroll ([0,337][1080,2471]) whose child Column extends to origBo",
+        "latency_ms": 46889,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The last line ('保存后会自动测试连接') is cut at the bottom edge of the Scroll viewport (bounds end at 2471). The Scroll's child Column has origBounds extending to 2670, giving about 199px of real scroll range, which is enough to ",
+        "latency_ms": 8050,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The fourth line '保存后会自动测试连接' is cut off at the bottom: the text's origBounds extend to y=2495 and the scroll content to y=2670, but both are clamped to y=2471. The post-swipe frames are identical, with the last line stil",
+        "latency_ms": 12907,
+        "finish_reason": "stop"
+      }
+    },
+    "pdftool-comparison-scroll-budget-01|8c63bb101cc866f15169-0a11b242ef4d/1|0": {
+      "truth": "truncation",
+      "stratum": "budget_scbc",
+      "origin": "pdftool",
+      "cohort": "orig_32",
+      "qwen4_35b__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The Text node 'PDF 工具' has origBounds width to x=336 but visible bounds clip at x=300, and the 1:1 crop shows the final glyph '具' cut off at the right edge. Subsequent vertical swipe frames do not reveal the horizontally",
+        "latency_ms": 5694,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the final glyph of 'PDF 工具' cut vertically at the red box's right edge. The Text node's origBounds ([45,155][336,236], width 291) exceeds its clipped bounds ([50,155][300,236], width 250), and the wrap",
+        "latency_ms": 9455,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows the final glyph ‘具’ cut off at the right edge. The text extends 36 px past the viewport, but the scroll child is only 6 px wider than the viewport, so scrolling cannot reveal the full glyph.",
+        "latency_ms": 6949,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The native crop shows the right side of “具” cut off, and the text’s original right edge (x=336) extends 36 px beyond the inner scroll viewport, whose child row extends only 1 px past that edge. The post-swipe frames show",
+        "latency_ms": 6095,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the final glyph '具' of 'PDF 工具' sliced vertically at the red box's right edge; the Text origBounds right=336 exceeds the clipped bounds right=300, and the enclosing Scroll's child Row origBounds only r",
+        "latency_ms": 6909,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the final glyph '具' of 'PDF 工具' sliced at the right edge; the Text origBounds right=336 exceeds both its clipped bounds (300) and the horizontal Scroll child's origBounds (301), so the scroll range can",
+        "latency_ms": 8139,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The last glyph '具' is visibly cut off at the right edge. The Text's origBounds extend to x=336, but its parent Row in the horizontal Scroll only extends to x=301 against a viewport ending at x=300, so there is about 1px ",
+        "latency_ms": 23321,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The right edge of the character '具' in 'PDF 工具' is visually clipped at x=300. Although it sits inside a Scroll container, the Scroll's direct child Row only has origBounds up to x=301 (leaving 1px of scroll), whereas the",
+        "latency_ms": 18547,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up and post-swipe screenshots, the right edge of the last character '具' in 'PDF 工具' is permanently cut off and never scrolls into view. The layout tree confirms the Text node's origBounds ([45,155][336,2",
+        "latency_ms": 19557,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The title text 'PDF 工具' has origBounds [45,155][336,236] but is clipped to [50,155][300,236], so the final glyph '具' is visibly cut off at the right edge. The post-swipe frames only scrolled the page vertically and moved",
+        "latency_ms": 11550,
+        "finish_reason": "stop"
+      }
+    },
+    "beichengyu-comparison-scroll-budget-01|0b5b05fb64e139291f13-0d201c70daa3/1|0": {
+      "truth": "truncation",
+      "stratum": "budget_scbc",
+      "origin": "beichengyu",
+      "cohort": "orig_32",
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The rightmost character '式' in the divider label '其他登录方式' is visually cut in half, and the layout tree confirms the Text node's origBounds ([386,1759][686,1817]) extends 25px past its parent Row's origBounds and visible ",
+        "latency_ms": 24295,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the final glyph of \"其他登录方式\" (the character 式) cut off at the right edge, and the tree confirms the Text origBounds right edge 686 is clipped to 661 by the Scroll container; subsequent swipe frames show",
+        "latency_ms": 7255,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the final glyph '式' of '其他登录方式' visibly cut at the right edge of the red box. The tree confirms the Text node's origBounds right edge (686) exceeds its rendered bounds right edge (661); the clipping Ro",
+        "latency_ms": 17247,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The native-resolution crop shows the final character “式” cut off on the right. The text extends 25 px beyond the scroll viewport, but the scroll container’s direct child is only 4 px wider than the viewport, so scrolling",
+        "latency_ms": 3793,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The final character “式” is visibly cut off in both native-resolution crops and remains unrecovered in all three post-swipe frames. The tree shows that the text’s original right edge is at x=686, but both its visible boun",
+        "latency_ms": 5879,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the final glyph '式' of '其他登录方式' sliced vertically at the right edge; the tree confirms Text origBounds right=686 vs clipped bounds right=661, and the Scroll container's only child has origBounds [386..",
+        "latency_ms": 6367,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The label '其他登录方式' has its final glyph '式' visibly cut at the right edge; tree shows Text origBounds right=686 exceeding the Scroll/target bounds right=661, and all post-swipe frames plus the final 1:1 crop remain identi",
+        "latency_ms": 6549,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up and post-swipe screenshots, the final character '式' of '其他登录方式' remains permanently clipped on the right edge without scrolling into view, matching the layout tree where the Text's origBounds ([386,17",
+        "latency_ms": 13383,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The crop shows the last glyph '式' of '其他登录方式' cut off at the right edge. The tree shows the Text origBounds [386,686] clipped to [390,661]. Its parent Row inside the Scroll is only [386,661], about 4px of scroll budget, ",
+        "latency_ms": 5710,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The text \"其他登录方式\" (origBounds [386,1759][686,1817]) is clipped to [390,1759][661,1817], so the final character \"式\" is cut in half. All three post-swipe frames and the final close-up still show the same cut-off glyph, so ",
+        "latency_ms": 10369,
+        "finish_reason": "stop"
+      }
+    },
+    "vela-comparison-existing-scroll-01|c8405c8e370c0998cd1f-3d954d28810f/1|0": {
+      "truth": "truncation",
+      "stratum": "budget_esbc",
+      "origin": "vela",
+      "cohort": "rescued_5",
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target 'Network: off' button sits inside a horizontally scrollable Scroll/Row container (origBounds width 1284 vs screen 1080); its right edge is merely peeking off-screen and can be panned into view, so the cut is r",
+        "latency_ms": 4181,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The 'Network: off' button's origBounds extend to x=1347 beyond the 1080px screen inside the scrollable Row, and after the scripted swipes the label is still clipped at the right edge ('Network: of'), never becoming fully",
+        "latency_ms": 10114,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The crop shows the label cut off at the right edge. The row provides 204 px of horizontal scroll, but the button extends 267 px past the viewport, leaving its rightmost 63 px clipped even at maximum scroll.",
+        "latency_ms": 3620,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The swipes reveal more of “Network: off,” but no frame shows the full label. The tree shows that the button extends 63 px beyond the scrollable row’s original right edge, consistent with the label remaining clipped at th",
+        "latency_ms": 3844,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 'Network: off' button is visually cut to just 'N' at the screen edge; tree shows button origBounds right=1347 but the scrollable Row's origBounds right=1284 (scroll budget only 204px vs 267px needed), so even full sc",
+        "latency_ms": 6797,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target 'Network: off' button sits in a horizontally scrollable Scroll container (scrollable=true) whose Row origBounds [0,208][1284,358] exceeds the viewport width 1080; the right-edge cut is normal scrollable peek c",
+        "latency_ms": 4844,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "Although the 'Network: off' button is visually cut off at the right screen edge (x=1080 vs origBounds right=1347), its ancestor at depth 3 is a horizontal Scroll container (scrollable='true'), making this normal off-scre",
+        "latency_ms": 18394,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "Although the button sits inside a horizontally scrollable container, the layout tree shows the parent Row's origBounds ends at x=1284 while the 'Network: off' button extends to x=1347. Even after horizontal scrolling in ",
+        "latency_ms": 20357,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 'Network: off' button needs to reach x=1347 (origBounds), but the scrollable Row is only 1284 wide, so the scroll budget is just 204px. Even fully scrolled, the button's right edge stays at about 1143, past the 1080 ",
+        "latency_ms": 7591,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The button's origBounds extend to x=1347, but the scrollable Row's content only extends to x=1284, so about 63px of the button can never be scrolled into view. The post-swipe frames confirm this: at maximum scroll the la",
+        "latency_ms": 10010,
+        "finish_reason": "stop"
+      }
+    },
+    "personalasset-ordinary-existing-scroll-01|c4ce7634742e6d2fe4b6|0": {
+      "truth": "truncation",
+      "stratum": "budget_esbc",
+      "origin": "personalasset",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The Text's origBounds height (2795) exceeds its rendered bounds (2417), but it sits inside a scrollable Scroll whose child Column origBounds (2764) also exceeds the viewport (2417), so the hidden bullets are normal scrol",
+        "latency_ms": 4296,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The Text's origBounds (height to 2795) exceed its clipped bounds (2417), but it sits inside a Scroll ancestor (scrollable=true) whose child Column origBounds extends to 2764; subsequent swipe screenshots reveal the remai",
+        "latency_ms": 3217,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The crop shows only the first two bullets before the viewport edge, while the tree lists five. The scroll child provides 347 px of vertical travel, but the text extends 378 px below the viewport, leaving the final line p",
+        "latency_ms": 7187,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "Swiping revealed more text, but the last two post-swipe frames show the same position, and the final 1:1 crop still cuts through the last line of glyphs. The scroll container's child ends at y=2764 in origBounds, 31 pixe",
+        "latency_ms": 8031,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The text is cut at the bottom edge of a vertical Scroll container (scrollable=true) whose child Column origBounds extend to 2764/2845 beyond the 2417 viewport, providing scroll budget to reveal the remaining lines; this ",
+        "latency_ms": 8041,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target Text sits inside a scrollable Scroll ancestor (child origBounds height 2764 > viewport 2417), and the post-swipe frames progressively reveal the previously hidden bullet lines, confirming the bottom edge cut i",
+        "latency_ms": 15267,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text node sits inside a scrollable ancestor (depth 3, Scroll, bounds [0,411][1080,2417]) whose viewport ends at y=2417, so the remaining bullet points in origBounds ([93,2175][987,2795]) are simply below the s",
+        "latency_ms": 13810,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text sits inside a scrollable Scroll container (bounds [0,411][1080,2417] with child origBounds extending to y=2764), and the subsequent swipe frames confirm the remaining lines scroll smoothly into view.",
+        "latency_ms": 14534,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "After swiping, the scroll stops (the last two frames are identical) and the final line 「没法用华为云」 is still cut off mid-glyph at the bottom edge. The tree confirms this: the text's origBounds end at 2795 and its parent colu",
+        "latency_ms": 12241,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text's original bounds extend to y=2795 and its card to 2845, but the Scroll's content Column only extends to 2764. Even at full scroll, the bottom of the five-bullet text stays clipped; visually, only about 2 of the",
+        "latency_ms": 18106,
+        "finish_reason": "stop"
+      }
+    },
+    "markdowneditor-ordinary-mixed-01|d3021e259cab08b1b746-c5cb15cd4bdc/2|1": {
+      "truth": "truncation",
+      "stratum": "tinv_height",
+      "origin": "markdown-editor",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "Both glyphs of \"设置\" are fully rendered within the red box with surrounding whitespace, and the target Text bounds equal origBounds with no clip or scrollable ancestor, indicating no permanent glyph cutoff.",
+        "latency_ms": 2617,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the full glyphs of \"设置\" rendered completely inside the red box, and the layout tree confirms bounds equal origBounds ([464,506][615,568]) with no scrollable/clipping ancestor; subsequent swipe frames s",
+        "latency_ms": 2916,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The native crop shows the bottom strokes of “设置” cut off along a flat edge above the red border. The target’s bounds match its origBounds, but no ancestor is scrollable, so scrolling cannot recover the missing strokes.",
+        "latency_ms": 5964,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The lower strokes of “设置” are cut off along the same horizontal edge in both native-resolution crops, and none of the swipe frames reveals them. The text node’s bounds match its origBounds, but no ancestor is scrollable,",
+        "latency_ms": 7621,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows both glyphs of '设置' fully rendered with no cut edges, and the tree confirms target bounds equal origBounds ([464,506][615,568]) within non-clipping, non-scrollable ancestors, so nothing is truncated.",
+        "latency_ms": 3663,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows both glyphs of '设置' fully rendered with no cut edges, and the tree confirms bounds equal origBounds ([464,506][615,568]) with no clipping or scrollable ancestor truncation; post-swipe frames show ident",
+        "latency_ms": 4688,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The title text '设置' is fully rendered with both glyphs complete in the 1:1 crop, with clear margins inside the red box. In the layout tree, the Text bounds [464,506][615,568] equal its origBounds and sit inside the paren",
+        "latency_ms": 6891,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The title '设置' is fully rendered with both glyphs complete inside the red box in the 1:1 crops before and after the swipes. In the layout tree, the Text bounds [464,506][615,568] equal its origBounds and sit within the p",
+        "latency_ms": 7957,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up, the bottom edges of the glyphs '设置' are visibly cut off along the bottom border of the red bounding box. The layout tree confirms the Text node's height is constrained to 62px ([464,506][615,568]) in",
+        "latency_ms": 15354,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The bottom strokes of the glyphs '设置' are visually clipped at the bottom edge of the Text bounds ([464,506][615,568], which is shorter than its parent Row [464,506][615,594]), and the ancestor chain is completely non-scr",
+        "latency_ms": 15913,
+        "finish_reason": "stop"
+      }
+    },
+    "accounting-comparison-standard-01|2f04790f99f39e090eb6-6db4a61657f0/1|0": {
+      "truth": "truncation",
+      "stratum": "tinv_height",
+      "origin": "accounting",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The close-up shows all three glyphs of \"记账本\" fully visible with no cut strokes, and the target Text bounds [75,149][301,218] equal its origBounds with no clipping ancestor, confirming the text is not truncated.",
+        "latency_ms": 2037,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows all three glyphs of \"记账本\" fully rendered inside the red box with no edge clipping, and the tree shows target bounds equal to origBounds ([75,149][301,218]) with no clip or scrollable parent, confirming",
+        "latency_ms": 3024,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "All three characters in “记账本” are fully visible in the close-up, with no cut-off strokes. The Text node’s bounds match its origBounds and fit within the parent Row.",
+        "latency_ms": 5739,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The close-up shows all three glyphs '记账本' fully rendered with no cut edges, and the target Text bounds [75,149][301,218] equal origBounds with no clipping ancestors, confirming complete visibility.",
+        "latency_ms": 3224,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows all three glyphs '记账本' fully rendered with no edge cut, and the tree confirms target bounds equal origBounds ([75,149][301,218]) with no scrollable/clip ancestor restricting it; post-swipe frames show ",
+        "latency_ms": 3191,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "All three glyphs in “记账本” are fully visible in both native-resolution crops, and the post-swipe frames show no change. The target’s bounds match its origBounds.",
+        "latency_ms": 5019,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "All three glyphs of the title \"记账本\" are fully rendered within the box in both the initial and post-swipe 1:1 crops. The Text bounds [75,149][301,218] match origBounds and sit inside the parent Row [75,149][301,252], so n",
+        "latency_ms": 4936,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The close-up shows all three glyphs of \"记账本\" fully rendered inside the red box, with no cut edges. In the tree, the Text bounds [75,149][301,218] equal its origBounds and sit fully inside the parent Row [75,149][301,252]",
+        "latency_ms": 7139,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "All three characters of '记账本' are completely rendered with padding inside the red bounding box in the close-up image, and the target Text node's bounds ([75,149][301,218]) match its origBounds with no clipping from ances",
+        "latency_ms": 11459,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "All three characters of '记账本' are completely rendered with clear whitespace margins in both the 1:1 crop and subsequent frames, and the layout tree shows identical bounds and origBounds ([75,149][301,218]) with no clippi",
+        "latency_ms": 12908,
+        "finish_reason": "stop"
+      }
+    },
+    "todolist-comparison-standard-01|f5f05e28a08d23ce087f-1991662e631f/1|0": {
+      "truth": "truncation",
+      "stratum": "tinv_height",
+      "origin": "todolist",
+      "cohort": "orig_32",
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The full text '欢迎使用待办清单' is completely visible in the 1:1 crop with no glyph cutoff, and the target Text bounds [228,1079][853,1144] exactly match origBounds with no clipping ancestors, confirming no truncation.",
+        "latency_ms": 2708,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "All glyphs of '欢迎使用待办清单' are fully visible within the red box in the 1:1 crop, and the tree shows bounds equal to origBounds for the Text and its non-scrollable ancestors, indicating no clipping occurred.",
+        "latency_ms": 4770,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows all glyphs of \"欢迎使用待办清单\" fully rendered within the red box with no edge clipping, and the layout tree confirms bounds equal origBounds ([228,1079][853,1144]) on a non-scrollable Text node, so no conten",
+        "latency_ms": 4747,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows all eight glyphs of '欢迎使用待办清单' fully rendered with padding inside the red box, and the tree shows bounds equal to origBounds ([228,1079][853,1144]) with no clip or scrollable ancestor; post-swipe frame",
+        "latency_ms": 3151,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows several glyphs cut off along the same bottom edge, including the descending stroke of “单.” The Text node’s bounds match its origBounds, but neither it nor its ancestors are scrollable, so scrolling can",
+        "latency_ms": 7800,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crops show all eight glyphs of \"欢迎使用待办清单\" fully rendered within the box, with no edge cuts before or after the swipes. In the layout tree, the Text bounds equal its origBounds ([228,1079][853,1144]) and fit insid",
+        "latency_ms": 8491,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "All 8 characters of '欢迎使用待办清单' are fully rendered in the crop, including the italic final glyph '单' at the right edge. The Text bounds [228,1079][853,1144] match its origBounds exactly and sit within the parent Row, so t",
+        "latency_ms": 8816,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "All glyphs of '欢迎使用待办清单' inside the red bounding box are completely visible with intact margins in the 1:1 crop, and the layout tree confirms the target's bounds ([228,1079][853,1144]) match its origBounds without clippi",
+        "latency_ms": 12839,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up and subsequent post-swipe frames, the bottom edges of the Chinese glyphs in '欢迎使用待办清单' (such as '迎', '用', '清', and '单') are visibly sliced off along a flat horizontal line. The layout tree confirms th",
+        "latency_ms": 18213,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "Several glyphs have bottom strokes cut off along the same horizontal line in both native-resolution crops, and the post-swipe frames show no recovery. The target's bounds match its origBounds, and no ancestor is scrollab",
+        "latency_ms": 6686,
+        "finish_reason": "stop"
+      }
+    },
+    "wavecast-ordinary-height-clip-01|36cbc43aa4f68525c747-4c5565481bdb/2|0": {
+      "truth": "truncation",
+      "stratum": "tinv_height",
+      "origin": "wavecast",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows all four glyphs of \"应用详情\" fully rendered with no cut edges. The Text node's bounds [50,2200][250,2241] equal its origBounds and lie entirely within the scrollable List viewport (287–2417), so no clippi",
+        "latency_ms": 4384,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "All four glyphs in “应用详情” are fully visible in the 1:1 crop. The target’s bounds match its origBounds and sit entirely within the list viewport, even though the enclosing group extends below it.",
+        "latency_ms": 4697,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 close-up shows all four glyphs of \"应用详情\" fully rendered inside the red box, and the tree confirms target Text bounds equal origBounds ([50,2200][250,2241]) with no clipping; later scroll frames also keep the labe",
+        "latency_ms": 5710,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The target Text '应用详情' has bounds equal to origBounds [50,2200][250,2241] and all four glyphs are fully rendered in the 1:1 crop; the only clipping is the ListItemGroup's bottom edge (2492 vs 2417) inside a scrollable Li",
+        "latency_ms": 4185,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crops show all four glyphs of '应用详情' fully rendered with no edge cut, and the Text node's bounds equal origBounds ([50,2200][250,2241]) with no clipping; post-swipe frames confirm the text remains intact.",
+        "latency_ms": 4104,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The text \"应用详情\" is fully rendered within its bounds [50,2200][250,2241], which match origBounds exactly and sit well inside the visible List viewport (bottom at 2417). The 1:1 crop shows all four glyphs complete with no ",
+        "latency_ms": 8525,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up, the bottom strokes of the text '应用详情' are visibly sliced off horizontally. The layout tree shows the Text node is constrained to a height of 41px ([50,2200][250,2241]) inside a 59px parent Row while ",
+        "latency_ms": 12791,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "All four characters of '应用详情' are completely visible with no clipped glyphs in both the 1:1 close-up and subsequent runtime frames, and the target node's bounds ([50,2200][250,2241]) match its origBounds entirely within ",
+        "latency_ms": 13725,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the bottoms of the '应用详情' glyphs sliced off; for example, the base stroke of '应' and the lower part of '情' are missing. The Text node is only 41px tall ([50,2200][250,2241]) inside a 59px parent Row, a",
+        "latency_ms": 14596,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The native-resolution crops show the bottom strokes of “应用详情” cut off at the same horizontal line before and after swiping. The target’s bounds match its origBounds and lie fully inside the scrollable list’s viewport, so",
+        "latency_ms": 9084,
+        "finish_reason": "stop"
+      }
+    },
+    "pdftool-ordinary-height-clip-01|21a7ff62e935d1c854c1-7151876c81a9/1|0": {
+      "truth": "truncation",
+      "stratum": "tinv_height",
+      "origin": "pdftool",
+      "cohort": "orig_32",
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "Both characters in “列表” are fully visible in the 1:1 crop, with no strokes cut off. The Text node’s bounds match its origBounds and fit within the parent Row.",
+        "latency_ms": 4184,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows both characters '列表' fully rendered with no glyph cut off. The tree confirms bounds equal origBounds ([233,2347][308,2378]) and the text fits inside its parent Row ([233,2347][308,2391]) with no scroll",
+        "latency_ms": 5246,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the label '列表' fully rendered with no glyph cut-off, and the target Text bounds equal origBounds ([233,2347][308,2378]) with no clipping ancestor, confirming complete visibility.",
+        "latency_ms": 3536,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 close-up shows both glyphs of \"列表\" fully rendered with no cut edges, and the layout tree shows the Text bounds equal to origBounds ([233,2347][308,2378]) with no clipping or scrollable ancestor, confirming full v",
+        "latency_ms": 6403,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The initial and final 1:1 crops show the same bottom strokes of “列表” cut off, with no recovery in the post-swipe frames. The text node’s bounds match its origBounds, but it sits in a non-scrollable tab bar, so the cut is",
+        "latency_ms": 7699,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows both glyphs of '列表' fully rendered with no cut edges, and the tree confirms target bounds equal origBounds ([233,2347][308,2378]) with no clipping or scrollable ancestor, so no content is truncated.",
+        "latency_ms": 4767,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The close-up shows both glyphs of \"列表\" fully rendered with no cut edges. The Text bounds [233,2347][308,2378] match its origBounds and fit inside the parent Row [233,2347][308,2391], so nothing is clipped.",
+        "latency_ms": 8125,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up crop, the bottom strokes of both characters in '列表' are visibly sliced off, and the layout tree confirms the Text node is constrained to a 31px height ([233,2347][308,2378]) inside a non-scrollable co",
+        "latency_ms": 12129,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows both glyphs of the tab label '列表' fully rendered, with no edges cut off, and they look the same after the swipes. The Text bounds [233,2347][308,2378] equal its origBounds and sit fully inside its pare",
+        "latency_ms": 10996,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up and subsequent runtime screenshots, the bottom strokes of the characters '列表' are permanently cut off at the bottom edge of the 31px-tall Text node ([233,2347][308,2378]) inside a non-scrollable TabBa",
+        "latency_ms": 17832,
+        "finish_reason": "stop"
+      }
+    },
+    "always-ordinary-height-clip-01|9da8691788ffe04417a2-14d745b76748/3|0": {
+      "truth": "truncation",
+      "stratum": "tinv_height",
+      "origin": "always",
+      "cohort": "orig_32",
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows both glyphs of \"日历\" fully rendered inside the red box with no cut-off edges, and the layout tree confirms bounds equal origBounds ([296,2313][359,2337]) with no clip and no scrollable ancestor, so the ",
+        "latency_ms": 2233,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The close-up shows the full '日历' glyphs with no edge cut, and the tree confirms the Text bounds [296,2313][359,2337] equal origBounds with no scrollable ancestor or clipping, so content is fully visible.",
+        "latency_ms": 3867,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows the bottom strokes of “日历” cut off. The Text node is only 24 px tall despite its 37 px parent row, and no ancestor is scrollable, so the missing strokes cannot be revealed by scrolling.",
+        "latency_ms": 3691,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The lower strokes of both glyphs in “日历” are visibly cut off in the initial and final close-ups, and none of the swipe frames reveals them. The target’s bounds match its origBounds, and no ancestor is marked scrollable.",
+        "latency_ms": 4032,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crops, both before and after the swipes, show the bottom strokes of the '日历' glyphs cut off, while sibling labels such as '时间线' render fully. The tree shows the Text bounds are only 24px tall ([296,2313][359,2337",
+        "latency_ms": 7241,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up, the bottom strokes of both characters in '日历' are visibly cut off along a horizontal line. The layout tree confirms this is permanent non-scrollable clipping, as the Text node's vertical bounds ([296",
+        "latency_ms": 12175,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the bottom strokes of the '日历' glyphs sliced off, and the tree confirms no scrollable ancestor (all scrollable=false) with text bounds equal to origBounds, so the cut is permanent; post-swipe frames sh",
+        "latency_ms": 8170,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 crop the bottom strokes of both glyphs in \"日历\" are visibly sliced off by the box bottom edge, and the Text node's height is only 24px (2313–2337) inside a 37px Row (2313–2350) with all ancestors scrollable=fal",
+        "latency_ms": 8651,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up and subsequent runtime frames, the bottom strokes of the characters '日历' are permanently clipped (making '日' appear without its bottom bar) and cannot be recovered by scrolling. The layout tree confir",
+        "latency_ms": 13205,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text node '日历' is only 24px tall ([296,2313][359,2337]) while its two characters need about 31px each in width, and its parent Row extends to 2350, so the text box is too short for the font. In the 1:1 crop the lower",
+        "latency_ms": 12006,
+        "finish_reason": "stop"
+      }
+    },
+    "accounting-ordinary-height-clip-01|e53276c29030909bb886-f36012f17e9b/1|0": {
+      "truth": "truncation",
+      "stratum": "tinv_height",
+      "origin": "accounting",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "Both glyphs of \"统计\" are fully visible in the 1:1 crop with no edge clipping, and the tree shows the Text bounds equal to origBounds ([779,2258][842,2289]) fully contained within its Row/Column parents with no scrollable ",
+        "latency_ms": 2052,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows both glyphs of '统计' fully rendered within the red box with no cut edges, and the layout tree shows the Text bounds equal to origBounds ([779,2258][842,2289]) with no scrollable or clipping ancestor, co",
+        "latency_ms": 5424,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The bottom strokes of “统计” are cut off in both native-resolution crops and remain unrevealed after the swipes. The text’s bounds match its origBounds, but its tab-bar ancestors are non-scrollable, so this is not a scroll",
+        "latency_ms": 4974,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows both glyphs of '统计' fully rendered inside the red box, and the Text node's bounds equal its origBounds ([779,2258][842,2289]) with no clip or scrollable ancestor cutting it, so no content is truncated.",
+        "latency_ms": 3437,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The close-up shows both glyphs of \"统计\" fully rendered within the red box with no edge cut. The tree confirms the Text bounds [779,2258][842,2289] equal its origBounds and sit fully inside the parent Row [779,2258][842,23",
+        "latency_ms": 6893,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows the lower strokes of “统计” cut off along a common horizontal edge. The Text node’s bounds match its origBounds, but its enclosing row and tab bar are non-scrollable, so this is not scrollable peek conte",
+        "latency_ms": 8688,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The label '统计' is fully rendered inside the red box in both 1:1 crops, and the tree shows the Text bounds equal origBounds ([779,2258][842,2289]) with no clip and no scrollable ancestor, so no glyphs are cut off.",
+        "latency_ms": 4360,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The tab label '统计' is fully rendered in the 1:1 crop, with both glyphs complete and no edge cut. The Text bounds [779,2258][842,2289] equal its origBounds and sit inside the parent Row [779,2258][842,2302], so no clippin",
+        "latency_ms": 8035,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "In the 1:1 close-up crop, the Chinese text '统计' is completely rendered with clear whitespace padding on all sides and no clipped glyphs. This matches the layout tree, where the Text node's rendered bounds ([779,2258][842",
+        "latency_ms": 12164,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "Both characters of the tab label '统计' are completely visible with surrounding whitespace in the 1:1 close-up and subsequent frames, and the layout tree shows identical bounds and origBounds ([779,2258][842,2289]) well wi",
+        "latency_ms": 19326,
+        "finish_reason": "stop"
+      }
+    },
+    "accounting-comparison-standard-01|0fb177a62f8781bb4da9-33d0b5c6bb18/1|0": {
+      "truth": "truncation",
+      "stratum": "tinv_other",
+      "origin": "accounting",
+      "cohort": "orig_32",
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows only “记” in full, with partial strokes below it, while the tree lists the full label “记账本”. The text node’s bounds match its original bounds and no ancestor is scrollable, so the missing glyphs are cli",
+        "latency_ms": 3895,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "Both native-resolution crops show only “记” and clipped strokes beneath it, unchanged after all three swipes. The tree identifies the full label as “记账本” and shows no scrollable ancestor, even though the text node’s bound",
+        "latency_ms": 3973,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the title glyphs wrapped/clipped with the lower line cut by the fixed Text bounds [75,149][217,252] (bounds == origBounds, non-scrollable chain), and the post-swipe frames confirm the cut glyphs remain",
+        "latency_ms": 6326,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the second glyph of \"记账本\" cut off at the bottom edge of the red box, and the layout tree confirms a non-scrollable container (all ancestors scrollable=false, bounds==origBounds) so the clipped glyph ca",
+        "latency_ms": 7396,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the title text '记账本' vertically cut off—only '记' is fully visible while the lower glyphs are sliced at the box edge. The tree confirms no scrollable ancestor (all scrollable=false) and bounds equal ori",
+        "latency_ms": 5112,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the title '记账本' with only '记' fully visible and the remaining glyphs cut off at the bottom edge; post-swipe frames remain identical. The tree shows no scrollable ancestor and the Text/Row bounds clip t",
+        "latency_ms": 5084,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text '记账本' wraps onto multiple lines within its fixed bounds [75,149][217,252], which are only 142px wide and 103px tall, so only '记' is fully visible and the second line '账' is cut off at the bottom edge. No scrolla",
+        "latency_ms": 6886,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The title text '记账本' is wrapped into a narrow 142px-wide Text box ([75,149][217,252]) inside a non-scrollable Row, so only '记' shows fully and the top of the second line ('账') is cut off at the bottom edge. Post-swipe fr",
+        "latency_ms": 9912,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The header Text element ('记账本') wraps onto a second line and is visibly clipped at the bottom edge of its [75,149][217,252] bounds, leaving only '记' and the top pixels of '账' visible. All ancestors in the layout tree hav",
+        "latency_ms": 12781,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The target Text node containing '记账本' (bounds [75,149][217,252]) wraps onto a second line where the top strokes of '账' are visibly clipped at the bottom edge of the red box and '本' is completely cut off. Because the Text",
+        "latency_ms": 9781,
+        "finish_reason": "stop"
+      }
+    },
+    "harmonygames-ordinary-child-overflow-clip-01|8b704c2c9cbb47d6fdb1-bf708726e4cd/1|0": {
+      "truth": "truncation",
+      "stratum": "tv_non_budget",
+      "origin": "harmonygames",
+      "cohort": "orig_32",
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the bottoms of the glyphs, including the trailing comma, cut off along a horizontal line. The text's visible bounds end at y=482 instead of its original y=510, and no ancestor is scrollable.",
+        "latency_ms": 5229,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The initial close-up shows the bottoms of the glyphs cut off; the non-scrollable parent ends at y=482 while the text’s original bounds extend to y=510. The post-swipe frames show a different screen and do not reveal the ",
+        "latency_ms": 5912,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text node's origBounds [365,424][715,510] is taller than its clipped bounds [365,424][715,482], and the non-scrollable parent Column ends at y=482, so the lower portion of the text (second line/descenders) is permane",
+        "latency_ms": 5630,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text's bounds [365,424][715,482] are clipped by its parent Column (bottom 482) from its origBounds bottom of 510, removing 28px, and no ancestor is scrollable. In the crop, the glyph bottoms are cut flat and the full",
+        "latency_ms": 8525,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The Text node's rendered bounds height ([424][482], 58px) is shorter than its origBounds ([424][510], 86px), so content is clipped; the 1:1 crop shows the trailing comma glyph cut off at the edge, and the post-swipe fram",
+        "latency_ms": 14150,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The Text node's rendered bounds height (482-424=58) is smaller than its origBounds height (510-424=86) and it is non-scrollable, so the lower ~28px of content is permanently clipped; the 1:1 crop confirms the trailing co",
+        "latency_ms": 15151,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up, the bottom strokes of '鸿蒙学习计划，' are visibly clipped, which matches the layout tree where the Text element's bounds bottom (482) is constrained by its non-scrollable parent Column compared to its orig",
+        "latency_ms": 15840,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The Text node's bounds [365,424][715,482] are 28px shorter than its origBounds [365,424][715,510], and the close-up shows the glyph bottoms cut flat, with the trailing '，' reduced to a dot. The swipes only left the page ",
+        "latency_ms": 11497,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The bottom strokes of the text '鸿蒙学习计划，' are visibly cut off in the 1:1 close-up because the parent Column constrains the Text bounds height to [424, 482] compared to its unclipped origBounds [424, 510], with no scrollab",
+        "latency_ms": 16340,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The Text node's origBounds bottom (510) is clipped to 482 by a non-scrollable parent Column (height 58), cutting the lower portion of the line (the trailing comma is reduced to a dot); swipe frames never recover the full",
+        "latency_ms": 11267,
+        "finish_reason": "stop"
+      }
+    },
+    "numberpuzzle-ordinary-mixed-01|fcc2e932af0beb63b905-7f23a0e68412/1|0": {
+      "truth": "truncation",
+      "stratum": "tv_non_budget",
+      "origin": "numberpuzzle",
+      "cohort": "orig_32",
+      "qwen4_35b__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The target Text's bounds [329,679][822,734] are smaller than its origBounds [329,679][949,759], clipping the right/bottom of the string '滑动数字，还原顺序'; the 1:1 crop shows trailing glyphs cut off, and no ancestor is scrollab",
+        "latency_ms": 4758,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows glyphs cut off at the bottom and right edges, leaving the final “顺序” unreadable. The Text’s original bounds [329,679][949,759] are clipped to [329,679][822,734] at the non-scrollable parent’s edges, wi",
+        "latency_ms": 3678,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The initial close-up cuts off the subtitle’s final characters at the right edge, where the non-scrollable parent limits the text to x=822 even though its original bounds extend to x=949. The post-swipe frames show the pu",
+        "latency_ms": 5918,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The target text '滑动数字，还原顺序' has origBounds [329,679][949,759] clipped to [329,679][822,734] inside a non-scrollable Column, visually cutting off the '顺序' characters on the right and the bottom edge of the glyphs.",
+        "latency_ms": 11437,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text's origBounds [329,679][949,759] exceed its clipped bounds [329,679][822,734] inside a non-scrollable Column, and the 1:1 crop shows glyph bottoms sliced off and the trailing characters '顺序' cut away, so content ",
+        "latency_ms": 4249,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The Text node's rendered bounds [329,679][822,734] are clipped from origBounds [329,679][949,759], and the close-up shows the trailing glyphs (the comma and '顺序') cut off at the right edge with no scrollable/marquee reco",
+        "latency_ms": 4881,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The text's origBounds [329,679][949,759] exceed its clipped bounds [329,679][822,734] in both width and height, so the parent cuts it off. The crop confirms this: the string ends mid-glyph at '还原' with the bottoms of the",
+        "latency_ms": 9135,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 crop, the text '滑动数字，还原顺序' is visibly cut off on the right after '还原' (missing '顺序') and slightly at the bottom, which aligns with the layout tree showing the Text node's bounds [329,679][822,734] clipped by i",
+        "latency_ms": 12769,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the subtitle '滑动数字，还原顺序' with glyph bottoms sliced off and the right end ('顺序') cut, and the tree confirms clipping: target bounds [329,679][822,734] are smaller than origBounds [329,679][949,759] insi",
+        "latency_ms": 7991,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The text '滑动数字，还原顺序' is clipped from origBounds [329,679][949,759] to bounds [329,679][822,734], with no scrollable ancestor. The 1:1 crop shows the bottoms of the glyphs cut off and the text ending mid-glyph at '还原|', w",
+        "latency_ms": 11406,
+        "finish_reason": "stop"
+      }
+    },
+    "notebook-ordinary-mixed-01|376718d29e20b80e1192-48cda776ee3a/1|1": {
+      "truth": "truncation",
+      "stratum": "tv_non_budget",
+      "origin": "notebook",
+      "cohort": "orig_32",
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text '学习' has origBounds bottom 2086 but its bounds are clipped to 2066 by the parent Row, which is not scrollable. In the crop, the bottom strokes of the glyphs are visibly cut off, so the clipped content cannot be ",
+        "latency_ms": 4375,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The bottom hooks of both characters in '学习' are visually cut off flat at y=2066, and the layout tree confirms the non-scrollable Text element's origBounds ([606,2020][719,2086]) is vertically clipped by its parent Row ([",
+        "latency_ms": 6420,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows the lower strokes of “学习” cut off. The Text node’s bounds end at y=2066 instead of its original y=2086, and no ancestor is scrollable.",
+        "latency_ms": 6002,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text '学习' has bounds height 46 ([606,2020][719,2066]) versus origBounds height 66 ([606,2020][719,2086]), so ~20px of glyph bottom is clipped, matching the visibly sliced lower strokes in the 1:1 crop; no ancestor is",
+        "latency_ms": 4249,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The native-resolution crops show the lower strokes of ‘学习’ cut off both before and after the swipes. The text’s bounds end at y=2066, 20 px above its original bottom, and no ancestor is scrollable.",
+        "latency_ms": 5952,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The Text '学习' has origBounds [606,2020][719,2086] but clipped bounds ending at 2066, cutting ~20px off the glyph bottoms, visible as cut-off lower strokes in the 1:1 crop; all ancestors are non-scrollable and post-swipe ",
+        "latency_ms": 5211,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The Text node's width is identical in bounds and origBounds (no horizontal clip) and the 20px height difference (2066 vs 2086) is empty vertical line-spacing/padding, not glyph content; the 1:1 crop shows the full '学习' g",
+        "latency_ms": 9830,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The Text '学习' has bounds [606,2020][719,2066], but its origBounds extend to y=2086, so its parent Row clips about 20px off the bottom. The 1:1 crops show the lower strokes of both glyphs cut flat, and the swipes do not r",
+        "latency_ms": 9805,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "Although the Text node's bottom bound is slightly clipped from origBounds y=2086 to bounds y=2066, the 1:1 close-up and subsequent runtime screenshots confirm that all visible glyphs of '学习' are completely intact with on",
+        "latency_ms": 13365,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the full '学习' glyphs rendered completely inside the red box with no cut strokes, and the post-swipe frames confirm the text remains fully visible. The bounds-vs-origBounds height gap (46 vs 66 px) corr",
+        "latency_ms": 17670,
+        "finish_reason": "stop"
+      }
+    },
+    "mymemories-ordinary-component-edge-01|d98315f745943b30bc0f-9f4c2f30dc63/1|0": {
+      "truth": "truncation",
+      "stratum": "tv_non_budget",
+      "origin": "mymemories",
+      "cohort": "rescued_5",
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The white text '保存' is fully visible and centered in the 1:1 crop with no glyph clipping; the tree shows the button's right edge clipped from origBounds x=1117 to screen-bound x=1080, but this only cuts empty blue backgr",
+        "latency_ms": 3407,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the '保存' glyphs fully rendered and centered; although bounds [628,2230][1080,2355] is narrower than origBounds [628,2230][1117,2355], the overflow only clips the button's right background edge at the s",
+        "latency_ms": 3758,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 保存 label is fully visible, but the blue button’s rounded right edge is cut off. The button ends at x=1080 instead of its original x=1117, and no ancestor is scrollable.",
+        "latency_ms": 3830,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The 保存 label is fully visible, but the button’s rounded right edge is cut off at the screen boundary: its bounds end at x=1080 while origBounds extend to x=1117, and no ancestor is scrollable. The post-swipe frames show ",
+        "latency_ms": 5009,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 保存 button's origBounds [628,2230][1117,2355] extend 37px past the 1080px screen edge and are clipped to 1080 with no scrollable ancestor, so the overflow cannot be scrolled into view. Visually, the button's right rou",
+        "latency_ms": 6387,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The '保存' button's origBounds right edge (1117) exceeds its clipped bounds and the screen width (1080), and the 1:1 crop shows the right rounded corner flattened/cut at the screen edge; the container is non-scrollable so ",
+        "latency_ms": 6473,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The '保存' text glyphs are fully visible and centered in the 1:1 crop; the tree shows origBounds right=1117 vs clipped bounds right=1080, meaning only the button's right background edge/corner is cut off-screen while the c",
+        "latency_ms": 8600,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The 保存 button's origBounds [628,2230][1117,2355] extend past the 1080px screen edge, so its bounds are clipped to 1080 and the right rounded end of the button is visibly cut off, even though the label text itself is full",
+        "latency_ms": 11465,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "Although the button's origBounds ([628,2230][1117,2355]) extends slightly beyond the right screen boundary at 1080px (bounds [628,2230][1080,2355]), the 1:1 close-up confirms that the text glyphs '保存' are completely visi",
+        "latency_ms": 15960,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "Although the button's origBounds ([628,2230][1117,2355]) extends past the 1080px screen edge and clips the right background padding, the close-up confirms the text '保存' is completely visible and unclipped.",
+        "latency_ms": 12823,
+        "finish_reason": "stop"
+      }
+    },
+    "harmonygames-ordinary-mixed-02|04fc1f279e3aaaca039b-158979284b7c/1|1": {
+      "truth": "truncation",
+      "stratum": "tv_non_budget",
+      "origin": "harmonygames",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows all glyphs of 'v1.0.0' fully rendered with no edge clipping; the tree's bounds/origBounds differ only by empty top whitespace (2167 vs 2153) with no scrollable ancestor, so no content is permanently cu",
+        "latency_ms": 3518,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows the tops of the glyphs in “v1.0.0” cut off. The text bounds start 14 px below the original top, and no ancestor is scrollable.",
+        "latency_ms": 3016,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The native crop shows the tops of the digits in “v1.0.0” cut off, matching a 14-pixel reduction at the top of the text bounds within non-scrollable ancestors. The post-swipe frames show a different screen and never revea",
+        "latency_ms": 5224,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text's origBounds [490,2153][591,2197] extend 14px above its clipped bounds, which start at y=2167 where the parent Stack/Row begins, so the top of the label is cut off. The crop confirms it: the tops of the 'v1.0.0'",
+        "latency_ms": 4665,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up crop, the top edges of the glyphs in 'v1.0.0' (especially the 'v', '1', and '0's) are visibly sliced off, which aligns with the layout tree where the Text node's top bound is clipped from y=2153 (orig",
+        "latency_ms": 10531,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up, the top edge of the digit '1' in 'v1.0.0' is visibly sliced off, matching the layout tree where the Text node's top bound is clipped from origBounds y=2153 to bounds y=2167 inside non-scrollable ance",
+        "latency_ms": 12937,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text 'v1.0.0' has origBounds top=2153 but visible bounds top=2167, matching the non-scrollable Stack/Row parent top (2167), so ~14px of the glyph tops are permanently clipped; the 1:1 crop confirms the upper portions",
+        "latency_ms": 9091,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The Text 'v1.0.0' has origBounds top at 2153, but its visible bounds start at 2167, so about 14px of the top is clipped; in the 1:1 crop the tops of the glyphs look flattened and cut off. The swipes only navigated to a d",
+        "latency_ms": 9536,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The Text 'v1.0.0' has origBounds [490,2153][591,2197] but visible bounds start at 2167, so ~14px of glyph tops are clipped by the non-scrollable Stack (clip at 2167); the 1:1 crop confirms sliced character tops, and post",
+        "latency_ms": 9969,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the full string 'v1.0.0' with all glyphs intact inside the red box; the bounds-vs-origBounds height difference (30 vs 44 px, top clipped by 14 px) corresponds to empty line-height whitespace above the ",
+        "latency_ms": 18821,
+        "finish_reason": "stop"
+      }
+    },
+    "markdowneditor-ordinary-window-edge-clip-01|d80904eff17543a78df2|0": {
+      "truth": "truncation",
+      "stratum": "tv_non_budget",
+      "origin": "markdown-editor",
+      "cohort": "rescued_5",
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows a glyph in “Markdown” cut off at the right edge. The text extends to x=1234 in origBounds but is clipped at x=1080, and no ancestor is scrollable.",
+        "latency_ms": 3548,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The Text node's origBounds width extends to x=1234 but its bounds are clipped at the screen edge x=1080, and neither the target nor its Row ancestor is scrollable, so the cut-off glyphs ('Markdown') cannot be recovered; ",
+        "latency_ms": 4175,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "truncation",
+        "reason": "Target Text 'origBounds' width extends to x=1234 but clipped bounds stop at the screen edge x=1080 (same for parent Row 1648 vs 1080), and the 1:1 crop visually shows '鸿蒙 Markd' cut at the right edge; vertical swipes in ",
+        "latency_ms": 4173,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "Both native-resolution crops show “鸿蒙 Markdown” cut through a glyph at the right edge, and the post-swipe frames show no recovery even as the document scrolls. The text’s visible bounds end at x=1080 versus x=1234 in ori",
+        "latency_ms": 6024,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The text '鸿蒙 Markdown' is visibly cut mid-glyph at the right screen edge ('Markd...'), and the tree confirms the Text origBounds width (1234) exceeds clipped bounds (1080) with the parent Row also clipped (1648→1080) and",
+        "latency_ms": 4896,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "Visually, the text '鸿蒙 Markdown' is sliced mid-glyph at the right screen edge ('鸿蒙 Markd'), and the layout tree confirms the Text node's origBounds ([729,265][1234,346]) overflows the screen width (1080) inside non-scrol",
+        "latency_ms": 12146,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The Text's origBounds [729,265][1234,346] is clipped to bounds ending at the screen edge 1080, with no scrollable ancestor (Row scrollable=false); visually 'Markdown' is cut to 'Markd' and remains cut across all post-swi",
+        "latency_ms": 6431,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The text '鸿蒙 Markdown' is visibly cut off at 'Marko' at the right screen edge. The tree shows the Text's origBounds [729,265][1234,346] clipped to [729,265][1080,346], and its parent Row (origBounds extending to 1648) is",
+        "latency_ms": 10419,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The text '鸿蒙 Markdown' has origBounds extending to x=1234 inside a non-scrollable Row (origBounds to x=1648), causing its visible bounds to be clipped at the screen edge x=1080 ('鸿蒙 Markd'). Across all three subsequent s",
+        "latency_ms": 16605,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The text '鸿蒙 Markdown' has origBounds [729,265][1234,346] but is clipped at the screen edge to [729,265][1080,346], inside a non-scrollable Row that overflows to 1648, so it visibly reads '鸿蒙 Markc' with the glyph cut mi",
+        "latency_ms": 13780,
+        "finish_reason": "stop"
+      }
+    },
+    "markdowneditor-ordinary-mixed-01|d3021e259cab08b1b746-c5cb15cd4bdc/2|0": {
+      "truth": "truncation",
+      "stratum": "tv_non_budget",
+      "origin": "markdown-editor",
+      "cohort": "rescued_5",
+      "qwen4_35b__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The Text node's origBounds height (1680→1727, 47px) is clipped to bounds height (1680→1713, 33px) by its non-scrollable parent, and the 1:1 crop shows the glyph bottoms of '配置 AI 助手 API' cut off, with no scrollable ances",
+        "latency_ms": 4200,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows the bottoms of several Chinese glyphs cut off along a common horizontal edge. The text bounds end at y=1713 instead of the original y=1727, and no ancestor is scrollable.",
+        "latency_ms": 4767,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The native-resolution crops show the bottom strokes of several Chinese characters cut off, and the clipping is unchanged after all three swipes. The text bounds end 14 px above the original bottom edge, and no ancestor i",
+        "latency_ms": 5809,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The Text node's bounds [193,1680][488,1713] are vertically shorter than origBounds [193,1680][488,1727], and the 1:1 crop shows the lower strokes of '配置 AI 助手 API' sliced off; no ancestor is scrollable and post-swipe fra",
+        "latency_ms": 4465,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text node's bounds height (1680–1713) is clipped from origBounds (1680–1727), and the 1:1 crop shows the bottom strokes of '配置 AI 助手 API' sliced off; all ancestors are scrollable=false with the parent Row/Column endi",
+        "latency_ms": 4943,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text's origBounds [193,1680][488,1727] is 47px tall, but its bounds are clipped to [193,1680][488,1713] by the 33px-tall non-scrollable parent Row, cutting off 14px at the bottom. The close-up crop matches this: the ",
+        "latency_ms": 8970,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "Visually, the bottom strokes of the text '配置 AI 助手 API' are visibly clipped at the bottom edge of the red bounding box in the 1:1 close-up crop. This aligns with the layout tree where the Text node's clipped bounds botto",
+        "latency_ms": 12242,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The Text node's bounds end at y=1713 while its origBounds extend to y=1727, so 14px of its height is clipped with no scrollable ancestor. The 1:1 crops show the bottoms of the glyphs in '配置 AI 助手 API' sheared off, and th",
+        "latency_ms": 9956,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 crop and post-swipe screenshots, the bottom strokes of '配置 AI 助手 API' are visibly sliced off and cannot be scrolled into view. This matches the layout tree where the Text node's origBounds ([193,1680][488,1727",
+        "latency_ms": 14776,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The Text node's bounds height (1680-1713 = 33px) is shorter than its origBounds height (1680-1727 = 47px), indicating ~14px of vertical glyph clipping, and no ancestor is scrollable so it cannot be recovered; the 1:1 cro",
+        "latency_ms": 18151,
+        "finish_reason": "stop"
+      }
+    },
+    "notebook-ordinary-mixed-01|376718d29e20b80e1192-48cda776ee3a/1|0": {
+      "truth": "truncation",
+      "stratum": "tv_non_budget",
+      "origin": "notebook",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The Text node '生活' has bounds [361,2010][511,2090] but origBounds [361,2010][556,2123], so the right edge of the second glyph is clipped; visually the '活' character is cut off at the chip's right edge and no ancestor is ",
+        "latency_ms": 2930,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows the right side of “活” cut off. The text’s right bound is clipped from x=556 to x=511 at its non-scrollable parent’s edge, with no scrollable ancestor to reveal the missing strokes.",
+        "latency_ms": 3667,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The Text node's bounds [361,2010][511,2090] are clipped versus origBounds [361,2010][556,2123], and its parent Column (depth 7) also ends at x=511, cutting the second glyph; the 1:1 crop shows '活' severed at the red box'",
+        "latency_ms": 4792,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The right side of “活” is cut off in both close-ups, and none of the three post-swipe frames reveals it. The text’s visible bounds end 45 pixels before its original right edge, and no ancestor is scrollable.",
+        "latency_ms": 4587,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text '生活' has origBounds [361,2010][556,2123] clipped to bounds [361,2010][511,2090], and the 1:1 crop shows the second glyph '活' cut off at the right and bottom edges; no ancestor is scrollable, so the cut content c",
+        "latency_ms": 4417,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The Text '生活' has origBounds [361,2010][556,2123] clipped to bounds [361,2010][511,2090] by a non-scrollable Column, and the 1:1 crop shows the second glyph cut off at the right edge; post-swipe frames show no recovery, ",
+        "latency_ms": 4809,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The text \"生活\" has origBounds [361,2010][556,2123] but is clipped to bounds [361,2010][511,2090], cutting off the right part of \"活\" and the bottom of both glyphs. No ancestor is scrollable, and the post-swipe frames show ",
+        "latency_ms": 10310,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The second character of '生活' is visibly sliced off on the right edge inside a non-scrollable container, and the layout tree confirms its bounds ([361,2010][511,2090]) are clipped compared to its origBounds ([361,2010][55",
+        "latency_ms": 15616,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "Visually, the second character of '生活' is cut off on the right edge across both initial and post-swipe screenshots. The layout tree confirms permanent clipping, as the Text node's bounds ([361,2010][511,2090]) are constr",
+        "latency_ms": 15608,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text '生活' has origBounds [361,2010][556,2123] but is clipped to bounds [361,2010][511,2090] by its non-scrollable parent Column ending at x=511. The 1:1 crop confirms the glyphs are cut: '活' is sliced on the right an",
+        "latency_ms": 8297,
+        "finish_reason": "stop"
+      }
+    },
+    "beichengyu-ordinary-content-scale-clip-01|f6032ff8b0353d0f2d5f-3fd648afe0a9/1|0": {
+      "truth": "truncation",
+      "stratum": "tv_non_budget",
+      "origin": "beichengyu",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "truncation",
+        "reason": "Target Text origBounds height is 83px ([390,1759][819,1842]) but rendered bounds height is only 58px ([390,1759][819,1817]), clipping ~25px vertically; the 1:1 crop confirms the bottom strokes of the glyphs are cut off a",
+        "latency_ms": 4036,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The initial close-up shows the bottoms of the glyphs cut off where the non-scrollable row ends at y=1817, although the text's original bounds extend to y=1842. The post-swipe frames show no text, so they do not demonstra",
+        "latency_ms": 3692,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows the bottom strokes of several characters cut off. The Text node’s visible bounds end at its non-scrollable parent Row’s bottom (y=1817), 25 px above its original bottom (y=1842), and no ancestor is scr",
+        "latency_ms": 5283,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The Text node's origBounds height is 83px ([1759→1842]) but its rendered bounds are clipped to 58px ([1759→1817]), cutting ~25px off the bottom of the glyphs; it is non-scrollable and non-marquee, and the 1:1 crop confir",
+        "latency_ms": 7553,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text's origBounds extend to y=1842 but bounds are clipped at y=1817 by the non-scrollable parent Row (clip to 1759-1817), and the 1:1 crop shows the bottom strokes of '其他登录方式' sliced flat at the box edge; with no scr",
+        "latency_ms": 4646,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The Text '其他登录方式' needs height to y=1842 (origBounds) but is clipped to y=1817 (bounds), and its non-scrollable parent Row offers no way to scroll the rest into view. The close-up confirms this: the bottom strokes of the",
+        "latency_ms": 6809,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the lower strokes of '其他登录方式' cut off at the box bottom, matching the tree where the Text's origBounds height (1759-1842) is clipped to 1759-1817 by a non-scrollable Row; swipe frames never reveal the ",
+        "latency_ms": 5921,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "In the close-up image, the bottom strokes of the text '其他登录方式' are visibly clipped at the lower boundary of the container. The layout tree confirms that the Text node's unclipped origBounds bottom (1842) exceeds its clip",
+        "latency_ms": 11064,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "The bottom strokes of the characters '其他登录方式' are visibly clipped off in the 1:1 close-up crop and remain unrecovered across subsequent frames. The layout tree confirms this vertical clipping, as the Text node's origBoun",
+        "latency_ms": 12535,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The Text '其他登录方式' has origBounds [390,1759][819,1842] but is clipped to bounds ending at 1817 by its non-scrollable parent Row, and the close-up shows the bottoms of the glyphs visibly cut off. The post-swipe frames are ",
+        "latency_ms": 9718,
+        "finish_reason": "stop"
+      }
+    },
+    "hibikiplayer-ordinary-mixed-01|16efd6d625bbab6bb91d-914017af44e8/1|0": {
+      "truth": "truncation",
+      "stratum": "paint_top_clip",
+      "origin": "hibikiplayer",
+      "cohort": "orig_32",
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the full word 'Music' with all glyphs (M-u-s-i-c) completely rendered inside the red box, and the target Text node's bounds equal its origBounds ([478,2178][602,2233]) with no clipping ancestor; subseq",
+        "latency_ms": 2363,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the full word 'Music' with all glyphs intact inside the red box, and the tree confirms target bounds equal origBounds ([478,2178][602,2233]) with scrollable=false, indicating no clipping of content.",
+        "latency_ms": 3354,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "All five letters of “Music” are fully visible in the close-up. The Text node’s bounds match its origBounds, confirming that the target itself is not clipped.",
+        "latency_ms": 3852,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the full word 'Music' with all glyphs intact inside the red box, and the target Text bounds equal origBounds ([478,2178][602,2233]) with no clipping ancestor, so no content is cut off.",
+        "latency_ms": 3225,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "All five letters of “Music” are fully visible in both the initial and post-swipe close-ups. The target’s bounds match its origBounds.",
+        "latency_ms": 5288,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 'Music' text is fully visible with all glyphs intact in both the initial and post-swipe 1:1 crops. Its bounds [478,2178][602,2233] equal its origBounds and sit well inside the visible area of the parent Column.",
+        "latency_ms": 5103,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the full word 'Music' with all glyphs intact inside the red box, and the target's bounds equal its origBounds ([478,2178][602,2233]) with no clipping; post-swipe frames confirm 'Music' remains fully vi",
+        "latency_ms": 4374,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The 'Music' text is fully visible in the crop with no clipped glyphs. Its bounds [478,2178][602,2233] equal its origBounds, so the layout applies no clipping to the element itself.",
+        "latency_ms": 7341,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "In the 1:1 close-up, all glyphs of the text 'Music' are completely rendered with ample padding inside the red bounding box, and its layout tree bounds [478,2178][602,2233] match origBounds identically without clipping.",
+        "latency_ms": 13445,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "In the 1:1 close-up crop and subsequent frames, the text 'Music' is completely visible with no clipped glyphs, matching its unclipped layout tree bounds ([478,2178][602,2233] == origBounds).",
+        "latency_ms": 15781,
+        "finish_reason": "stop"
+      }
+    },
+    "harmonyunit-ordinary-paint-top-clip-01|37f97834f74fdee4d2b5-ef4bcabd0486/1|0": {
+      "truth": "truncation",
+      "stratum": "paint_top_clip",
+      "origin": "harmonyunit",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text node's bounds [223,1147][857,1213] equal its origBounds, indicating no overflow/clipping, and the 1:1 crop shows the full string '下面是你点击按钮的次数:' with all glyphs (including the trailing colon) visible insid",
+        "latency_ms": 4023,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The full text '下面是你点击按钮的次数:' renders completely inside the red box in the 1:1 crop and the follow-up frames; tree shows target bounds equal origBounds ([223,1147][857,1213]) with a non-scrollable parent Column ([0,287][1",
+        "latency_ms": 3727,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "Both 1:1 crops show the tops of the glyphs cut off, including the top stroke of the initial 下, and none of the swipe frames reveal the missing strokes. The target's bounds match its origBounds, and no ancestor is marked ",
+        "latency_ms": 4105,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 crop the top strokes of every glyph are sliced off (e.g. '下' renders as '卜', '面'/'点' lose their upper parts), indicating vertical text clipping. The Text node's bounds equal origBounds ([223,1147][857,1213], o",
+        "latency_ms": 4691,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the tops of several glyphs cut off along a common horizontal line, including the top stroke of “下”. The target’s bounds match its origBounds, but neither it nor its ancestors are scrollable, so scrolli",
+        "latency_ms": 6121,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The top strokes of the glyphs are clipped: 下 renders as 卜, and the tops of 点 and 击 are missing. The same clipping persists unchanged in all three post-swipe frames and the final 1:1 crop, and the tree shows the Text insi",
+        "latency_ms": 6286,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the top strokes of every glyph sliced off (e.g. '下' renders as '卜', tops of '面/是/点' flat-cut), and the post-swipe frames show the same cut with no recovery. The tree confirms no scrollable ancestor and",
+        "latency_ms": 6136,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up and full screenshots, the top horizontal stroke of the first character '下' in '下面是你点击按钮的次数:' is visibly clipped (appearing as '卜'), and the layout tree shows no scrollable ancestors (`scrollable: fals",
+        "latency_ms": 11915,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up crop, the top edge of the text glyphs—most notably the top horizontal stroke of '下' (appearing as '卜') and the tops of '是', '击', '按', '钮', '次', and '数'—is visibly clipped inside the target box [223,11",
+        "latency_ms": 12710,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 crop, the tops of the glyphs are sheared off: '下' renders as '卜' and the top strokes of '点' and '击' are missing, so the text is clipped vertically. The node is not scrollable and its bounds equal origBounds ([",
+        "latency_ms": 11974,
+        "finish_reason": "stop"
+      }
+    },
+    "numberpuzzle-ordinary-mixed-01|fcc2e932af0beb63b905-7f23a0e68412/1|1": {
+      "truth": "truncation",
+      "stratum": "paint_top_clip",
+      "origin": "numberpuzzle",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The glyphs '普通' render fully inside the red box with no edge cut in the 1:1 crop, and the tree shows bounds identical to origBounds ([478,1266][604,1339]) with the target fully contained in its non-scrollable parent Colu",
+        "latency_ms": 4499,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 close-up shows both glyphs of '普通' fully rendered inside the red highlight box with no clipped edges, and the layout tree reports bounds equal to origBounds with no scrollable ancestor, indicating the text is ful",
+        "latency_ms": 4414,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "Both glyphs of “普通” are fully visible in the initial close-up, and the text node’s bounds match its original bounds. The post-swipe frames show the game board rather than the target label.",
+        "latency_ms": 5300,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the upper strokes of “普通” cut along a shared horizontal line inside the red box. The Text node has matching bounds and origBounds and no scrollable ancestor, so this is internal glyph clipping rather t",
+        "latency_ms": 6632,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target text '普通' is fully rendered within the red box in the 1:1 crop, and the tree shows bounds equal to origBounds ([478,1266][604,1339]) with no clipping or scrollable ancestor, so no glyphs are cut off.",
+        "latency_ms": 3781,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "Both characters of '普通' are completely visible with clear padding inside the button in the close-up crop, and the layout tree shows identical bounds and origBounds ([478,1266][604,1339]) well within the parent container ",
+        "latency_ms": 11408,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 crop, the top strokes of the bold \"普通\" glyphs are cut off along a horizontal line: the upper dots of 普 and the top of 通 are missing or fragmented. The Text bounds [478,1266][604,1339] sit inside a non-scrollab",
+        "latency_ms": 8560,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 crop the top strokes of both glyphs in '普通' are sliced flat (compare intact '简单'/'困难'), and the target Text sits in a non-scrollable Column (bounds==origBounds, no scroll ancestor), so the cut is permanent and",
+        "latency_ms": 10991,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "In both the 1:1 close-up and full screenshot, the glyphs for '普通' are completely visible with no clipping, which is confirmed by the layout tree showing identical bounds and origBounds ([478,1266][604,1339]) well within ",
+        "latency_ms": 13704,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 crop, the top strokes of the '普通' glyphs end in a flat, jagged horizontal edge, so the upper part of the characters is cut off. The swipe attempts only opened the game screen and never revealed the full text, ",
+        "latency_ms": 16564,
+        "finish_reason": "stop"
+      }
+    },
+    "accounting-comparison-scroll-budget-01|4037b02e92a863b51dd2-80110b4f8da6/1|0": {
+      "truth": "not_truncation",
+      "stratum": "con_scroll_rec",
+      "origin": "accounting",
+      "cohort": "orig_32",
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The crop shows the right side of ‘本’ cut at the viewport edge. The scroll child is 226 px wide in a 181 px viewport and is already shifted 6 px left, leaving 39 px of horizontal travel to reveal the clipped portion.",
+        "latency_ms": 3699,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The initial crop cuts off part of 本, but the first two post-swipe frames show 本 fully while clipping part of 记. The tree places the 226-pixel-wide title in a 181-pixel-wide scrollable viewport, so the glyphs are recovera",
+        "latency_ms": 4781,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The Text's origBounds [69,149][295,252] exceed the scrollable Scroll container bounds [75,149][256,252] (scrollable=true), so the title is horizontally scrollable. The swipe frames confirm the text shifts (showing '账本' t",
+        "latency_ms": 6372,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target Text sits inside a scrollable Scroll container whose child origBounds [69,149][295,252] exceed the clipped bounds [75,149][256,252]; post-swipe frames reveal the trailing '本' fully, confirming the edge cut is ",
+        "latency_ms": 4975,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "Although the right side of the character '本' in '记账本' is visually clipped at x=256 (origBounds [69,149][295,252] vs bounds [75,149][256,252]), the layout tree shows its immediate ancestor at depth 10 is a scrollable Scro",
+        "latency_ms": 13918,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The layout tree shows the '记账本' Text node (origBounds [69,149][295,252]) is inside a scrollable Scroll container (bounds [75,149][256,252]), and the subsequent swipe screenshots visually confirm that horizontal scrolling",
+        "latency_ms": 14266,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The Text '记账本' sits inside a scrollable Scroll container ([75,149][256,252]) whose child is wider (origBounds [69,149][295,252]), so the cut-off right edge is scrollable overflow. The post-swipe frames show the text scro",
+        "latency_ms": 11231,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the last glyph of the title '记账本' ('本') hard-cut at the right edge of the red box. The tree confirms the Text/Row origBounds width (295-69=226) exceeds the Scroll container bounds width (256-75=181), a",
+        "latency_ms": 11412,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the third glyph '本' of the title '记账本' sliced off at the right edge. The tree confirms the Text's origBounds [69,295] are clipped to [75,256], and although it sits in a Scroll marked scrollable, this s",
+        "latency_ms": 12350,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target sits inside a horizontal Scroll (depth 10, scrollable=true) whose child Row/Text origBounds [69,149][295,252] exceed the scroll viewport [75,149][256,252]; the third glyph '本' is cut only at the scroll viewpor",
+        "latency_ms": 16005,
+        "finish_reason": "stop"
+      }
+    },
+    "hipdaoh-ordinary-scroll-inertia-recovery-01|14d783dfe86d027cc731|0": {
+      "truth": "not_truncation",
+      "stratum": "con_scroll_rec",
+      "origin": "hipdaoh",
+      "cohort": "orig_32",
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The close-up shows the paragraph cut off at y=1737, exactly at the scroll viewport’s bottom edge. The scroll container’s child extends to y=8213, leaving ample scroll distance to reveal the paragraph through its original",
+        "latency_ms": 4090,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text origBounds [68,1626][1012,1874] extend below the scroll viewport bottom (1737), and the ancestor Scroll is scrollable, so the cut line is normal scrollable peek content recoverable by scrolling rather tha",
+        "latency_ms": 5588,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text sits inside a scrollable Scroll container (origBounds height 8101 vs viewport 1624); its bottom line is merely clipped by the scroll viewport edge. The post-swipe screenshot reveals the full paragraph ('.",
+        "latency_ms": 7553,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target Text's origBounds [68,1626][1012,1874] exceed the scrollable ancestor Scroll's visible bounds [0,113][1080,1737] (child Column origBounds height 8213), indicating normal scroll-peek clipping; post-swipe frames",
+        "latency_ms": 4624,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The text's origBounds extend to y=1874 but are cut at the Scroll viewport bottom (1737); the scrollable ancestor's Column has origBounds height ~8101 vs visible ~1624, giving ample scroll budget to bring the remaining li",
+        "latency_ms": 4966,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target’s initial bounds end at the scrollable viewport’s bottom (y=1737), while its original bounds extend to y=1874. The final post-swipe crop shows the entire paragraph, confirming that scrolling revealed the initi",
+        "latency_ms": 7626,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The text is clipped only at the bottom edge of the scrollable viewport (Scroll bounds end at 1737, while the text's origBounds extend to 1874), so this is normal scroll peek content. After the swipe, the 1:1 crop shows t",
+        "latency_ms": 6462,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text node's clipped bottom boundary (y=1737) aligns exactly with the viewport bottom of its scrollable ancestor (Scroll at [0,113][1080,1737]), while its origBounds extends to y=1874 within a scrollable Column",
+        "latency_ms": 13267,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target text is clipped at y=1737 solely by the viewport boundary of its scrollable parent container (Scroll bounds [0,113][1080,1737]), and the subsequent post-scroll screenshot confirms the entire paragraph scrolls ",
+        "latency_ms": 19059,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The text is cut at the bottom edge of the Scroll viewport (bounds end at 1737), while its content Column extends to origBounds 8213, so there is ample scroll budget. The partially visible second line is normal scrollable",
+        "latency_ms": 9516,
+        "finish_reason": "stop"
+      }
+    },
+    "dailynews-ordinary-scroll-recovery-01|ccfdbabce06f65be795e-2023d4e75e58/1|0": {
+      "truth": "not_truncation",
+      "stratum": "con_scroll_rec",
+      "origin": "dailynews",
+      "cohort": "orig_32",
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The crop shows the bottoms of the glyphs cut off at the scroll viewport edge. The text extends only 20 px below that edge, while the scroll container’s child extends 691 px beyond it, leaving enough scroll range to revea",
+        "latency_ms": 3600,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text's bounds bottom (2166) is clipped versus origBounds (2186) only because it sits at the bottom edge of the scrollable Scroll container; the post-swipe screenshot scrolls the page up and reveals the full st",
+        "latency_ms": 4789,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target’s bounds initially stop at the scroll viewport’s bottom (2166), while its original bounds extend to 2186. The final post-swipe crop shows every glyph fully visible, confirming the clipping is recoverable by sc",
+        "latency_ms": 4681,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The text's bottom is cut only because it sits at the edge of a scrollable Scroll container (bounds end 2166 vs child origBounds 2857; target origBounds bottom 2186 > bounds 2166), and after the swipe the full glyphs '这是新",
+        "latency_ms": 5111,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The text is cut at the bottom edge of the scrollable container (bounds end at 2166 vs origBounds 2186, with the scroll child extending to 2857), so this is normal scroll peek. After the swipe, the post-swipe crop shows t",
+        "latency_ms": 6216,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The text's bottom is cut at y=2166 (bounds) vs origBounds bottom 2186, exactly matching the Scroll container's viewport edge [0,462][1080,2166]; the scroll child's origBounds extend to 2857, providing ~691px of scroll bu",
+        "latency_ms": 5912,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "All glyphs of '这是新闻正文的预览效果' are fully rendered and legible in the 1:1 crop; the 20px vertical excess (bounds bottom 2166 vs origBounds 2186) lies at the bottom edge of a scrollable Scroll container (child origBounds exte",
+        "latency_ms": 8483,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "Although the bottom of the text '这是新闻正文的预览效果' is visually cut off at y=2166, the layout tree shows this boundary aligns exactly with the bottom of the ancestor Scroll container ([0,462][1080,2166]) whose content extends ",
+        "latency_ms": 11699,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The text's bottom is cut only at the Scroll viewport edge (bounds bottom 2166 vs origBounds 2186). The Scroll's child Column extends to 2857, leaving about 691px of scroll budget, so this is normal scrollable peek conten",
+        "latency_ms": 10207,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target text '这是新闻正文的预览效果' is initially clipped at the bottom edge of a scrollable container (Scroll bounds [0,462][1080,2166] vs. content origBounds [0,462][1080,2857]), and the subsequent swipe screenshot confirms t",
+        "latency_ms": 13389,
+        "finish_reason": "stop"
+      }
+    },
+    "ledger-ordinary-scroll-snap-recovery-01|f9f22a2cbf37c44b5dae|0": {
+      "truth": "not_truncation",
+      "stratum": "con_scroll_rec",
+      "origin": "ledger",
+      "cohort": "orig_32",
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target’s original bounds extend past the right edge of the horizontal Scroll viewport, where the initial crop shows the second character cut off. The post-swipe crop shows both characters of “居住” fully visible, confi",
+        "latency_ms": 5972,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The crop shows the second glyph of “居住” cut at the horizontal scroll viewport’s right edge (x=834). The row extends to x=1945, providing 1111 px of scroll range—more than the 61 px needed to reveal the full chip.",
+        "latency_ms": 6572,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target sits in a horizontally scrollable Scroll container (child origBounds [100,1009][1945,1106] exceeds visible bounds [100,1009][834,1106]), and the post-swipe 1:1 crop shows '居住' fully revealed, confirming normal",
+        "latency_ms": 4117,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text '居住' (origBounds right=895) is clipped only by a horizontally scrollable Scroll viewport (bounds right=834) whose child Row origBounds width extends to 1945; the post-swipe screenshot shows '居住' fully rev",
+        "latency_ms": 8713,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The '居住' chip is cut at the right edge of a horizontal Scroll container whose child Row origBounds width (1845px) far exceeds the 734px viewport, providing ample scroll budget; this is normal scrollable peek content that",
+        "latency_ms": 5456,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target text '居住' is clipped at x=834 because it sits at the right viewport boundary of a horizontal Scroll container ([100,1009][834,1106]) whose inner Row extends to x=1945, making it normal scrollable peek content ",
+        "latency_ms": 11928,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The '居住' chip is cut at x=834, which is the right edge of the horizontally scrollable Scroll container [100,1009][834,1106]. Its child Row extends to origBounds x=1945, so there is real scroll budget and the clipped chip",
+        "latency_ms": 7498,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target element ('居住') sits at the right viewport boundary of a horizontal Scroll container (bounds [100,1009][834,1106], child origBounds [100,1009][1945,1106]), and the subsequent screenshot confirms it scrolls smoo",
+        "latency_ms": 12085,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text '居住' has origBounds extending to x=895 but is clipped at x=834 by its parent Scroll (scrollable=true, viewport right edge 834); the inner Row's origBounds width (~1945) confirms a horizontally scrollable ",
+        "latency_ms": 12094,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The '居住' chip is only cut at the right edge of a horizontally scrollable Scroll container, whose child Row extends to x=1945 (origBounds) while the container is clipped at x=834, so this is peek content. After the swipe,",
+        "latency_ms": 12247,
+        "finish_reason": "stop"
+      }
+    },
+    "wheretostudy-ordinary-scroll-recovery-01|f1c768b7e9d6d41e8d9d-2273c006ac14/1|0": {
+      "truth": "not_truncation",
+      "stratum": "con_scroll_rec",
+      "origin": "wheretostudy",
+      "cohort": "orig_32",
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text's origBounds [62,1677][981,1987] exceeds its clipped bounds [62,1677][981,1913] only because it sits at the bottom edge of a scrollable Scroll container (depth 4, scrollable=true, origBounds height 10446)",
+        "latency_ms": 5719,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The text's origBounds bottom (1987) exceeds its clipped bounds (1913) exactly at the Scroll viewport bottom (1913), and the scrollable Column has a large origBounds height (10446) giving ample scroll budget, so the cut l",
+        "latency_ms": 4793,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The text's origBounds bottom (1987) exceeds the scrollable Scroll container's visible bottom (1913), and the post-swipe frames show the previously cut line '存、收藏、偏好和应用管理的提醒。' fully revealed, confirming normal scrollable ",
+        "latency_ms": 4687,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target’s visible bounds initially end at the scroll viewport’s bottom (y=1913), while its original bounds extend to y=1987. The final post-swipe crop shows the entire paragraph, including the previously hidden last l",
+        "latency_ms": 10864,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text element's bottom bound (y=1913) aligns with the bottom edge of its ancestor Scroll viewport ([0,249][1080,1913]), while its origBounds extends to y=1987 within a scrollable Column (origBounds height 10446",
+        "latency_ms": 13921,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The text is cut at y=1913 (origBounds extend to 1987), but that line is the bottom edge of the Scroll viewport [0,249][1080,1913]. Its content Column extends to 10446, leaving ample scroll budget, so the remaining lines ",
+        "latency_ms": 12125,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text's origBounds bottom (1987) exceeds its clipped bounds bottom (1913), which exactly equals the scrollable Scroll container's bottom edge (viewport [0,249][1080,1913]) whose content column is 10446px tall; ",
+        "latency_ms": 16013,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text node (origBounds bottom 1987) is clipped at y=1913 by its scrollable Scroll ancestor (bounds [0,249][1080,1913]), and the subsequent post-scroll runtime screenshot confirms the full text ('...缓存、收藏、偏好和应用管",
+        "latency_ms": 22348,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The text's bounds [62,1677][981,1913] are clipped by the scrollable Scroll viewport, whose bottom edge is 1913; the full text extends to 1987 (origBounds). The post-swipe screenshot and crop show the hidden fifth line \"存",
+        "latency_ms": 25029,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The paragraph is cut off at the scroll viewport’s bottom edge (y=1913). Its original bounds extend only 74 px farther, while the scroll container’s child extends 8,533 px beyond the viewport, providing ample scroll range",
+        "latency_ms": 6485,
+        "finish_reason": "stop"
+      }
+    },
+    "openchatharmony-ordinary-scroll-inertia-recovery-01|06ee09469950062c2be9|0": {
+      "truth": "not_truncation",
+      "stratum": "con_scroll_rec",
+      "origin": "openchatharmony",
+      "cohort": "orig_32",
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The crop shows the second line cut at the scroll viewport’s bottom edge (y=1250). The text extends only 18 px below that edge, while the scroll container’s child extends 572 px below it, leaving enough scroll room to rev",
+        "latency_ms": 3982,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The initial crop shows the second line cut at the scroll viewport’s bottom (y=1250), while the text’s original bounds extend to y=1268 and the scrollable content extends to y=1822. This is consistent with normal viewport",
+        "latency_ms": 6591,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 crop, the second line of the description ('件，支持 DeepSeek 导出的 ZIP 文件') has its glyph bottoms sliced off at y=1250, where the text was cut from its original bounds (origBounds bottom 1268). Although the Scroll a",
+        "latency_ms": 8785,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "Although the bottom of the second text line is visually cut at y=1250, the layout tree shows that y=1250 is the bottom boundary of a scrollable parent container (depth 7 Scroll, bounds [75,667][1005,1250]) whose child co",
+        "latency_ms": 13660,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The second text line is cut at the bottom edge of the Scroll viewport (bounds bottom 1250 vs text origBounds 1268), but the depth-7 Scroll is scrollable=true with a child origBounds extending to 1822 ( ample scroll budge",
+        "latency_ms": 6798,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "truncation",
+        "reason": "The second line of the description ('件，支持 DeepSeek 导出的 ZIP 文件') is cut through its glyphs at the bottom: the Text bounds end at y=1250 while origBounds extend to 1268, clipped by an undersized Scroll viewport that ends a",
+        "latency_ms": 8546,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target Text's second line is cut at the bottom edge of a scrollable Scroll ancestor (depth 7, scrollable=true) whose child Column origBounds [75,667][1005,1822] exceeds the clipped viewport bounds [75,667][1005,1250]",
+        "latency_ms": 7280,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text's origBounds bottom (1268) exceeds its clipped bounds bottom (1250) by only ~18px, which equals the ancestor Scroll viewport edge; the Scroll is scrollable with inner content height ~1155 far exceeding th",
+        "latency_ms": 22153,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "truncation",
+        "reason": "In the 1:1 close-up and layout tree, the bottom glyphs of the second line are clipped at the Scroll container's bottom boundary (bounds y=1250 vs. origBounds y=1268), and the subsequent runtime swipe screenshots remain c",
+        "latency_ms": 23982,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text (origBounds bottom 1268) lies inside a scrollable Scroll ancestor (depth 7, scrollable=true) whose content Column overflows to 1822; the second line is clipped only because it sits just below the current ",
+        "latency_ms": 29811,
+        "finish_reason": "stop"
+      }
+    },
+    "todolist-comparison-standard-01|3c4f1d06687c21e9af24-a438cf708d38/1|0": {
+      "truth": "not_truncation",
+      "stratum": "marquee_neg",
+      "origin": "todolist",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the final glyph of '欢迎使用待办清单' cut off at the right edge of the red box. The Text node's bounds [251,1079][830,1171] equal its origBounds (no recovery via scroll, no scrollable ancestor, no marquee), co",
+        "latency_ms": 5052,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The close-up shows the final character ‘单’ cut off at the right edge. The tree contains the full label, but the target and all its ancestors are non-scrollable, so normal scrolling cannot reveal the missing strokes.",
+        "latency_ms": 5394,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "truncation",
+        "reason": "Visually, the final character '单' of '欢迎使用待办清单' is abruptly clipped at the right edge of the red bounding box. The layout tree confirms this is a permanent text clipping defect, as the Text node ([251,1079][830,1171]) an",
+        "latency_ms": 12904,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The 1:1 crop shows the final glyph '单' of '欢迎使用待办清单' sliced at the right edge of the text box; the Text node bounds [251,1079][830,1171] equal origBounds with no scrollable ancestor and ample parent width (907px), so the",
+        "latency_ms": 6708,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the final glyph clipped at the right edge, but the post-interaction frames reveal the string horizontally scrolling with wrap-around (e.g. '待办清单 欢', '单 欢迎使用待'), confirming an auto-scrolling marquee tha",
+        "latency_ms": 10974,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The post-swipe frames show the text scrolling horizontally in a loop (\"单    欢迎使用待\", \"用待办清单    欢\"), which is an auto-scrolling marquee. Every glyph of \"欢迎使用待办清单\" becomes visible over time, so the edge cut in the first fra",
+        "latency_ms": 9354,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The target Text node has fixed bounds equal to origBounds with no scrollable ancestor, and across the sequential frames the glyphs shift horizontally (welcome text scrolls left then wraps to show '单 欢迎使用待'), indicating a",
+        "latency_ms": 6806,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "Although the final character '单' in '欢迎使用待办清单' is initially clipped at the right edge in the first two screenshots, the subsequent runtime frames show the text horizontally scrolling as an auto-scrolling marquee, bringin",
+        "latency_ms": 15936,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The initially clipped final character “单” becomes fully visible as the title wraps around within the same region, showing marquee motion. The tree reports matching bounds and origBounds and no scrollable ancestor, consis",
+        "latency_ms": 12080,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "truncation",
+        "reason": "The last glyph '单' of the text '欢迎使用待办清单' is visibly cut at the right edge of the Text bounds [251,1079][830,1171]. Its italic slant overflows the fixed width, and the parent Column is non-scrollable, so the clipped cont",
+        "latency_ms": 12758,
+        "finish_reason": "stop"
+      }
+    },
+    "pdftool-comparison-scroll-budget-01|3aae16b67ee105ef205b|0": {
+      "truth": "not_truncation",
+      "stratum": "normal_baseline",
+      "origin": "pdftool",
+      "cohort": "orig_32",
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the full text 'PDF 工具' completely visible inside the red box with no clipped glyphs, and the tree confirms bounds equal origBounds ([50,155][341,236]) with no clipping. Subsequent frames also show the ",
+        "latency_ms": 3204,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Text 'PDF 工具' has bounds equal to origBounds ([50,155][341,236]) and is non-scrollable, indicating no layout clipping; the 1:1 crop shows all glyphs fully rendered with no cut-off.",
+        "latency_ms": 3368,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The close-up shows every glyph of “PDF 工具” fully visible inside the red box. The target’s bounds match its origBounds and lie entirely within the scroll viewport.",
+        "latency_ms": 4700,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The title 'PDF 工具' is fully rendered in the 1:1 crop with no cut glyphs, and the target Text bounds [50,155][341,236] equal origBounds with no clip, so nothing is truncated.",
+        "latency_ms": 3202,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The native-resolution crop shows every glyph of “PDF 工具” fully visible, and the target’s bounds match its origBounds entirely within the scroll viewport. The final crop shows a different tab’s header, not the original ta",
+        "latency_ms": 5400,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the full 'PDF 工具' glyphs completely inside the red box with no edge cut, and the tree confirms target bounds equal origBounds ([50,155][341,236]) with no clip reduction, so nothing is truncated.",
+        "latency_ms": 3641,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target text 'PDF 工具' is completely visible with generous padding inside the red bounding box in both screenshots, and its layout tree bounds [50,155][341,236] match its origBounds [50,155][341,236] without clipping.",
+        "latency_ms": 11542,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the title \"PDF 工具\" rendered completely, with every glyph intact inside the red box. In the tree, the Text node's bounds equal its origBounds ([50,155][341,236]) and it sits well inside its Scroll and C",
+        "latency_ms": 9986,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "Visually, all characters of 'PDF 工具' are completely rendered with clear margins inside the red bounding box in both the full screen and 1:1 close-up crop. Additionally, the layout tree confirms that the target's bounds (",
+        "latency_ms": 14423,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the full title \"PDF 工具\" inside the red box with every glyph intact. The Text node's bounds equal its origBounds ([50,155][341,236]), so no clipping is applied; the final crop shows a different tab afte",
+        "latency_ms": 20151,
+        "finish_reason": "stop"
+      }
+    },
+    "todolist-comparison-standard-01|489b06e968ecb6ed6b1e|0": {
+      "truth": "not_truncation",
+      "stratum": "normal_baseline",
+      "origin": "todolist",
+      "cohort": "orig_32",
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows the full string '欢迎使用待办清单' with all glyphs intact inside the red box. Tree geometry confirms no clipping: target bounds equal origBounds [228,1079][853,1171], it is non-scrollable/visible, and the pare",
+        "latency_ms": 2700,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows all glyphs of '欢迎使用待办清单' fully rendered inside the red box with horizontal margin, and the tree shows bounds equal origBounds ([228,1079][853,1171]) with scrollable=false and no clipping, so nothing is",
+        "latency_ms": 2620,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows all eight characters of “欢迎使用待办清单” with no clipped strokes. The target’s bounds match its origBounds and fit within its parent.",
+        "latency_ms": 4330,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "All eight glyphs of '欢迎使用待办清单' are fully visible within the red box with padding on both sides; target bounds equal origBounds ([228,1079][853,1171]) and no ancestor clips the content, so nothing is cut off.",
+        "latency_ms": 3305,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "All eight characters of “欢迎使用待办清单” are fully visible in both native-resolution crops, with no change after swiping. The target’s bounds match its origBounds, and no ancestor is marked scrollable.",
+        "latency_ms": 5150,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 1:1 crop shows all glyphs of '欢迎使用待办清单' fully rendered with padding inside the red box, and the tree shows target bounds equal origBounds ([228,1079][853,1171]) with no clipping scrollable ancestor; post-swipe frames",
+        "latency_ms": 4012,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "All eight glyphs of '欢迎使用待办清单' are fully rendered inside the red box in both the initial and post-swipe 1:1 crops, and the italic last character ends just inside the right edge. The tree shows bounds equal to origBounds ",
+        "latency_ms": 7273,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "All eight characters of '欢迎使用待办清单' are completely rendered with clear padding inside the red bounding box, and the layout tree confirms identical bounds and origBounds ([228,1079][853,1171]) well within its parent contai",
+        "latency_ms": 11758,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "All eight italic glyphs of '欢迎使用待办清单' are fully rendered in the 1:1 crop, and the last glyph '单' ends just inside the right edge of the box. The tree shows the Text bounds equal its origBounds with no clipping ancestor r",
+        "latency_ms": 9429,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "All 8 characters of '欢迎使用待办清单' are completely visible with intact margins inside the red bounding box in the 1:1 close-up, and the layout tree shows identical bounds and origBounds ([228,1079][853,1171]) with no clipping",
+        "latency_ms": 17029,
+        "finish_reason": "stop"
+      }
+    },
+    "vela-comparison-existing-scroll-01|8f7c3853d82f34c75c3e|0": {
+      "truth": "not_truncation",
+      "stratum": "normal_baseline",
+      "origin": "vela",
+      "cohort": "rescued_5",
+      "qwen4_35b__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target Button's origBounds [1011,220][1347,333] exceed screen width but its parent is a horizontal Scroll (scrollable=true) with child Row origBounds [0,208][1372,358]; the post-swipe screenshot shows 'Network: off' ",
+        "latency_ms": 3857,
+        "finish_reason": "stop"
+      },
+      "qwen4_35b__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target button's content (origBounds width 336px vs visible 69px) is clipped only because it sits inside a horizontally scrollable Row (origBounds [0,208][1372,358]) wider than the Scroll viewport ([0,208][1080,358]);",
+        "latency_ms": 5269,
+        "finish_reason": "stop"
+      },
+      "gpt62__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The crop shows the button label cut at the right viewport edge. The scrollable row extends 292 px beyond the viewport, enough to reveal the button’s remaining 267 px by horizontal scrolling.",
+        "latency_ms": 4015,
+        "finish_reason": "stop"
+      },
+      "gpt62__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The button initially extends beyond the horizontal scroll viewport (origBounds ends at x=1347, while bounds ends at x=1080). The post-swipe close-up shows the entire button and its full “Network: off” label.",
+        "latency_ms": 4945,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The 'Network: off' button is cut at the right edge only because it lies in a horizontally scrollable Scroll container (Row origBounds width 1372 vs clipped bounds 1080); the post-swipe frame shows the full 'Network: off'",
+        "latency_ms": 3923,
+        "finish_reason": "stop"
+      },
+      "qwen4max__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The 'Network: off' button is cut at the right screen edge (bounds right=1080 vs origBounds right=1347), but it sits in a horizontally scrollable Scroll/Row whose origBounds extend to 1372, providing ~292px of scroll budg",
+        "latency_ms": 4876,
+        "finish_reason": "stop"
+      },
+      "opus55__R0_HINT": {
+        "verdict": "not_truncation",
+        "reason": "The 'Network: off' button is cut at the screen edge, but it sits inside a horizontally scrollable Scroll container whose Row child extends to x=1372 (origBounds), giving about 292px of scroll range. That range is enough ",
+        "latency_ms": 8324,
+        "finish_reason": "stop"
+      },
+      "gemini4__R1_8k": {
+        "verdict": "not_truncation",
+        "reason": "The target 'Network: off' button resides inside a horizontally scrollable container (depth 3 Scroll with scrollable='true' and Row origBounds extending to x=1372), and the post-swipe screenshot confirms the entire button",
+        "latency_ms": 11559,
+        "finish_reason": "stop"
+      },
+      "gemini4__R0_8k": {
+        "verdict": "not_truncation",
+        "reason": "The 'Network: off' button is clipped at the right screen edge (x=1080, origBounds extending to x=1347) because it sits inside a horizontally scrollable Scroll container (depth 3, scrollable=true) with a Row child spannin",
+        "latency_ms": 10808,
+        "finish_reason": "stop"
+      },
+      "opus55__R1_POSTCROP": {
+        "verdict": "not_truncation",
+        "reason": "The button sits inside a horizontally scrollable Row (origBounds extend to 1372, beyond the 1080 viewport), so the cut edge is normal peek content. After swiping, the post-swipe crop shows the full 'Network: off' label c",
+        "latency_ms": 15051,
+        "finish_reason": "stop"
+      }
+    }
+  },
+  "summary": {
+    "gemini4__R0_8k": {
+      "tp": 16,
+      "fp": 1,
+      "tn": 9,
+      "fn": 11,
+      "err": 0,
+      "P": 94.1,
+      "R": 59.3,
+      "Spec": 90.0,
+      "F1": 72.7
+    },
+    "gemini4__R1_8k": {
+      "tp": 19,
+      "fp": 1,
+      "tn": 9,
+      "fn": 8,
+      "err": 0,
+      "P": 95.0,
+      "R": 70.4,
+      "Spec": 90.0,
+      "F1": 80.9
+    },
+    "qwen4_35b__R0_8k": {
+      "tp": 9,
+      "fp": 1,
+      "tn": 9,
+      "fn": 18,
+      "err": 0,
+      "P": 90.0,
+      "R": 33.3,
+      "Spec": 90.0,
+      "F1": 48.6
+    },
+    "qwen4_35b__R1_8k": {
+      "tp": 11,
+      "fp": 0,
+      "tn": 10,
+      "fn": 16,
+      "err": 0,
+      "P": 100.0,
+      "R": 40.7,
+      "Spec": 100.0,
+      "F1": 57.9
+    },
+    "gpt62__R0_HINT": {
+      "tp": 20,
+      "fp": 1,
+      "tn": 9,
+      "fn": 7,
+      "err": 0,
+      "P": 95.2,
+      "R": 74.1,
+      "Spec": 90.0,
+      "F1": 83.3
+    },
+    "gpt62__R1_POSTCROP": {
+      "tp": 24,
+      "fp": 0,
+      "tn": 10,
+      "fn": 3,
+      "err": 0,
+      "P": 100.0,
+      "R": 88.9,
+      "Spec": 100.0,
+      "F1": 94.1
+    },
+    "opus55__R0_HINT": {
+      "tp": 17,
+      "fp": 3,
+      "tn": 7,
+      "fn": 10,
+      "err": 0,
+      "P": 85.0,
+      "R": 63.0,
+      "Spec": 70.0,
+      "F1": 72.3
+    },
+    "opus55__R1_POSTCROP": {
+      "tp": 21,
+      "fp": 1,
+      "tn": 9,
+      "fn": 6,
+      "err": 0,
+      "P": 95.5,
+      "R": 77.8,
+      "Spec": 90.0,
+      "F1": 85.7
+    },
+    "qwen4max__R0_HINT": {
+      "tp": 16,
+      "fp": 2,
+      "tn": 8,
+      "fn": 11,
+      "err": 0,
+      "P": 88.9,
+      "R": 59.3,
+      "Spec": 80.0,
+      "F1": 71.1
+    },
+    "qwen4max__R1_POSTCROP": {
+      "tp": 13,
+      "fp": 0,
+      "tn": 10,
+      "fn": 14,
+      "err": 0,
+      "P": 100.0,
+      "R": 48.1,
+      "Spec": 100.0,
+      "F1": 65.0
+    }
+  }
+}

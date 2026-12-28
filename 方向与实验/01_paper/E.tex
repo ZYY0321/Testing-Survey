@@ -1,0 +1,444 @@
+\documentclass[acmsmall,screen,review,anonymous]{acmart}
+\setcopyright{none}
+\acmConference[ISSTA '27]{ACM SIGSOFT International Symposium on Software Testing and Analysis}{September 7--10, 2027}{Singapore}
+\acmYear{2027}
+\acmDOI{}
+\acmISBN{}
+\settopmatter{printacmref=false}
+\begin{document}
+\title[Detecting Clipping in Mobile User Interfaces]{Detecting Text and Icon Clipping in Mobile User Interfaces: An Empirical Study and an Executable Benchmark}
+\begin{abstract}
+
+Display issues in mobile applications have received considerable attention in the software testing community. While existing studies have investigated various types of display issues, relatively little is known about the effectiveness of automated testing techniques in detecting text and icon clipping in scrollable components. In this paper, we present an empirical study of clipping in mobile applications. Our study of developer fixes shows that introducing scrolling is the most common way of addressing text clipping in the applications studied. However, verifying the effectiveness of such a fix can be difficult since the affected text may still be partially visible after the fix. To facilitate the evaluation of clipping detection techniques, we develop an executable benchmark comprising 493 targets from 140 applications. We evaluate two layout-based techniques and five multimodal models and investigate the impact of the information available to these techniques on their effectiveness. In particular, we find that estimating the scroll range from the UI hierarchy suffices to distinguish 15 of 20 pairs of test cases with identical initial screenshots and opposite verdicts. Furthermore, allowing the best performing static model to interact with the application reduces the number of errors from 31 to six, with a 3.7-fold increase in average model execution time. We analyze the causes of the errors and investigate the cost and effectiveness of selectively exercising the application.
+\end{abstract}
+\ccsdesc[500]{Software and its engineering~Software testing}
+\keywords{mobile applications, GUI testing, clipping, test oracles}
+\maketitle
+\section{Introduction}
+
+An important problem in testing mobile applications is to ensure that the graphical user interface (GUI) of an application is displayed correctly across a wide variety of devices and configurations. In particular, differences in screen size, orientation and font settings may result in display issues such as overlapping GUI components, missing images and clipped text~\cite{liu2020owleyes,su2022dvermin,liu2023nighthawk,xiong}. To accommodate the contents of a GUI on a small screen, mobile application frameworks provide developers with a variety of scrollable components, ranging from lists and grids to containers that allow an arbitrary group of widgets to be scrolled together.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.875\linewidth]{figs/toolbar.pdf}
+\caption{Two builds of \emph{vela} with identical initial screenshots. After a swipe, the label is fully visible in (b) but the last letter is still clipped at the scroll limit in (c).}\label{fig:vela}
+\Description{The initial state shows part of N. At the end of the scroll range the control reads Network: off and the other build cuts off the last f.}
+\end{figure}
+
+In fact, introducing scrolling is a common way of fixing display issues. For example, the developer of \emph{Linys Browser} enclosed the controls for editing the browsing history in a horizontal scroll view (commit \texttt{ab385ee1}). A difficulty in testing such fixes is that the user may be able to scroll a component but still be unable to view its entire contents. Figure~\ref{fig:vela} illustrates this problem with two builds of the editor \emph{vela} in which we varied the width of a row of buttons. In Fig.~\ref{fig:vela}(c), the toolbar has reached the end of its scroll range and the last letter is still clipped.
+
+Existing techniques detect display issues by analyzing screenshots~\cite{liu2020owleyes,liu2023nighthawk} or comparing layouts across configurations~\cite{su2022dvermin,alshayban2022accessitext}. Several techniques employ scrolling to locate GUI components. For instance, AccessiText~\cite{alshayban2022accessitext} scrolls to find views displaced by a change in font size, and ReFLAIR~\cite{he2026reflair} searches for widgets after a web page reflows. In the case of clipping, however, a test oracle has to determine whether the contents of a component can be displayed in full, even when the component itself is readily accessible.
+
+In this paper, we conduct an empirical study of text and icon clipping in mobile applications. Specifically, we are interested in understanding (1) to what extent clipping can be detected using the initial screenshot and the corresponding UI hierarchy and (2) how interacting with the application affects the effectiveness and cost of detection. To better understand the circumstances in which clipping occurs, we analyzed 47 issue reports, pull requests and commits from 35 repositories. We found that developers introduced scrolling in nine of the 15 fixes for clipped text, including three cases where the UI hierarchy indicated that the affected component was fully visible prior to the fix.
+
+Based on the analysis of developer fixes and a complementary study of text visibility across screen sizes in 37 applications, we developed 29 mutation operators for constructing an executable benchmark. In particular, by varying the range of a scroll view, as in Fig.~\ref{fig:vela}, we can produce test cases in which a clipped label and a label that can be read by scrolling have exactly the same appearance. Such cases allow us to investigate the usefulness of layout information in distinguishing between the two situations.
+
+We used the benchmark to evaluate two layout-based techniques and five multimodal models on 493 targets from 140 applications. Our evaluation shows that estimating the scroll range from the UI hierarchy enables a layout-based technique to distinguish 15 of the 20 pairs of test cases with identical screenshots. For the other five pairs, the entire input to the static models was identical. Interestingly, GPT-6.3-Astra distinguished all five pairs when given the results of scripted actions, but only three when acting as an agent. In two cases the agent inadvertently masked the defect by collapsing a panel above the affected icons.
+
+While interaction substantially reduced the overall number of errors, it also increased the average model execution time by a factor of 3.7. We therefore investigated the feasibility of selecting targets for interaction and examined how well the static checks used in this selection performed on unmodified applications.
+
+This paper makes the following contributions.
+\begin{itemize}
+
+\item We present an empirical study of how developers repair clipped text in mobile applications and how screen size affects text visibility.
+
+\item We introduce an executable benchmark for text and icon clipping in mobile GUIs. Its 29 mutation operators vary layout and interaction behavior to generate defects and controls.
+
+\item We evaluate two layout checks and five multimodal models. We identify limits of detection from screenshots and UI hierarchies and analyze the errors and costs of scripted and agent-driven tests.
+\end{itemize}
+\section{Background and Motivating Example}
+
+The rightmost button in Fig.~\ref{fig:vela} indicates whether network access is enabled. Initially, only part of the N in \emph{Network: off} is visible. In the build with the shorter row, the toolbar stops after moving 204 pixels. At that point, 63 pixels of the button lie beyond the right edge of the screen. The scroll view reports \texttt{scrollable=true} in both builds.
+
+GUI testing frameworks typically expose a tree of components and their attributes. In the hierarchy we use, the \emph{logical bounds} of a component describe the space allocated during layout. Its \emph{visible bounds} take clipping by ancestors into account. The two builds of \emph{vela} differ in the logical width of the enclosing row. From this width and the position of the button a test can estimate how far the button will travel without performing a swipe. We refer to techniques using only the initial screenshot, the corresponding UI hierarchy or both as \emph{static} techniques.
+\begin{figure}[t]
+\centering
+\begin{tabular}{cc}
+\includegraphics[width=.34\linewidth]{figs/i2-43.png}&\includegraphics[width=.34\linewidth]{figs/i2-41.png}\\
+(a) Clipping disabled & (b) Clipping enabled
+\end{tabular}
+\caption{The same navigation label in \emph{accounting} with the same layout bounds. The dashed line marks the clipping edge.}\label{fig:paint}
+\Description{The lower strokes in a two-character label disappear when painting is clipped.}
+\end{figure}
+
+While this estimate is useful for detecting an insufficient scroll range, the correspondence between the bounds of a component and its rendered content depends on how the component is drawn. Figure~\ref{fig:paint} shows two renderings of a navigation label in \emph{accounting}, for which we set the height of the text component to 9.96 logical units and the line height to 14. When clipping is disabled, the lower strokes extend beyond the allocated space. Enabling clipping prevents the renderer from drawing these strokes, although the two rectangles reported for the label remain unchanged.
+\section{An Empirical Study of Clipping in Mobile Applications}
+\subsection{Collection and Classification of Fixes}
+
+Our first objective was to understand what a developer changes to fix clipped text. We searched GitHub and Gitee for changes to open-source mobile applications between 2024 and 2026, using the keywords \emph{clip}, \emph{truncate}, \emph{overflow} and \emph{ellipsis}, and Chinese search terms for clipping, incomplete display, occlusion and overflow. After removing duplicate references we obtained 47 records (35 commits, eight pull requests and four issue reports) from 35 GitHub repositories. We examined the reported symptoms and the available code changes and compared screenshots and UI hierarchies when we could build the corresponding versions. The authors discussed cases for which the symptom was ambiguous.
+
+For inclusion in the study of text clipping, we required that the edge of a component or the viewport cut through a character in the affected version. Applying this criterion to the 16 records initially classified as text clipping led us to exclude a change to the download button of \emph{NextE}, for which the loss of 15 pixels on the right affected only the background of the button.
+\subsection{Changes to the Layout}
+\begin{table}[t]
+\caption{Symptoms in the 47 records and the changes associated with them. The first row contains the fixes analyzed in Section~3.2.}\label{tab:sym}
+\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Symptom & Scroll & Resize & Text layout & Reposition & Total\\\midrule
+Clipped character &9&4&2&0&15\\\midrule
+Premature ellipsis &7&0&2&0&9\\
+Occlusion &4&0&1&1&6\\
+Entire control off screen &3&1&1&0&5\\
+Already recoverable &0&3&1&1&5\\
+Background only &3&0&1&0&4\\
+Image or icon &2&1&0&0&3\\\midrule
+Total &28&9&8&2&47\\\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Fixes for text clipping.} Table~\ref{tab:sym} presents the distribution of the changes made by developers according to the symptoms of the display issues. As can be seen from the first row of the table, developers introduced scrolling in 60\% (9/15) of the cases to allow the user to access the text that was originally clipped. An example of this type of fix is the modification to the history page of \emph{Linys Browser} discussed in Section~1. The other two types of fixes consisted of increasing the space allocated to the component containing the text (four cases) and modifying the way in which line breaks and ellipses were handled (two cases).
+
+To investigate the extent to which the type of change is indicative of the symptom, we further analyzed the 32 records excluded from the study of clipped text. As shown in Table~\ref{tab:sym}, the proportion of records involving the addition of scrolling was similar in the two groups (60.0\% for the included records and 59.4\% for the excluded ones). Of the 19 excluded records involving scrolling, seven concerned premature ellipses, four concerned occlusion, and three concerned clipping of the background of a component.
+
+Restricting the analysis to the 35 records that link directly to commits increased the proportion of fixes involving scrolling to 69.2\% (9/13) for text clipping, with little change in the corresponding proportion for the remaining issues (59.1\%, 13/22). The use of the same type of change for different symptoms can also be observed within a single application in our collection. For instance, the developers of \emph{Zhihu++} used scrolling to address both clipping of the end of an input field and occlusion of the last line of text by a button.
+
+\emph{Identifying the affected component.} For 12 of the 15 fixes we could compare the logical and visible bounds of the affected component before the fix. Two runtime records were unavailable and one component assigned zero width was absent from the tree. All three omitted fixes changed the space allocated to components. Restricting the analysis to cases with comparable bounds would thus raise the fraction of fixes involving scrolling from 9/15 to 9/12. In seven of the 12 cases the discrepancy between the bounds helped locate the affected component.
+
+An example of the remaining five cases is the label for YouTube Music in \emph{NeriPlayer}, for which the UI hierarchy reported identical bounds despite the loss of part of the last character at the right edge of the screen. The developer addressed the issue by introducing horizontal scrolling (commit \texttt{af4ca38d}). Two other applications, \emph{Ordo} and \emph{Zhihu++}, exhibited the same combination of identical bounds before the fix and the addition of scrolling in the fix. These three cases account for a third of the text clipping issues addressed by introducing scrolling.
+\subsection{Changes in Text Visibility after Unfolding the Device}
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figs/observed.pdf}
+\caption{Screen regions from two unmodified applications. The numbers give the visible width of the status label (a) and the visible height of the TLS label (b). The right column shows the labels after swiping horizontally in (a) and vertically in (b).}\label{fig:observed}
+\Description{The last character of a game status remains partially hidden. A swipe reveals the TLS label in a dialog.}
+\end{figure}
+
+The analysis of developer fixes provides information about display issues for which a report or a change is available in a repository. To complement this analysis, we conducted a study of text visibility in unmodified applications running on a foldable device. Such devices are of particular interest for studying clipping since an application can adapt to a change in screen size by replacing the current layout with a different one, e.g., by displaying a list and the details of the selected item side by side. On the device used in our study, unfolding increases the width of the screen from 1,080 to 2,224 pixels while leaving its height almost unchanged (2,504 and 2,496 pixels, respectively).
+
+\emph{Study design.} For each of 37 applications, we obtained a pair of UI hierarchies corresponding to the same page displayed with the device folded and unfolded. To identify corresponding labels in a pair of hierarchies, we used the text of the label and the types of the components on the path from the root of the hierarchy to the label. More specifically, we considered the \texttt{Text} nodes in the application subtree and selected those with nonempty text occurring only once in the subtree and with positive area for both the logical and visible rectangles. Of the 376 and 392 labels satisfying these conditions in the folded and unfolded configurations, respectively, we were able to match 368 by their text. Requiring the same sequence of ancestor types further excluded two pairs of labels, resulting in 366 pairs distributed across all 37 applications. For each label in a pair, we recorded an overflow when the difference in the coordinates of any two corresponding edges of its logical and visible rectangles exceeded four pixels.
+
+\emph{Results.} Table~\ref{tab:posture} shows the results of matching the labels in the two configurations. Among the 366 pairs of labels, we identified seven in which an overflow occurred in at least one configuration. Three of the seven labels exhibited an overflow in both configurations. Unfolding the device eliminated two overflows in \emph{DigitalYellowRiver} but introduced two others, leaving the total number of overflows unchanged. We obtained the same counts when using tolerances of zero and eight pixels.
+
+Figure~\ref{fig:observed}(a) illustrates the effect of the change in layout on the visibility of a label in \emph{HarmonyGames}. The application takes advantage of the additional space to display a second pane. In doing so, it reduces the width of the game list from 956 to 626 pixels without changing the horizontal position of the status label, which is now partially displayed at the right edge of the list. In the second application, \emph{HibikiPlayer}, the welcome message was displaced towards the bottom of the screen, leaving only a small part of it visible. We examined the horizontal and vertical swipes recorded for both applications and found that the position of the affected label remained unchanged in each case.
+
+To examine the effect of unfolding on other pages of the applications, we repeated the study on 46 additional pairs of pages obtained by exploring 28 of the 37 applications. As the same label may appear on several pages (e.g., the welcome message in \emph{HibikiPlayer}), we report the results separately in Table~\ref{tab:posture}. Matching the text yielded 533 pairs, 520 of which had the same sequence of ancestor types. None of the pairs excluded by the latter criterion in either collection exhibited an overflow. Of particular interest is the TLS option in \emph{OhRedisTool} (Fig.~\ref{fig:observed}(b)). The label extends beyond the bottom of a dialog only when the device is unfolded, but scrolling within the dialog brings the entire label into view. The only other label exhibiting an overflow exclusively in the unfolded configuration was \emph{Timeline} in \emph{NetNewsWire}, for which the available traces did not establish whether scrolling would reveal the text.
+\begin{table}[tb]
+\caption{Paired comparison of text bounds. The last four columns partition the matched labels by the screen configurations in which their bounds differ by more than four pixels.}\label{tab:posture}
+\centering\small
+\begin{tabular}{lrrrrrr}\toprule
+Collection & Pages (pairs) & Labels & Neither & Folded only & Unfolded only & Both\\\midrule
+Initial & 37 & 366 & 359 & 2 & 2 & 3\\
+Further exploration & 46 & 520 & 511 & 1 & 3 & 5\\
+\bottomrule\end{tabular}
+\end{table}
+\subsection{Clipping and Text Padding}
+
+The preceding analysis uses four pixels as a tolerance for small differences in coordinates. The extent to which the component exceeds its visible bounds could be due entirely to padding. To examine this relationship we selected two buttons (Cancel and Bind) from a dialog in \emph{Distiller}. Both labels were 55 pixels high, and the uniform background allowed us to identify foreground pixels in the original rendering. We varied the height available to the text in two ways, by clipping the enclosing view and by reducing the height of the text component itself. At each height we evaluated 56 configurations (two buttons, seven rounding offsets and four bounding box margins). We recorded an inconclusive result if the perturbation straddled the tolerance boundary.
+
+When we clipped the enclosing view to a height of 50 pixels, the check reported an overflow in all 56 configurations, even though the five pixels removed from the bottom of each label contained only padding. Increasing the height by a single pixel eliminated all 56 reports.
+
+The opposite occurred when we reduced the height of the text component itself to 42 pixels. Although the labels lost 146 of their 172 foreground stroke pixels, the logical and visible bounds shrank together, so that the check either reported no overflow (16 configurations) or was inconclusive (40 configurations).
+
+We used these observations in designing the negative instances of our benchmark. In addition to scrollable components for which the user can reveal the missing content, we include components for which part of the padding remains outside the viewport even after scrolling. To construct similar instances for fixed layouts, we estimate the extent of the foreground before modifying the component.
+\section{An Executable Benchmark for Clipping Detection}
+
+In this section we describe the construction of our benchmark for evaluating techniques for the detection of text and icon clipping in mobile applications. Our objective is to support the evaluation of techniques that analyze screenshots and UI hierarchies as well as techniques that interact with the application under test. To this end, we use mutation analysis to systematically introduce display issues in executable versions of the applications. For example, based on the changes we observed in \emph{Linys Browser} (Section~1), we can introduce a scroll view in an application and vary the scroll range to generate instances in which the user can access different parts of a label.
+
+Each test case identifies a build of an application, the steps to reach a GUI state, a target in that state and the expected verdict. We count targets because a single screen may contain several labels and icons with different verdicts.
+\subsection{Mutation Operators}
+
+Following prior work on mutation testing of mobile applications~\cite{mdroid} and accessibility testing tools~\cite{ma11y}, we first identified the types of changes required to introduce instances of each defect. Our analysis of fixes involving adjustments to the size of a container suggested two ways in which the available space could be restricted. The first consists of modifying the constraints imposed by an enclosing component, e.g., by reducing the width of a row while maintaining the widths of its children. A similar effect can be achieved by modifying the position or scale of a child relative to its parent. The second consists of restricting the size of the target itself and enabling clipping during painting, as illustrated in Fig.~\ref{fig:paint}.
+
+Our operators for scrollable components either modify the extent of the content of an existing scroll view or enclose a group of components in a new scroll view. We can then place the end of the content just before or just beyond the point at which the target becomes fully visible. A separate operator disables touch interaction with the scroll view (Fig.~\ref{fig:code}). We also generate cases in which the target can be revealed after the view bounces back, continues moving under inertia, or snaps to a page boundary. For automatically scrolling text, we let the label move without a gesture.
+\begin{figure}[tb]
+\begin{verbatim}
+Scroll() {
+  Row({ space: 20 }) { ForEach(this.categories, (c) => Text(c)) }
+}.scrollable(ScrollDirection.Horizontal).width(209.54)
+ .enableScrollInteraction(false)
+\end{verbatim}
+\caption{Disabling touch scrolling in the category list of \emph{dailynews}. The exported tree still identifies the container as scrollable.}\label{fig:code}
+\Description{A horizontal scroll view wraps category labels. The final statement disables scroll interaction.}
+\end{figure}
+
+When an application switches between one and two panes, a width computed before the change may no longer be appropriate. We model this behavior by retaining a previously computed dimension, margin, or grid configuration when the application handles a change in device posture. In the corresponding recoverable cases, a change to the viewport height or scroll offset initially hides content that the user can still reach.
+
+We obtain candidate components by matching the UI declarations in the source code with the nodes recorded during an execution of the original application. We exclude components located outside the screen and those for which the corresponding declaration cannot be determined statically. To determine how much space to remove from a text component, we first estimate the foreground bounds using the screenshot of the original application. For instance, when reducing the height of a label, we account for the padding below the last line of text before removing 15--30\% of the foreground height of that line. In cases where the foreground cannot be isolated, we use 25--45\% of the corresponding dimension of the component. We use a separate control for components with at least four pixels of trailing padding, for which we remove 25--50\% of the padding to preserve all foreground pixels.
+
+Once the parameters have been determined, we apply the mutation to the syntax tree of the target declaration or its enclosing container. We then compile and install the resulting application and execute the steps required to reach the target state. As part of this process, we verify that the surrounding controls remain functional and that the application exhibits the intended behavior by inspecting the frames obtained using the procedure described below.
+\subsection{Reference Verdicts}
+
+If the initial rendering contains the entire icon or all the strokes of the displayed characters, we label the target negative. This includes intentional ellipses with no partially drawn character and the padding controls described above. For a partially visible target we check whether it has a scrollable ancestor. If it does, we use the nearest one. Starting near the center of this ancestor, we swipe along its known scrolling axis toward the missing content up to three times. We avoid the outer 60 pixels on either side of the screen and capture the page after allowing 2--3 seconds for the view to settle. In a separate execution we restore the initial state and wait three seconds without touching the screen.
+
+We inspected the initial frame and the frames obtained after swiping or waiting to determine, for each character or icon that was initially incomplete, whether there was at least one frame in which it appeared in full. This criterion allows a user to read a long label over multiple frames while excluding cases in which different fragments of a single character are visible at different times. We classify the target as clipped if at least one character or icon fails to satisfy the criterion. In evaluating the agent we maintain the same reference verdict even when a tap on a different component changes the layout of the page.
+\subsection{Benchmark Composition}
+
+Our benchmark comprises 452 GUI states collected from 141 open-source applications, of which 436 states contain at least one annotated target, yielding a total of 495 targets. We omitted the 16 states without targets. In one further state, containing two icons, the application repeatedly failed to reach the required screen during navigation. To ensure that all techniques are evaluated on the same set of targets, we excluded both icons from our evaluation. Table~\ref{tab:data} summarizes the distribution of the resulting 493 targets across 435 states in 140 applications. While all 313 positive instances were generated using mutation operators, our negative instances include 56 targets obtained directly from unmodified applications, in addition to 124 generated controls.
+\begin{table}[t]
+\caption{Targets used in the paired evaluation, by source of clipping or recovery.}\label{tab:data}
+\centering
+\begin{tabular}{llrrr}
+\toprule
+Verdict & Source & Text & Icons & Total\\\midrule
+Clipped & Overflow in a fixed layout &105&29&134\\
+& Insufficient scroll range &54&0&54\\
+& Clipping during painting &59&17&76\\
+& Touch scrolling disabled &12&4&16\\
+& Stale layout after posture change &33&0&33\\\midrule
+Intact or recoverable & Unmodified scroll views &48&8&56\\
+& Padding only &10&0&10\\
+& Scrolling or marquee &90&12&102\\
+& Recovery after posture change &12&0&12\\\midrule
+Total &&423&70&493\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We constructed 20 pairs of test cases in which the initial screenshots are identical at the byte level and the targets have the same coordinates. Each pair consists of a positive and a negative instance that can be distinguished by swiping (19 pairs) or waiting for the text to scroll automatically (one pair). We use these pairs, which are included in Table~\ref{tab:data}, to investigate the contribution of information other than the initial rendering.
+
+\emph{Validation of the mutation operators.} We assessed the extent to which the 29 operators reproduce the behavior of the applications from which we obtained our examples of clipping and recovery. For each operator, we applied the mutation to a reference component, manually selecting the parameters of the operator for that component. The reference components included the verification code in \emph{NJMUHelper}, the controls in the binding dialog of \emph{Distiller}, and the toolbar of \emph{LocalChat}. We compared the screenshot, the normalized UI subtree and the interaction trace obtained from the mutated application with those of the reference case. We excluded the auxiliary transformation that removes padding from this analysis.
+
+We found agreement on all three criteria for six operators. Another 17 reproduced the mechanism and its visual effect with some differences in implementation, e.g., in the nesting of a scroll view. Among the six operators for which we observed only partial or weak agreement, three involved the use of dimensions or margins computed for a previous screen configuration. Table~\ref{tab:check} reports a sensitivity analysis of the first two groups of operators taken together. Starting with the 23 operators that reproduced the mechanism and its visual effect, we successively imposed additional requirements on the location of the scroll view, the event triggering the issue and the availability of a corresponding developer fix. Nineteen of the 23 operators satisfied all the applicable requirements.
+\begin{table}[t]
+\caption{Reproduction of the reference cases by the 29 operators. Each row retains all preceding requirements.}\label{tab:check}
+\centering
+\begin{tabular}{p{.73\linewidth}r}\toprule
+Requirement & Matches\\\midrule
+The mechanism and the visual effect agree. & 23\\
+The scroll view occurs at the same nesting depth. & 22\\
+Cases based on the same \emph{Distiller} dialog have the same trigger. & 20\\
+For fixed-height clipping, a developer fix is available for the same target. & 19\\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Experimental Design}
+
+We first evaluate what can be inferred from the initial GUI state and what additional information a test obtains by exercising the application. We then examine developer fixes and the cost of running interactive tests.
+\begin{itemize}
+
+\item \textbf{RQ1.} How accurately can static techniques detect clipping, and which cases are indistinguishable given their inputs?
+
+\item \textbf{RQ2.} Which errors do scripted replay and agent-driven testing correct or introduce?
+
+\item \textbf{RQ3.} Which types of errors observed on the benchmark recur when testing unmodified applications with the static techniques?
+
+\item \textbf{RQ4.} How much does interaction cost, and how often can a static check spare an agent run without increasing the number of errors?
+\end{itemize}
+\subsection{Static Techniques}
+
+To compare layout checks and multimodal models independently of their ability to locate candidate widgets on a page, we provide the location of the target to each technique. Since our test cases provide a single initial layout, we implemented two layout checks that operate on the bounds of the target and its ancestors. The first check identifies overflows with respect to non-scrollable ancestors. We extended this check to account for targets at the edge of the viewport and for those contained in scroll views. In the latter case, we use the logical bounds of the children of the scroll view to estimate whether the target can be brought into view by scrolling (Fig.~\ref{fig:vela}).
+
+Both model settings use a screenshot highlighting the target (JPEG, quality 90, at most 1,024 pixels on the longer side) and a full-resolution crop (PNG, 120 pixels of context). In one setting we also supply the root-to-target path, the target's siblings and the children of its scrollable ancestors. We omit runtime identifiers, application and page names and the clipping attribute, which could reveal the mutation.
+\subsection{Interaction with the Application}
+
+The agent starts with the static images and hierarchy. At each turn it can swipe, wait (0.3--15 seconds on the emulator), tap or return a verdict. We recorded each action and the resulting state up to ten actions or 180 seconds.
+
+For 65 targets involving scrolling or moving text (30 defects, 35 controls, 19 screenshot pairs), we also replayed the prescribed gestures or waits, tracked the target node and evaluated two checks on the same traces.
+
+\emph{Node tracking.} We report clipping if the node still extends more than two pixels beyond its visible bounds at the end of the replay. This check requires no model calls.
+
+\emph{Single model call.} We supply screenshots, target crops and UI hierarchies from the initial and final states. The model cannot request another action. Emulator replay used REST interfaces with output limits of 2,000 tokens for GPT and 6,000 for Opus and Qwen.
+\subsection{Applications and Execution Environment}
+
+For RQ3 we collected 30 targets from unmodified versions of applications in 21 repositories. The 19 positive cases comprise nine overflows in fixed layouts, three cases of clipping in scrollable containers, and seven in which the two rectangles coincide. The 11 negatives include five targets after a developer fix, three recoverable by scrolling, and three with only the background clipped. We ran the static techniques on these targets.
+
+We built the applications from ArkTS source using hvigor and ran the paired evaluation on a HarmonyOS API 23 emulator. We obtained the logical and visible rectangles from the \texttt{origBounds} and \texttt{bounds} fields of the ArkUI tree. On a physical Mate X5 ($1080\times2504$), we attempted to exercise 44 text targets from 25 applications. Five builds failed and two targets could not be reached. We compared the techniques on the remaining 37 targets (27 defects and ten controls) from 21 applications.
+
+The five models are listed in Table~\ref{tab:main}. We used GPT-6.3-Astra through Codex for both the static and agent runs in the paired comparison, with medium reasoning effort and a 2,000-token output limit. The other static models in the table used REST interfaces with an 8,000-token limit. In separate static runs with the tree, GPT-6.3-Astra over REST obtained an F1 of 93.05\%, compared with 94.96\% through Codex. We report the better of the two Opus versions tested (85.62\% for 5.5 and 64.99\% for 5.6). 
+
+We also ran Opus-5.5 and Qwen4-Max as agents on the emulator, starting with targets from the screenshot pairs. On the phone we ran GPT-6.2, Qwen4-Max and Opus-5 on all 37 targets. The phone limited waits to 1--5 seconds. Per-turn output limits were 4,096 tokens for the additional emulator runs and 900 (GPT) or 2,000 (other models) on the phone.
+\subsection{Metrics}
+
+We compute precision, recall, and F1 with clipped targets as positives. An invalid response counts as an error on the corresponding class. Thus, a parsing failure on a positive target counts as a false negative (one in each static setting for Gemini-4) and an invalid action on a negative target counts as a false positive. A pair is correct only if both verdicts are correct. To account for targets from the same application, we resampled applications with replacement 10,000 times and computed the paired difference in F1 in each sample.
+
+For RQ4 we recorded model execution time and token usage for GPT-6.3-Astra. We evaluated two selection policies offline by combining the recorded predictions and costs for each target. Both accept a positive verdict from the layout check that estimates the scroll range. The first invokes the agent on every remaining target. The second uses the static model instead if the target has neither a scrollable ancestor nor a marquee.
+\section{Results}
+\subsection{RQ1. Static Detection}
+\begin{table}[t]
+\caption{Detection results on the same 493 targets. Precision (P), recall (R), and F1 are percentages. The last column counts pairs for which both verdicts were correct.}\label{tab:main}
+\centering
+\begin{tabular}{llrrrr}
+\toprule
+Input & Technique & P & R & F1 & Pairs\\\midrule
+Layout & Ancestor bounds &100.00&42.17&59.33&1\\
+& With scroll range &100.00&64.22&78.21&15\\\midrule
+Images & GPT-6.3-Astra &80.65&87.86&84.10&0\\
+& Claude Opus-5.5 &74.77&77.64&76.18&0\\
+& Gemini-4 &72.58&71.88&72.23&0\\
+& Qwen4-Max &66.79&56.55&61.25&0\\
+& Qwen4-35B-A3B &60.32&48.56&53.81&1\\\midrule
+Images and tree & GPT-6.3-Astra &96.69&93.29&94.96&14\\
+& Claude Opus-5.5 &93.56&78.91&85.62&9\\
+& Gemini-4 &94.74&74.76&83.57&5\\
+& Qwen4-Max &94.24&57.51&71.43&1\\
+& Qwen4-35B-A3B &87.71&50.16&63.82&4\\\midrule
+Interaction & GPT-6.3-Astra &99.04&99.04&99.04&18\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Layout checks.} Table~\ref{tab:main} shows that the two layout checks differ considerably in recall (42.17\% vs. 64.22\%) although neither produces a false positive. We inspected the 69 additional defects found by the second check. Of these, 54 were the entire set of defects involving an insufficient scroll range, including the 18 for which we modified a scroll view already present in the application. The remaining 15 consisted of 14 overflows in fixed layouts and one defect following a change in device posture.
+
+For defects introduced during painting, however, the two checks detected the same three of 76 defects, missing, in particular, all 39 cases in which we reduced the height of the text component itself (Fig.~\ref{fig:paint}).
+
+\emph{Multimodal models.} As shown in Table~\ref{tab:main}, all five models obtained a higher F1 when given the UI hierarchy in addition to screenshots. To understand the increase in precision for GPT-6.3-Astra (from 80.65\% to 96.69\%), we examined the 66 targets that it incorrectly classified as clipped when given only the images. In all 66 cases, the user could reveal the missing content by scrolling or waiting. With the hierarchy, the model produced only ten false alarms, all on automatically scrolling text, for which the other four models made the same errors.
+
+We observed a different effect on recall for defects involving disabled touch scrolling. Whereas GPT-6.3-Astra detected ten of these 16 defects using the images alone, it failed to detect any of them when we added the hierarchy. In fact, the only model to detect a defect in this group with the hierarchy was Opus-5.5, which detected one.
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figs/bygroup.pdf}
+\caption{Correct predictions in the 74-target experiment, using the same REST interface within each comparison. The first two groups have insufficient scroll range. Counts in the last group refer to true negatives.}\label{fig:groups}
+\Description{Adding layout improves the GPT result on existing scroll views from one to thirteen but reduces the result on disabled views from ten to zero.}
+\end{figure}
+
+\emph{Effect of scroll attributes.} Even a view that ignores touch can declare \texttt{scrollable} to be true (Fig.~\ref{fig:code}). We varied this attribute for 74 targets. Of these, 38 had insufficient range (18 existing and 20 added scroll views), 16 ignored touch and 20 could be revealed by scrolling. All runs, including the reference conditions in Fig.~\ref{fig:groups}, used REST.
+
+For insufficient range, GPT-6.3-Astra gained only on existing scroll views, detecting 13 defects with the hierarchy and one without. In added scroll views, GPT-6.3-Astra and Opus-5.5 detected all 20 defects with either input. Qwen4-Max dropped from 18 to five.
+
+We then removed the \texttt{scrollable} attribute or replaced its value with \texttt{unknown} or \texttt{false}, leaving the rest of the input unchanged (Table~\ref{tab:attr}). Replacing true with unknown restored many of the detections for Qwen4-Max on added scroll views (from 5/20 to 19/20). Removing the attribute had no effect on the F1 of GPT-6.3-Astra. Setting it to false raised F1 from 75.86\% to 76.60\% even as the number of errors rose from 21 to 22. The model detected four more disabled views, missed one more range defect and raised four new false alarms on recoverable targets. The same change that helped it recognize an unresponsive view also led it to reject working ones.
+\begin{table}[t]
+\caption{F1 (\%) on 74 targets as the information about scrolling varies. The last row uses runtime information obtained for the reference verdict.}\label{tab:attr}
+\centering
+\begin{tabular}{lrrr}\toprule
+Information supplied & GPT-6.3-Astra & Opus-5.5 & Qwen4-Max\\\midrule
+Images only &69.66&72.53&58.54\\
+Tree with original attribute &75.86&65.06&16.95\\
+Attribute removed &75.86&41.67&28.57\\
+Value set to unknown &71.43&58.23&52.63\\
+Value set to false &76.60&77.08&65.12\\\midrule
+Tree with runtime state &100.00&96.15&89.80\\
+\bottomrule\end{tabular}
+\end{table}
+
+Finally, we investigated how accurately the models could classify the targets given the remaining scroll distance and the touch setting, both of which we obtained during the reference execution. Compared with the original hierarchy, including these two properties increased F1 by 24.14, 31.09 and 72.85 percentage points for GPT-6.3-Astra, Opus-5.5 and Qwen4-Max, respectively (Table~\ref{tab:attr}). Measuring the remaining distance in this experiment required executing the application.
+
+\emph{Matched pairs.} We inspected the inputs for the 20 pairs with identical screenshots. In 14 pairs, including the example in Fig.~\ref{fig:vela}, the only difference between the two trees was the logical rectangle of the immediate parent. One pair, involving automatically scrolling text in \emph{todolist}, differed in tree structure. For each of the remaining five pairs, drawn from three applications, the entire input to the model, including the prompt, both images and the serialized tree, was identical at the byte level. Since the reference verdicts differ within each pair, a deterministic classifier can correctly classify only one member of each of these five pairs. Removing the logical rectangles increased the number of indistinguishable pairs to 19.
+
+With both rectangles available, the layout check that estimates the scroll range correctly classified both members of 15 pairs, the maximum possible for a deterministic technique given these inputs. With only the visible rectangles this maximum would be one pair. GPT-6.3-Astra, which detected 91 more defects than the layout check across the benchmark, correctly classified both members of only 14 pairs.
+
+\emph{Answer to RQ1.} Adding the hierarchy improved F1 by 9.44 to 11.34 percentage points across the five models. It allowed the layout check to distinguish 15 of the 20 pairs with identical screenshots. For the other five pairs a deterministic classifier would need additional information to classify both versions correctly.
+\subsection{RQ2. Scripted and Agent-Driven Interaction}
+
+When allowed to interact with the application, GPT-6.3-Astra corrected 27 of the 31 errors it had made using the initial screenshots and UI hierarchy, while introducing two new errors on the 493 targets. This increased F1 by 4.08 percentage points (95\% confidence interval, 2.40 to 6.08). The F1 of 99.04\% reported in Table~\ref{tab:main} includes an error on a negative instance for which the agent requested a swipe speed below the permitted minimum, causing the execution to terminate without a verdict. Computing precision using only explicit positive verdicts would yield an F1 of 99.20\%.
+
+Two operators accounted for 22 of the 25 fewer errors. They disabled touch scrolling or made text scroll automatically. GPT-6.3-Astra had misclassified all 26 of these targets in the static setting, but was already correct on 98.93\% of the other 467. For both operators, a tester could check for motion by performing a prescribed gesture or simply waiting. How much of the improvement could we obtain by showing the model the result of such a test?
+
+\emph{Replaying a script.} Table~\ref{tab:replay} compares static detection, replay and agent-based testing on the 65 targets described in Section~5.2. Tracking a node during replay was sufficient to detect all 30 defects. To understand why node tracking produced 14 false alarms despite replaying the gestures used to establish the reference verdicts, we inspected the final frame of each execution. In all 14 cases the entire label was visible, but the padding extended more than two pixels beyond the viewport. We traced 13 of these false alarms to the mutation operator used to generate negative instances by allowing just enough movement to display the text, and one to a scroll view in an unmodified application.
+
+\emph{Effect of the model.} With static input Qwen4-Max detected just one of the 30 defects. On replay it matched Opus-5.5 at 27. Across the three models the spread in F1 narrowed from 68.33 to 2.58 percentage points (Table~\ref{tab:replay}).
+
+GPT-6.3-Astra detected all 30 defects on replay. Of its nine false alarms, the agent avoided all three on scrollable labels and four of six on moving text. Five of the seven corrections involved just one action, so repeated attempts alone cannot account for the difference. Even with the highest F1 in Table~\ref{tab:replay}, the agent missed two defects that both replay checks detected.
+\begin{table}[t]
+\caption{Comparison on 65 targets (30 defects and 35 controls). The last column counts correctly classified pairs among the five with identical static inputs.}\label{tab:replay}
+\centering
+\begin{tabular}{lrrrr}\toprule
+Configuration & False positives & False negatives & F1 (\%) & Pairs\\\midrule
+Static, GPT-6.3-Astra &8&8&73.33&0\\
+Static, Opus-5.5 &13&15&51.72&0\\
+Static, Qwen4-Max &9&29&5.00&0\\\midrule
+%
+Script and node tracking &14&0&81.08&5\\
+Replay, GPT-6.3-Astra &9&0&86.96&5\\
+Replay, Opus-5.5 &7&3&84.38&4\\
+Replay, Qwen4-Max &6&3&85.71&5\\\midrule
+%
+Agent, GPT-6.3-Astra &2&2&93.33&3\\
+\bottomrule\end{tabular}
+\end{table}
+
+Both misses involved icons in \emph{HomeNapod}. In each case GPT-6.3-Astra swiped up twice. Neither swipe moved the icon. The agent then tapped the heading of the RSS panel above the icons. Collapsing this panel moved the icons up by 554 pixels, exposing the missing 23 rows of pixels. The agent correctly reported that the icons were now fully visible. Yet a regression test that replayed this sequence and checked the final image would already pass on the version with scrolling disabled. These two executions account for the drop from five to three correctly classified pairs in the last column of Table~\ref{tab:replay}.
+
+For the search icon, Opus-5.5 swiped up once in each of the two builds with identical static inputs. The icon moved into view in one build and remained clipped in the other. Opus-5.5 classified both correctly. The emulator reset interrupted these runs. Neither Opus-5.5 (18 targets) nor Qwen4-Max (16 of the same targets) tapped. Both detected every defect and each raised one false alarm. On their respective targets, F1 rose from 70.59\% to 94.12\% for Opus-5.5 and from 40.00\% to 93.33\% for Qwen4-Max relative to static detection.
+
+\emph{Physical device.} On the phone, Qwen4-Max missed one more defect with replay than with static detection (Table~\ref{tab:phone}). Comparing its verdicts on individual targets, we found that the agent detected five defects missed on replay. All five involved scrolling. Three views ignored touch input and two stopped short of revealing the entire label. The one defect lost in this comparison involved text clipped along its top edge.
+
+Consider the two versions of \emph{vela} in Fig.~\ref{fig:vela}. In the version with insufficient range, Qwen4-Max cited the movement of the toolbar during replay as evidence that the button could be read. As an agent it swiped again. The button occupied exactly the same rectangle after the second swipe as after the first, with the last letter still clipped. In the other version a single swipe exposed the entire label. The toolbar moved in both versions.
+
+\begin{table}[t]
+\caption{Results on the same 37 text targets on the phone. F1 is in percent. The last two columns count errors corrected and introduced by the agent relative to replay. Each agent correctly classified all ten controls.}\label{tab:phone}
+\centering
+\begin{tabular}{lrrrrr}\toprule
+&\multicolumn{3}{c}{F1 (\%)}&\multicolumn{2}{c}{Changes in errors}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Model & Static & Replay & Agent & Corrected & Introduced\\\midrule
+GPT-6.2 &69.8&92.0&92.0&2&2\\
+Qwen4-Max &69.8&68.3&80.0&5&1\\
+Opus-5 &25.0&50.0&68.3&7&2\\
+\bottomrule\end{tabular}
+\end{table}
+
+All three agents detected the seven scrolling defects. Of the seven labels clipped by a fixed height, GPT-6.2 detected four, Qwen4-Max one and Opus-5 none. In 20 of the 21 runs on these labels the agent returned a verdict without acting. Across the 37 targets, the agents ended 46 of 111 runs without acting. These runs accounted for 25 of the 26 misses, which together affected 13 distinct labels. GPT-6.2 disagreed with its own replay verdicts on four labels despite identical F1 scores. In each case the agent had stopped at the initial screen.
+
+A separate check on the phone illustrates why we tracked the target during replay. In \emph{pdftool}, scrolling the outer container brought unrelated text into the original screen region. Following the node instead of comparing pixels at fixed coordinates raised F1 from 69.8\% to 93.1\%, although the node check raised four false alarms.
+
+\emph{Answer to RQ2.} A second swipe confirmed that a label was still clipped in \emph{vela}. A tap bypassed the defect in \emph{HomeNapod}. On the 65 emulator targets, GPT-6.3-Astra as an agent raised seven fewer false alarms but missed two more defects than on replay, at 42.6 versus 4.4 seconds of model time per target.
+\subsection{RQ3. Clipping in Unmodified Applications}
+
+Table~\ref{tab:natural} shows the results of the two layout checks and the models with access to the tree on the 30 targets from unmodified applications. Both checks missed all seven defects for which the two rectangles were identical. While the second check detected one more defect than the first, it also produced two additional false alarms. For example, the check reported a defect in the earlier revision of \emph{Petrelgram}, where clipping affected only the background of a rounded button and left its text intact.
+\begin{table}[t]
+\caption{Static detection on 19 positive and 11 negative targets from unmodified applications. The last column gives the number of developer fixes for which both versions were classified correctly.}\label{tab:natural}
+\centering
+\begin{tabular}{lrrrrrr}\toprule
+Technique & TP & FP & FN & TN & F1 (\%) & Fixes\\\midrule
+Ancestor bounds &10&2&9&9&64.52&1/4\\
+With scroll range &11&4&8&7&64.71&1/4\\\midrule
+GPT-6.3-Astra &15&2&4&9&83.33&2/4\\
+Claude Opus-5.5 &15&4&4&7&78.95&3/4\\
+Gemini-4 &15&2&4&9&83.33&4/4\\
+Qwen4-Max &15&2&4&9&83.33&3/4\\
+Qwen4-35B-A3B &12&0&7&11&77.42&2/4\\
+\bottomrule\end{tabular}
+\end{table}
+
+Three models had identical confusion matrices, yet GPT-6.3-Astra, Gemini-4 and Qwen4-Max classified both versions of two, four and three fixes correctly, respectively. GPT-6.3-Astra flagged both versions of \emph{CampusFlow} and neither version of \emph{Zhihu++}. On a separate control pair in \emph{Petrelgram}, its warning disappeared after the change, just as one would expect for a successful fix. The text, however, was intact in both versions.
+
+\emph{Answer to RQ3.} Both layout checks missed all seven defects with coincident bounds. The three models with the highest F1 each detected 15 of the 19 defects, yet only one of them correctly distinguished all four fixes from their faulty versions.
+\subsection{RQ4. Cost of Interaction}
+\begin{table}[tbp]
+\caption{Cost and errors on 493 targets with GPT-6.3-Astra. Time is mean model time per target in seconds. Tokens are totals in millions. The middle rows are offline estimates.}\label{tab:cost}
+\centering
+\begin{tabular}{lrrrrr}\toprule
+Policy & Agent runs & Errors & Acc. (\%) & Time & Tokens\\\midrule
+Static model only & 0 &31&93.71&9.50&1.06\\
+Layout, then model or agent &246&10&97.97&17.46&2.13\\
+Layout, then agent &292&6&98.78&19.26&2.34\\
+Agent only &493&6&98.78&35.15&4.13\\
+\bottomrule\end{tabular}
+\end{table}
+
+\emph{Execution cost.} On the full benchmark the model spent an average of 9.50 seconds per target in the static setting and 35.15 seconds as an agent. Including emulator initialization and navigation increased the latter to 64.40 seconds. Total token consumption increased from 1.06 million to 4.13 million. Although 471 of the 493 executions terminated within two actions, they accounted for only two of the six errors, with the other four occurring in the 22 longer executions. While a two-action budget would have sufficed for most executions, 18 of the 22 longer runs eventually succeeded under the ten-action budget.
+
+Table~\ref{tab:cost} shows the effect of selecting targets for interaction. The layout check reported 201 defects, all correctly. Substituting these verdicts for the corresponding agent runs left six errors and reduced the average model time per target by 45.2\%. Using the static model for a further 46 targets saved another 1.80 seconds per target on average, at the cost of four additional errors.
+
+\emph{Answer to RQ4.} Interaction took 3.7 times as much model time. The offline policy saved 40.8\% of agent runs without adding errors because all 201 layout reports were correct on the benchmark.
+\section{Discussion}
+
+Whether the policy in Table~\ref{tab:cost} saves runs without adding errors depends on the reliability of the verdicts we accept early. Consider deploying the same check on the unmodified applications in Table~\ref{tab:natural}. It flagged 15 targets, four of them incorrectly. Accepting these verdicts would have preserved all four false alarms even if the agent had been correct on every remaining target. A developer choosing this policy would have to assess how often the check mistakes clipping of a background for clipping of the label.
+
+Tracking the node solves the problem of reading unrelated text in \emph{pdftool}. In \emph{HomeNapod} we tracked the right icon throughout. A user could reach it by collapsing the panel. A developer could then disable scrolling without breaking a test that accepted this workaround. Recording how the icon became visible would distinguish the two outcomes. Only four of 493 runs involved taps, two of which exposed no additional content.
+\section{Threats to Validity}
+
+\emph{External validity.} Keyword searches favor explicitly reported defects. The fixes we studied concerned text, and the benchmark includes icons. Operator frequencies reflect our design (all 54 range defects concern text). All applications use one framework. All 21 phone applications also occur in the emulator benchmark. The phone runs cover only text and use earlier GPT and Opus versions. A storage-related emulator reset interrupted the additional runs. Opus-5.5 completed 18 of 100 planned targets, Qwen4-Max 16 of those 18, all from screenshot pairs. We evaluated natural defects only with static techniques.
+
+Matching labels across screen sizes excludes repeated or disappearing labels. Table~\ref{tab:posture} counts changes in bounds. We inspected available traces without swiping every label.
+
+\emph{Construct validity.} We inspected the mutated screens manually, but reference verdicts can depend on swipe distance and waiting time. The script knows the scroll axis. The agent can tap and decide when to stop. On the emulator, GPT used different interfaces for replay and agent runs. The phone prompt encourages checking scrollable text. Four of 18 Opus-5 misses on the phone during replay were parse failures. These comparisons cannot isolate replanning or establish that forcing an action would prevent early misses.
+
+\emph{Internal validity.} Even after removing identifying attributes (Section~5.1), operator-specific layouts could predict verdicts. Operator designers also checked the renderings. We lack independent agreement measurements.
+
+\emph{Reliability.} We repeated the pair and natural tests three times with GPT-6.3-Astra, Opus-5.5 and Qwen4-Max. With both rectangles GPT-6.3-Astra got 14 of 20 pairs right each time. On natural targets Opus-5.5 averaged 82.66\% F1 (standard deviation 3.43 points). Small differences in pair counts warrant caution.
+\section{Related Work}
+\subsection{Detecting Display Issues}
+
+Walsh et al.~\cite{walsh} evaluated ReDeCheck on responsive web pages and distinguished layout failures visible to users from those that had no visible effect on the page. To verify the failures reported by a layout analysis, Althomali et al.~\cite{viser} compared renderings of a web page obtained by changing the visibility of individual elements. In our experiments with mobile GUIs, clipping the padding of a label provides an example of an overflow that can be dismissed by inspecting the rendering (Section~3.4). Reducing the height of the label itself also illustrates a limitation of restricting visual inspection to the elements reported by the layout analysis, since in this case the analysis may fail to report the affected element.
+
+For mobile applications, researchers have proposed techniques to detect display issues in screenshots~\cite{liu2020owleyes,liu2023nighthawk,xiang2026uilens} and to compare the rendering of an application under different display configurations~\cite{su2022dvermin,alshayban2022accessitext}. For instance, dVermin compares corresponding views under two scaling configurations, and AccessiText checks for text accessibility issues such as cropping and truncation. During the execution of a test in our benchmark, the display configuration remains fixed and the testing technique can observe changes in the visibility of the target in response to GUI actions.
+\subsection{Interaction and Test Generation}
+
+TIMESTUMP~\cite{mehralian2025timestump} studies the accessibility of dynamic changes in mobile applications. ReFLAIR~\cite{he2026reflair} examines scrolling and expansion when testing web pages after reflow. In particular, its authors describe a carousel in which text becomes visible during a drag and disappears when the card snaps into place. Our replay procedure checks what remains visible after the gesture and separately observes text that moves on its own. The distinction between executing a test and checking its assertions, studied by Chevrot et al.~\cite{chevrot2025pinata}, also arises here when a gesture succeeds but the label remains incomplete.
+
+Xiong et al.~\cite{xiong} studied the root causes, symptoms and test oracles of functional bugs in Android applications. Fault classifications have also been used in the design of mutation operators for Android applications in MDroid+~\cite{mdroid} and for web accessibility testing in Ma11y~\cite{ma11y}. More recently, DroidFixBench~\cite{droid} combined real and injected defects to evaluate program repair for UI issues. In constructing our benchmark we used the changes made by developers to generate test cases with both positive and negative verdicts. For example, introducing a scroll view, a change frequently observed in the fixes in Section~3.2, allows us to vary the amount of text that can be revealed by scrolling while retaining the same initial rendering.
+\section{Conclusion}
+
+We studied how developers fix clipping and built an executable benchmark for text and icons. The enclosing layout distinguished 15 of 20 pairs with identical screenshots. The five remaining pairs required evidence beyond the initial images and hierarchy.
+
+GPT-6.3-Astra distinguished all five pairs on replay. Across the 65 targets tested with both approaches, the agent raised fewer false alarms but missed two defects by changing the surrounding layout. For a regression test of a scrolling fix, observing that the view moves is insufficient. So is establishing that the user can reach the content by some means. The test needs to check whether scrolling the affected view reveals the missing content.
+\section*{Appendix A. Screening Whole Pages for Clipping}
+
+We also ran Gemini-4-Argon without target coordinates on the 46 pairs of pages from 28 unmodified applications in the second collection of Section~3.3. The model proposed 20 regions on 14 of the 92 screens. We compared the two screen configurations and checked suspected scrollable content by swiping on the device. For example, the TLS option in Fig.~\ref{fig:observed}(b) became fully visible after a swipe.
+
+Of particular interest were two applications illustrating how screen size affected the reported issues. In \emph{cqufinal}, the placeholder text \emph{user avatar} extended beyond the avatar in both configurations, whereas in \emph{HarmonyGames} the digits on the 2048 board were clipped only after unfolding the device, when the tiles became wider. These two pages accounted for the three screen reports retained after inspection. As the inspection was restricted to the screens flagged by the model, the recall of the search is unknown.
+\section*{Data Availability}
+
+We plan to release the application builds, target annotations, replay instructions, scripts for sanitizing UI hierarchies, model prompts, predictions and scoring scripts, together with the matching procedure and counts for the screen pairs.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

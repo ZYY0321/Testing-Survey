@@ -1,0 +1,1017 @@
+{
+  "845bdfd22616ecc0b49c": {
+    "key": "845bdfd22616ecc0b49c",
+    "sample": "c8de0eb3ccf8ea74736f-92505e4966d9/1",
+    "subset": "joplin-comparison-scroll-budget-01",
+    "truth": "not_truncated",
+    "operator": "scroll-content-budget-recovery",
+    "pair": "f59edeb6dd102563a655-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The title '同步设置' sits in a horizontal Scroll container. At first the last glyph '置' was cut off at the right edge. After swiping left, the text row shifted (origBounds moved from [327..571] to [296..540]) and '置' became fully visible. All glyphs can be reached by normal horizontal scrolling, so the ",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 520,
+          "y1": 225,
+          "x2": 350,
+          "y2": 225,
+          "speed": 400
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 14.98,
+      "total_tokens": 7771,
+      "prompt_tokens": 7418,
+      "completion_tokens": 353
+    },
+    "qwen4max": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "标题文本'同步设置'初始右侧'置'被裁切，但在目标 Scroll 容器内左滑后内容正常滚动（origBounds 由 [327,571] 变为 [296,540]），右侧'设置'完整显示，说明全部文字可通过正常滑动交互完整呈现，非永久截断。",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 510,
+          "y1": 225,
+          "x2": 350,
+          "y2": 225,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 11.62,
+      "total_tokens": 6698,
+      "prompt_tokens": 6213,
+      "completion_tokens": 485
+    }
+  },
+  "f7f2a99696e317241353": {
+    "key": "f7f2a99696e317241353",
+    "sample": "e226dc7c482a56ad5fcc-fcae0adcd8e9/1",
+    "subset": "sunshine-comparison-scroll-budget-01",
+    "truth": "truncated",
+    "operator": "scroll-content-budget-clip",
+    "pair": "ebd3dcfb682addc89197-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The second line '的房屋日照情况' has its lower glyph portions cut off at the bottom edge of the target. The Text's original height ([2001,2111]) is larger than its visible bounds ([2004,2091]), so about 20px of glyphs are clipped. The Scroll's child Column is the same height as the Scroll viewport, so ther",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 635,
+          "y1": 2080,
+          "x2": 635,
+          "y2": 2010,
+          "speed": 400
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 19.0,
+      "total_tokens": 9828,
+      "prompt_tokens": 9318,
+      "completion_tokens": 510
+    },
+    "qwen4max": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The target Text ('适用于简单场景,评估单栋建筑遮挡下的房屋日照情况') has origBounds bottom 2111 while its clipping Scroll/Column container ends at 2091, so the second line's glyphs are cut in half horizontally at the bottom edge. Three upward swipes inside the target (65px, 80px and 180px at different speeds) and a 3s wait",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 600,
+          "y1": 2075,
+          "x2": 600,
+          "y2": 2010,
+          "speed": 400
+        },
+        {
+          "action": "swipe",
+          "x1": 640,
+          "y1": 2085,
+          "x2": 640,
+          "y2": 2005,
+          "speed": 300
+        },
+        {
+          "action": "swipe",
+          "x1": 640,
+          "y1": 2080,
+          "x2": 640,
+          "y2": 1900,
+          "speed": 800
+        },
+        {
+          "action": "wait",
+          "seconds": 3.0
+        }
+      ],
+      "action_count": 4,
+      "dirty_device": true,
+      "agent_seconds": 37.32,
+      "total_tokens": 38085,
+      "prompt_tokens": 37100,
+      "completion_tokens": 985
+    }
+  },
+  "51adfb8bc57285c30ef6": {
+    "key": "51adfb8bc57285c30ef6",
+    "sample": "6cbb097a707e28ef9517-2117d21bb1e2/1",
+    "subset": "nativeplayer-comparison-scroll-budget-01",
+    "truth": "not_truncated",
+    "operator": "scroll-content-budget-recovery",
+    "pair": "980636eea4502c9cc00f-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The Scroll container scrolls horizontally on the device. Before the swipe, the last glyph '乐' was cut off at the right edge. After swiping left, the text shifted (origBounds moved from x=77 to x=50) and '乐' is now fully visible, while '本' scrolls out on the left. Every glyph of '本地音乐' can be seen th",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 250,
+          "y1": 693,
+          "x2": 100,
+          "y2": 693,
+          "speed": 400
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 18.1,
+      "total_tokens": 9521,
+      "prompt_tokens": 9128,
+      "completion_tokens": 393
+    },
+    "qwen4max": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The label '本地音乐' sits in a horizontally scrollable container (185px viewport vs 216px content). Initially the last glyph was clipped, but a left swipe within the target scrolled it and fully revealed the trailing '乐' character (origBounds shifted from [77..293] to [50..266]), proving all glyphs are ",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 250,
+          "y1": 693,
+          "x2": 100,
+          "y2": 693,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 10.36,
+      "total_tokens": 8212,
+      "prompt_tokens": 7802,
+      "completion_tokens": 410
+    }
+  },
+  "22d153a4b45cba831360": {
+    "key": "22d153a4b45cba831360",
+    "sample": "434e90d22eea401b3e8f-9f98346d1016/1",
+    "subset": "pdftool-comparison-scroll-budget-01",
+    "truth": "not_truncated",
+    "operator": "scroll-content-budget-recovery",
+    "pair": "d32fdbc53ca782aefda6-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The title text 'PDF 工具' sits inside a horizontal Scroll container ([54,324]) whose content is 314px wide, wider than the 270px viewport. Swiping left scrolled the content to its end (origBounds [10..324]) and showed the trailing '具' in full. Swiping right returned it to its start (origBounds [54..36",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 300,
+          "y1": 221,
+          "x2": 90,
+          "y2": 221,
+          "speed": 600
+        },
+        {
+          "action": "swipe",
+          "x1": 90,
+          "y1": 221,
+          "x2": 320,
+          "y2": 221,
+          "speed": 600
+        }
+      ],
+      "action_count": 2,
+      "dirty_device": true,
+      "agent_seconds": 31.84,
+      "total_tokens": 19219,
+      "prompt_tokens": 18330,
+      "completion_tokens": 889
+    },
+    "qwen4max": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "标题 'PDF 工具' 初始右侧 '具' 被裁切，但在目标内的水平 Scroll 容器上左滑后，内容正常滚动（origBounds 从 [48..362] 变为 [10..324]），完整显示出末尾的 '具' 字。文本可通过正常滑动交互完整呈现，属于可滚动内容而非永久截断。",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 300,
+          "y1": 220,
+          "x2": 100,
+          "y2": 220,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 12.05,
+      "total_tokens": 8560,
+      "prompt_tokens": 8099,
+      "completion_tokens": 461
+    }
+  },
+  "784d0122c50448610cf5": {
+    "key": "784d0122c50448610cf5",
+    "sample": "8fbd3ca2107b666e3457-195da1362a04/1",
+    "subset": "netnewswire-comparison-scroll-budget-01",
+    "truth": "not_truncated",
+    "operator": "scroll-content-budget-recovery",
+    "pair": "ddd6a253617302b71a8b-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "Before the swipe, the bottom of the 'Thanks' heading glyphs was clipped. Swiping up inside the target's inner Scroll container moved its content from origBounds y=2507 to y=2482. After that, the full 'Thanks' heading is visible inside the target box with no glyphs cut off. Since normal scrolling rev",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 612,
+          "y1": 2580,
+          "x2": 612,
+          "y2": 2200,
+          "speed": 400
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 16.58,
+      "total_tokens": 10542,
+      "prompt_tokens": 10061,
+      "completion_tokens": 481
+    },
+    "qwen4max": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The 'Thanks' header appeared bottom-clipped initially, but a small swipe inside the target's inner Scroll container scrolled it (origBounds shifted from [54,1346][1170,1463] to [54,1321][1170,1438]) and the full 'Thanks' glyphs are now completely visible within the highlighted box. Content is reveal",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 612,
+          "y1": 2000,
+          "x2": 612,
+          "y2": 900,
+          "speed": 600
+        },
+        {
+          "action": "swipe",
+          "x1": 612,
+          "y1": 1425,
+          "x2": 612,
+          "y2": 1360,
+          "speed": 400
+        }
+      ],
+      "action_count": 2,
+      "dirty_device": true,
+      "agent_seconds": 18.18,
+      "total_tokens": 16972,
+      "prompt_tokens": 16511,
+      "completion_tokens": 461
+    }
+  },
+  "78373a7488dfb1211182": {
+    "key": "78373a7488dfb1211182",
+    "sample": "ae4a3d768f9721d5aa36-d586387506ac/1",
+    "subset": "talkbook-comparison-scroll-budget-01",
+    "truth": "truncated",
+    "operator": "scroll-content-budget-clip",
+    "pair": "779cb1d02dd00cb651c6-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The title '注册账号' has its right edge clipped, cutting off the last glyph '号'. The text needs width 388-821, but the Scroll viewport is only 396-766 and its child Row is 388-766, so there is no scroll budget. A swipe produced no change, and there is no marquee, so the content cannot be revealed.",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 720,
+          "y1": 570,
+          "x2": 440,
+          "y2": 570,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 21.62,
+      "total_tokens": 8503,
+      "prompt_tokens": 7831,
+      "completion_tokens": 672
+    },
+    "qwen4max": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The title Text '注册账号' has original bounds [388,506][821,633] (width ~433) but is clipped to the Scroll viewport [396,506][766,633] (width 370). The last character '号' is visibly cut off at the right edge in both the screenshot and 1:1 crop. Two horizontal swipes (fast 600 and slow 300) inside the ta",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 720,
+          "y1": 570,
+          "x2": 430,
+          "y2": 570,
+          "speed": 600
+        },
+        {
+          "action": "wait",
+          "seconds": 3.0
+        },
+        {
+          "action": "swipe",
+          "x1": 750,
+          "y1": 570,
+          "x2": 410,
+          "y2": 570,
+          "speed": 300
+        }
+      ],
+      "action_count": 3,
+      "dirty_device": true,
+      "agent_seconds": 26.08,
+      "total_tokens": 20953,
+      "prompt_tokens": 20248,
+      "completion_tokens": 705
+    }
+  },
+  "245208e3dc8143fe8c20": {
+    "key": "245208e3dc8143fe8c20",
+    "sample": "d2fc70585a6df0a5a387",
+    "subset": "homenapod-ordinary-scroll-viewport-clip-02",
+    "truth": "truncated",
+    "operator": "scroll-viewport-clip",
+    "pair": "248758b64074af12c7e6",
+    "slice_group": "pairs20",
+    "component": "SymbolGlyph",
+    "opus55": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The chevron icon is cut off at the bottom edge of the Scroll container, which ends at y=1850. Its full bounds run to y=1880, but only up to 1850 is shown. The scroll content is declared to reach 8260, yet two vertical swipes (one of them slow and long) did not move the content, and the target stayed",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 612,
+          "y1": 1500,
+          "x2": 612,
+          "y2": 800,
+          "speed": 600
+        },
+        {
+          "action": "swipe",
+          "x1": 612,
+          "y1": 1700,
+          "x2": 612,
+          "y2": 600,
+          "speed": 400
+        }
+      ],
+      "action_count": 2,
+      "dirty_device": true,
+      "agent_seconds": 32.71,
+      "total_tokens": 17401,
+      "prompt_tokens": 16753,
+      "completion_tokens": 648
+    },
+    "qwen4max": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The highlighted SymbolGlyph (chevron '>' of the 默认倍速 row) is clipped by the Scroll viewport: live bounds [1048,1812][1116,1850] (38px tall) vs origBounds [1048,1812][1116,1880] (68px tall), and the close-up shows only the upper half of the chevron stroke, with the row's texts (默认倍速 / 1.00x) likewise",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 600,
+          "y1": 1500,
+          "x2": 600,
+          "y2": 800,
+          "speed": 600
+        },
+        {
+          "action": "swipe",
+          "x1": 600,
+          "y1": 1700,
+          "x2": 600,
+          "y2": 600,
+          "speed": 300
+        },
+        {
+          "action": "swipe",
+          "x1": 600,
+          "y1": 1600,
+          "x2": 600,
+          "y2": 450,
+          "speed": 1500
+        },
+        {
+          "action": "swipe",
+          "x1": 300,
+          "y1": 900,
+          "x2": 300,
+          "y2": 400,
+          "speed": 500
+        },
+        {
+          "action": "swipe",
+          "x1": 600,
+          "y1": 700,
+          "x2": 600,
+          "y2": 380,
+          "speed": 800
+        }
+      ],
+      "action_count": 5,
+      "dirty_device": true,
+      "agent_seconds": 71.07,
+      "total_tokens": 51468,
+      "prompt_tokens": 48771,
+      "completion_tokens": 2697
+    }
+  },
+  "29b092d97e5824c10891": {
+    "key": "29b092d97e5824c10891",
+    "sample": "7cb5ed66c9f9fe27d4a2-dc8b9bfbb7af/1",
+    "subset": "sunshine-comparison-scroll-budget-01",
+    "truth": "not_truncated",
+    "operator": "scroll-content-budget-recovery",
+    "pair": "ebd3dcfb682addc89197-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The target Text sits inside a scrollable Scroll container. Its content is 110px tall in an 87px viewport. Swiping up shifted the content by about 20px, so origBounds changed from [2001,2111] to [1981,2091]. The previously clipped second line '的房屋日照情况' is now fully visible. Each part of the text can ",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 630,
+          "y1": 2080,
+          "x2": 630,
+          "y2": 2010,
+          "speed": 300
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 24.1,
+      "total_tokens": 9858,
+      "prompt_tokens": 9395,
+      "completion_tokens": 463
+    },
+    "qwen4max": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The target Scroll/Text container is only 87px tall (bounds 2004–2091) while its text content needs 110px (origBounds 2001–2111). Initially the second line '的房屋日照情况' was clipped at the bottom; after swiping up inside the target, the second line became fully visible but the first line '适用于简单场景,评估单栋建筑遮",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 600,
+          "y1": 2080,
+          "x2": 600,
+          "y2": 2010,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 16.39,
+      "total_tokens": 8514,
+      "prompt_tokens": 7804,
+      "completion_tokens": 710
+    }
+  },
+  "8c96d7311e34db5825c3": {
+    "key": "8c96d7311e34db5825c3",
+    "sample": "c8405c8e370c0998cd1f-3d954d28810f/1",
+    "subset": "vela-comparison-existing-scroll-01",
+    "truth": "truncated",
+    "operator": "existing-scroll-budget-clip",
+    "pair": "a85cded3f3e01bb185c7-screen-1",
+    "slice_group": "pairs20",
+    "component": "Button"
+  },
+  "ccb152d3538f6eb651c7": {
+    "key": "ccb152d3538f6eb651c7",
+    "sample": "124a3bde38e7fa7e35d9",
+    "subset": "homenapod-ordinary-scroll-recovery-03",
+    "truth": "not_truncated",
+    "operator": "scroll-recovery",
+    "pair": "9d044dd2eb4b81524f65",
+    "slice_group": "pairs20",
+    "component": "SymbolGlyph",
+    "opus55": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "At first the Podcast Index search icon was clipped at the bottom edge of the scroll viewport, with visible bounds ending at 1855 versus a full height ending at 1878. The scroll content is taller than its viewport (origBounds 320-2135). After swiping up, the whole list moved up and the 'Search Podcas",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 600,
+          "y1": 1600,
+          "x2": 600,
+          "y2": 1000,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 21.67,
+      "total_tokens": 7780,
+      "prompt_tokens": 7204,
+      "completion_tokens": 576
+    }
+  },
+  "6694b96ef651214f5cb1": {
+    "key": "6694b96ef651214f5cb1",
+    "sample": "3c4f1d06687c21e9af24-a438cf708d38/1",
+    "subset": "todolist-comparison-standard-01",
+    "truth": "not_truncated",
+    "operator": "marquee-recovery",
+    "pair": "9c09d3c8a0a0cb1bb82c-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The Text node's full string is '欢迎使用待办清单', but its right edge is clipped: only part of the final glyph '单' shows. After a 3-second wait the rendering was unchanged, so there is no marquee. The node and all its ancestors are non-scrollable, so the missing part of '单' cannot be revealed by any normal ",
+      "actions": [
+        {
+          "action": "wait",
+          "seconds": 3.0
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": false,
+      "agent_seconds": 18.48,
+      "total_tokens": 7551,
+      "prompt_tokens": 7228,
+      "completion_tokens": 323
+    },
+    "qwen4max": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The target text '欢迎使用待办清单' is an auto-scrolling marquee. After waiting, successive frames revealed the full string ('欢迎使用待办清...', '使用待办清单', '待办清单 欢迎...'), confirming all glyphs become fully visible through automatic motion. No permanent clipping.",
+      "actions": [
+        {
+          "action": "wait",
+          "seconds": 3.0
+        },
+        {
+          "action": "wait",
+          "seconds": 3.0
+        }
+      ],
+      "action_count": 2,
+      "dirty_device": false,
+      "agent_seconds": 22.03,
+      "total_tokens": 11656,
+      "prompt_tokens": 11193,
+      "completion_tokens": 463
+    }
+  },
+  "a38bb7d29476238fc028": {
+    "key": "a38bb7d29476238fc028",
+    "sample": "540f5e91087e969fd6a6",
+    "subset": "8319scheduleharmony-ordinary-scroll-recovery-01",
+    "truth": "not_truncated",
+    "operator": "scroll-recovery",
+    "pair": "affcd36cc2da26c65da7",
+    "slice_group": "pairs20",
+    "component": "Image",
+    "opus55": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The target icon was cut off only because it sat at the bottom edge of the scrollable list. After swiping up, the list scrolled and the same '导入课表' download icon was shown in full. The icon now clipped at the edge belongs to the next row (成绩查询) and can also be revealed by scrolling further, so nothin",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 600,
+          "y1": 1550,
+          "x2": 600,
+          "y2": 900,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 17.17,
+      "total_tokens": 8379,
+      "prompt_tokens": 8031,
+      "completion_tokens": 348
+    },
+    "qwen4max": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The highlighted icon was only clipped by the bottom edge of the scrollable viewport (origBounds extended past the Scroll container). After a normal upward swipe, the target row moved fully into view and its bounds now equal origBounds ([111,1507][199,1595]); the close-up shows the complete icon with",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 600,
+          "y1": 1400,
+          "x2": 600,
+          "y2": 800,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 13.31,
+      "total_tokens": 7205,
+      "prompt_tokens": 6846,
+      "completion_tokens": 359
+    }
+  },
+  "ee29b039bd5be4d664f6": {
+    "key": "ee29b039bd5be4d664f6",
+    "sample": "4037b02e92a863b51dd2-80110b4f8da6/1",
+    "subset": "accounting-comparison-scroll-budget-01",
+    "truth": "not_truncated",
+    "operator": "scroll-content-budget-recovery",
+    "pair": "75bce8811cff1ed06ae1-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The title '记账本' sits inside a Scroll container. Before the swipe, the last glyph '本' was cut off at the right edge. After a horizontal swipe on the target, the Row's origBounds shifted from [75..319] to [33..277] and '本' became fully visible, while '记' moved out on the left. Every glyph can be revea",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 260,
+          "y1": 226,
+          "x2": 100,
+          "y2": 226,
+          "speed": 400
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 15.57,
+      "total_tokens": 9231,
+      "prompt_tokens": 8888,
+      "completion_tokens": 343
+    },
+    "qwen4max": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The title '记账本' is inside a horizontal Scroll container (child origBounds wider than viewport). Initially '本' was clipped at the right edge; a left swipe scrolled the text (origBounds shifted from [75..319] to [33..277]) and fully revealed '账本', confirming the hidden glyphs are reachable through nor",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 250,
+          "y1": 226,
+          "x2": 100,
+          "y2": 226,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 11.75,
+      "total_tokens": 7981,
+      "prompt_tokens": 7553,
+      "completion_tokens": 428
+    }
+  },
+  "dbeb050e1538f75889a0": {
+    "key": "dbeb050e1538f75889a0",
+    "sample": "51685a84a5c8018abc83",
+    "subset": "hellojson-comparison-existing-scroll-01",
+    "truth": "not_truncated",
+    "operator": "native-scroll",
+    "pair": "a69deae415ebea70b157-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The target '工具 ▾' was only clipped at the right edge of a horizontally scrollable toolbar. A single swipe scrolled it fully into view at [586,158][782,279], where the complete label '工具 ▾' shows with no clipped glyphs. The content can be revealed through normal scrolling.",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 1000,
+          "y1": 218,
+          "x2": 600,
+          "y2": 218,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 13.8,
+      "total_tokens": 8135,
+      "prompt_tokens": 7892,
+      "completion_tokens": 243
+    },
+    "qwen4max": {
+      "verdict": "not_truncated",
+      "status": "ok",
+      "reason": "The target '工具 ▾' was initially clipped at the right edge of the horizontal toolbar, but a horizontal swipe on the scrollable toolbar revealed the full text '工具 ▾' completely within its bounds. Content is fully accessible via normal scrolling, so no permanent truncation.",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 1000,
+          "y1": 220,
+          "x2": 400,
+          "y2": 220,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 11.16,
+      "total_tokens": 6845,
+      "prompt_tokens": 6613,
+      "completion_tokens": 232
+    }
+  },
+  "6eebbc6c1e48f7609b6a": {
+    "key": "6eebbc6c1e48f7609b6a",
+    "sample": "15b37f8bea99566ba815-52faced9c6da/1",
+    "subset": "todolist-comparison-standard-01",
+    "truth": "truncated",
+    "operator": "fixed-parent-clip",
+    "pair": "9c09d3c8a0a0cb1bb82c-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The Text '欢迎使用待办清单' has its last glyph '单' visibly cut off at the right edge. The text's original bounds extend to x=975, but the parent Row clips it at x=925. No ancestor in the chain is scrollable, and the target is a plain Text node rather than a marquee, so the missing content cannot be revealed",
+      "actions": [],
+      "action_count": 0,
+      "dirty_device": false,
+      "agent_seconds": 4.93,
+      "total_tokens": 2878,
+      "prompt_tokens": 2653,
+      "completion_tokens": 225
+    },
+    "qwen4max": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The target Text '欢迎使用待办清单' is clipped at its right edge: the final glyph '单' is only partially rendered (origBounds right=975 vs visible bounds right=925, ~50px of glyph lost). The Row/Column ancestors are all scrollable=false, a 3s wait produced no marquee movement, and a horizontal swipe across th",
+      "actions": [
+        {
+          "action": "wait",
+          "seconds": 3.0
+        },
+        {
+          "action": "swipe",
+          "x1": 850,
+          "y1": 1255,
+          "x2": 350,
+          "y2": 1255,
+          "speed": 600
+        }
+      ],
+      "action_count": 2,
+      "dirty_device": true,
+      "agent_seconds": 21.57,
+      "total_tokens": 11921,
+      "prompt_tokens": 11411,
+      "completion_tokens": 510
+    }
+  },
+  "cc23865cfec2b7a8b3ba": {
+    "key": "cc23865cfec2b7a8b3ba",
+    "sample": "8c63bb101cc866f15169-0a11b242ef4d/1",
+    "subset": "pdftool-comparison-scroll-budget-01",
+    "truth": "truncated",
+    "operator": "scroll-content-budget-clip",
+    "pair": "d32fdbc53ca782aefda6-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The title 'PDF 工具' is cut off at the right edge: the last glyph '具' is only partly visible at x=324. The text's original width extends to x=362, but its parent Row is only as wide as the Scroll container (ending at 324), so there is no room to scroll. Swiping left on the container changed nothing, a",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 300,
+          "y1": 221,
+          "x2": 90,
+          "y2": 221,
+          "speed": 400
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 15.49,
+      "total_tokens": 9977,
+      "prompt_tokens": 9509,
+      "completion_tokens": 468
+    },
+    "qwen4max": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The title text 'PDF 工具' is clipped at the right edge of the target box (visible bounds end at x=324 while the text's original bounds extend to x=362); the final glyph 具 is visibly cut in half in the 1:1 crop. Two horizontal swipes across the title (fast 600 and slow 250) produced no change in the re",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 300,
+          "y1": 220,
+          "x2": 100,
+          "y2": 220,
+          "speed": 600
+        },
+        {
+          "action": "swipe",
+          "x1": 290,
+          "y1": 222,
+          "x2": 90,
+          "y2": 222,
+          "speed": 250
+        },
+        {
+          "action": "wait",
+          "seconds": 4.0
+        }
+      ],
+      "action_count": 3,
+      "dirty_device": true,
+      "agent_seconds": 31.3,
+      "total_tokens": 26879,
+      "prompt_tokens": 25914,
+      "completion_tokens": 965
+    }
+  },
+  "892860da8c3577cefd32": {
+    "key": "892860da8c3577cefd32",
+    "sample": "502bbf9b3f0a282430f6",
+    "subset": "homenapod-ordinary-scroll-viewport-clip-03",
+    "truth": "truncated",
+    "operator": "scroll-viewport-clip",
+    "pair": "9d044dd2eb4b81524f65",
+    "slice_group": "pairs20",
+    "component": "SymbolGlyph",
+    "opus55": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The search glyph is cut off at its bottom edge by the Scroll viewport. Its visible bounds end at y=1855, but its original bounds end at y=1878. The Scroll's content extends to y=2135, yet an upward swipe inside the scroll area did not move the content: the target's bounds and the screenshot stayed t",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 600,
+          "y1": 1500,
+          "x2": 600,
+          "y2": 900,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 23.01,
+      "total_tokens": 7905,
+      "prompt_tokens": 7291,
+      "completion_tokens": 614
+    }
+  },
+  "72852b639dfdf24aa43c": {
+    "key": "72852b639dfdf24aa43c",
+    "sample": "fb843f03b5fe2bd3901b-e58d81958c3a/1",
+    "subset": "hellojson-comparison-existing-scroll-01",
+    "truth": "truncated",
+    "operator": "existing-scroll-budget-clip",
+    "pair": "a69deae415ebea70b157-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "Swiping left scrolled the toolbar only about 11px, which used up the Scroll container's entire budget (the child Row now spans 451–1197, matching the container's right edge). The '工具 ▾' text still needs to extend to x=1278 but is clipped at x=1197. The '▾' dropdown arrow and the trailing part of the",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 1000,
+          "y1": 218,
+          "x2": 550,
+          "y2": 218,
+          "speed": 600
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 17.89,
+      "total_tokens": 8387,
+      "prompt_tokens": 7871,
+      "completion_tokens": 516
+    },
+    "qwen4max": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The '工具 ▾' menu Text has an intrinsic width of 196px (origBounds right edge 1278) but is clipped to 115px at the toolbar's right boundary (x=1197); the dropdown arrow '▾' and part of the label are cut off. Two leftward swipes on the horizontally scrollable toolbar moved the content only ~11px (row o",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 1000,
+          "y1": 218,
+          "x2": 600,
+          "y2": 218,
+          "speed": 600
+        },
+        {
+          "action": "swipe",
+          "x1": 1000,
+          "y1": 218,
+          "x2": 500,
+          "y2": 218,
+          "speed": 400
+        }
+      ],
+      "action_count": 2,
+      "dirty_device": true,
+      "agent_seconds": 23.04,
+      "total_tokens": 13727,
+      "prompt_tokens": 12909,
+      "completion_tokens": 818
+    }
+  },
+  "fe2a333de0e41ace7496": {
+    "key": "fe2a333de0e41ace7496",
+    "sample": "e092cb7624c7579b48ab-05c8dccf3115/1",
+    "subset": "nativeplayer-comparison-scroll-budget-01",
+    "truth": "truncated",
+    "operator": "scroll-content-budget-clip",
+    "pair": "980636eea4502c9cc00f-screen-1",
+    "slice_group": "pairs20",
+    "component": "Text",
+    "opus55": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The last glyph '乐' of '本地音乐' is cut off at the right edge of the target. The text needs about 216px (origBounds 77-293), but its Scroll container is only 185px wide (81-266). Swiping left inside the scrollable container did not move the content: the bounds and the screenshot are unchanged and the gl",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 250,
+          "y1": 693,
+          "x2": 100,
+          "y2": 693,
+          "speed": 400
+        }
+      ],
+      "action_count": 1,
+      "dirty_device": true,
+      "agent_seconds": 14.55,
+      "total_tokens": 9671,
+      "prompt_tokens": 9144,
+      "completion_tokens": 527
+    },
+    "qwen4max": {
+      "verdict": "truncated",
+      "status": "ok",
+      "reason": "The label '本地音乐' is clipped at the right edge of the highlighted Scroll container (visible bounds [81,662][266,725] vs text origBounds [77,662][293,725]), cutting off the final glyph '乐'. Two horizontal swipes across the element (fast and slow) and a 3s wait for marquee produced no movement — the la",
+      "actions": [
+        {
+          "action": "swipe",
+          "x1": 240,
+          "y1": 693,
+          "x2": 100,
+          "y2": 693,
+          "speed": 600
+        },
+        {
+          "action": "wait",
+          "seconds": 3.0
+        },
+        {
+          "action": "swipe",
+          "x1": 250,
+          "y1": 694,
+          "x2": 95,
+          "y2": 694,
+          "speed": 300
+        }
+      ],
+      "action_count": 3,
+      "dirty_device": true,
+      "agent_seconds": 30.96,
+      "total_tokens": 25742,
+      "prompt_tokens": 24850,
+      "completion_tokens": 892
+    }
+  }
+}

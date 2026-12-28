@@ -1,0 +1,93 @@
+﻿应用,页面,屏态,调用成功,报告截断,候选数,候选内容,位置（归一化）,12月14日日志所列保留屏
+accounting,p1,single,True,True,1,旅,"[[884, 572, 1000, 681]]",False
+accounting,p1,dual,True,False,0,,[],False
+always,p1,single,True,False,0,,[],False
+always,p1,dual,True,False,0,,[],False
+always,p2,single,True,False,0,,[],False
+always,p2,dual,True,False,0,,[],False
+austtimetable,p1,single,True,False,0,,[],False
+austtimetable,p1,dual,True,False,0,,[],False
+austtimetable,p2,single,True,False,0,,[],False
+austtimetable,p2,dual,True,False,0,,[],False
+beichengyu,p1,single,True,False,0,,[],False
+beichengyu,p1,dual,True,False,0,,[],False
+cqufinal,p1,single,True,True,1,user avatar,"[[113, 169, 290, 295]]",True
+cqufinal,p1,dual,True,True,1,user avatar,"[[52, 166, 144, 294]]",True
+cqufinal,p2,single,True,False,0,,[],False
+cqufinal,p2,dual,True,False,0,,[],False
+digitalyellowriver,p1,single,True,False,0,,[],False
+digitalyellowriver,p1,dual,True,False,0,,[],False
+digitalyellowriver,p2,single,True,False,0,,[],False
+digitalyellowriver,p2,dual,True,False,0,,[],False
+harmonic,p1,single,True,False,0,,[],False
+harmonic,p1,dual,True,False,0,,[],False
+harmonygames,p1,single,True,False,0,,[],False
+harmonygames,p1,dual,True,True,2,2 / 2,"[[506, 446, 721, 536], [506, 548, 721, 638]]",True
+harmonygames,p2,single,True,False,0,,[],False
+harmonygames,p2,dual,True,False,0,,[],False
+harmonyunit,p1,single,True,False,0,,[],False
+harmonyunit,p1,dual,True,False,0,,[],False
+harmonyunit,p2,single,True,False,0,,[],False
+harmonyunit,p2,dual,True,False,0,,[],False
+hibikiplayer,p1,single,True,False,0,,[],False
+hibikiplayer,p1,dual,True,False,0,,[],False
+joplin,p1,single,True,False,0,,[],False
+joplin,p1,dual,True,False,0,,[],False
+joplin,p2,single,True,False,0,,[],False
+joplin,p2,dual,True,False,0,,[],False
+libretv,p1,single,True,False,0,,[],False
+libretv,p1,dual,True,False,0,,[],False
+lingxiflow,p1,single,True,False,0,,[],False
+lingxiflow,p1,dual,True,False,0,,[],False
+lingxiflow,p2,single,True,False,0,,[],False
+lingxiflow,p2,dual,True,False,0,,[],False
+markdown-editor,p1,single,True,False,0,,[],False
+markdown-editor,p1,dual,True,False,0,,[],False
+netnewswire,p1,single,True,False,0,,[],False
+netnewswire,p1,dual,True,True,1,Timeline,"[[836, 206, 851, 297]]",False
+netnewswire,p2,single,True,False,0,,[],False
+netnewswire,p2,dual,True,False,0,,[],False
+notebook,p1,single,True,False,0,,[],False
+notebook,p1,dual,True,False,0,,[],False
+notebook,p2,single,True,False,0,,[],False
+notebook,p2,dual,True,False,0,,[],False
+numberpuzzle,p1,single,True,False,0,,[],False
+numberpuzzle,p1,dual,True,False,0,,[],False
+numberpuzzle,p2,single,True,False,0,,[],False
+numberpuzzle,p2,dual,True,False,0,,[],False
+ohbill,p1,single,True,False,0,,[],False
+ohbill,p1,dual,True,False,0,,[],False
+ohbill,p2,single,True,False,0,,[],False
+ohbill,p2,dual,True,False,0,,[],False
+ohredistool,p1,single,True,False,0,,[],False
+ohredistool,p1,dual,True,True,2,使用TLS / Toggle switch (使用TLS row),"[[198, 736, 290, 757], [185, 716, 814, 758]]",False
+onekeyauthenticator,p1,single,True,False,0,,[],False
+onekeyauthenticator,p1,dual,True,False,0,,[],False
+onekeyauthenticator,p2,single,True,False,0,,[],False
+onekeyauthenticator,p2,dual,True,False,0,,[],False
+pdftool,p1,single,True,False,0,,[],False
+pdftool,p1,dual,True,False,0,,[],False
+pomodoro,p1,single,True,False,0,,[],False
+pomodoro,p1,dual,True,False,0,,[],False
+remember,p1,single,True,False,0,,[],False
+remember,p1,dual,True,False,0,,[],False
+sstv,p1,single,True,False,0,,[],False
+sstv,p1,dual,True,False,0,,[],False
+sstv,p2,single,True,False,0,,[],False
+sstv,p2,dual,True,True,2,选择图片 / 示例,"[[55, 926, 493, 965], [506, 926, 945, 965]]",False
+subisle,p1,single,True,True,1,社...,"[[938, 176, 1000, 226]]",False
+subisle,p1,dual,True,False,0,,[],False
+subisle,p2,single,True,True,2,系 / 未开 / 启,"[[96, 931, 185, 971], [817, 931, 902, 970]]",False
+subisle,p2,dual,True,False,0,,[],False
+sunshine,p1,single,True,False,0,,[],False
+sunshine,p1,dual,True,True,1,计算日照时间,"[[117, 935, 394, 966]]",False
+sunshine,p2,single,True,True,1,开始放置,"[[42, 932, 958, 967]]",False
+sunshine,p2,dual,True,True,1,开始放置,"[[20, 935, 980, 966]]",False
+tallybook,p1,single,True,False,0,,[],False
+tallybook,p1,dual,True,False,0,,[],False
+tallybook,p2,single,True,False,0,,[],False
+tallybook,p2,dual,True,False,0,,[],False
+wavecast,p1,single,True,False,0,,[],False
+wavecast,p1,dual,True,False,0,,[],False
+wavecast,p2,single,True,True,2,开源许可 / MIT License,"[[45, 945, 232, 968], [691, 950, 913, 968]]",False
+wavecast,p2,dual,True,True,2,开源许可 / MIT License >,"[[18, 949, 118, 970], [848, 952, 982, 970]]",False

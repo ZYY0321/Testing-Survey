@@ -1,0 +1,1498 @@
+{
+  "summary": {
+    "gpt63_astra": {
+      "n100_static": {
+        "N": 100,
+        "Acc": 71.0,
+        "F1": 74.34,
+        "P": 80.77,
+        "R": 68.85,
+        "Spec": 74.36,
+        "TP": 42,
+        "FP": 10,
+        "FN": 19,
+        "TN": 29,
+        "err": 0,
+        "p20": 14,
+        "p5": 0
+      },
+      "n100_passive_r1": {
+        "N": 100,
+        "Acc": 78.0,
+        "F1": 81.97,
+        "P": 81.97,
+        "R": 81.97,
+        "Spec": 71.79,
+        "TP": 50,
+        "FP": 11,
+        "FN": 11,
+        "TN": 28,
+        "err": 0,
+        "p20": 17,
+        "p5": 5
+      },
+      "n65_static": {
+        "N": 65,
+        "Acc": 75.38,
+        "F1": 73.33,
+        "P": 73.33,
+        "R": 73.33,
+        "Spec": 77.14,
+        "TP": 22,
+        "FP": 8,
+        "FN": 8,
+        "TN": 27,
+        "err": 0,
+        "p20": 14,
+        "p5": 0
+      },
+      "n65_passive_r1": {
+        "N": 65,
+        "Acc": 86.15,
+        "F1": 86.96,
+        "P": 76.92,
+        "R": 100.0,
+        "Spec": 74.29,
+        "TP": 30,
+        "FP": 9,
+        "FN": 0,
+        "TN": 26,
+        "err": 0,
+        "p20": 17,
+        "p5": 5
+      },
+      "r1_mean_tok": 4103,
+      "r1_mean_lat_s": 4.41
+    },
+    "opus55": {
+      "n100_static": {
+        "N": 100,
+        "Acc": 57.0,
+        "F1": 60.55,
+        "P": 68.75,
+        "R": 54.1,
+        "Spec": 61.54,
+        "TP": 33,
+        "FP": 15,
+        "FN": 28,
+        "TN": 24,
+        "err": 0,
+        "p20": 9,
+        "p5": 0
+      },
+      "n100_passive_r1": {
+        "N": 100,
+        "Acc": 75.0,
+        "F1": 78.26,
+        "P": 83.33,
+        "R": 73.77,
+        "Spec": 76.92,
+        "TP": 45,
+        "FP": 9,
+        "FN": 16,
+        "TN": 30,
+        "err": 0,
+        "p20": 16,
+        "p5": 4
+      },
+      "n65_static": {
+        "N": 65,
+        "Acc": 56.92,
+        "F1": 51.72,
+        "P": 53.57,
+        "R": 50.0,
+        "Spec": 62.86,
+        "TP": 15,
+        "FP": 13,
+        "FN": 15,
+        "TN": 22,
+        "err": 0,
+        "p20": 9,
+        "p5": 0
+      },
+      "n65_passive_r1": {
+        "N": 65,
+        "Acc": 84.62,
+        "F1": 84.38,
+        "P": 79.41,
+        "R": 90.0,
+        "Spec": 80.0,
+        "TP": 27,
+        "FP": 7,
+        "FN": 3,
+        "TN": 28,
+        "err": 0,
+        "p20": 16,
+        "p5": 4
+      },
+      "r1_mean_tok": 5648,
+      "r1_mean_lat_s": 8.23
+    },
+    "qwen4max": {
+      "n100_static": {
+        "N": 100,
+        "Acc": 39.0,
+        "F1": 26.51,
+        "P": 50.0,
+        "R": 18.03,
+        "Spec": 71.79,
+        "TP": 11,
+        "FP": 11,
+        "FN": 50,
+        "TN": 28,
+        "err": 0,
+        "p20": 1,
+        "p5": 0
+      },
+      "n100_passive_r1": {
+        "N": 100,
+        "Acc": 68.0,
+        "F1": 69.81,
+        "P": 82.22,
+        "R": 60.66,
+        "Spec": 79.49,
+        "TP": 37,
+        "FP": 8,
+        "FN": 24,
+        "TN": 31,
+        "err": 0,
+        "p20": 17,
+        "p5": 5
+      },
+      "n65_static": {
+        "N": 65,
+        "Acc": 41.54,
+        "F1": 5.0,
+        "P": 10.0,
+        "R": 3.33,
+        "Spec": 74.29,
+        "TP": 1,
+        "FP": 9,
+        "FN": 29,
+        "TN": 26,
+        "err": 0,
+        "p20": 1,
+        "p5": 0
+      },
+      "n65_passive_r1": {
+        "N": 65,
+        "Acc": 86.15,
+        "F1": 85.71,
+        "P": 81.82,
+        "R": 90.0,
+        "Spec": 82.86,
+        "TP": 27,
+        "FP": 6,
+        "FN": 3,
+        "TN": 29,
+        "err": 0,
+        "p20": 17,
+        "p5": 5
+      },
+      "r1_mean_tok": 4606,
+      "r1_mean_lat_s": 6.21
+    }
+  },
+  "items": {
+    "dbeb050e1538f75889a0": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "Initially, the right edge of the scrollable toolbar clips part of 工具 and hides the dropdown arrow. After the swipe, the complete 工具 ▾ label is visible, and its bounds match its original dimensions.",
+        "latency_ms": 3131,
+        "total_tokens": 3732
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially \"工具 ▾\" was cut off at the right edge of the scrollable menu row (bounds 1093–1197 vs origBounds to 1289). After the swipe, the row scrolled and the full \"工具 ▾\" label is shown within bounds [725,921], so this is",
+        "latency_ms": 5239,
+        "total_tokens": 4863
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the '工具 ▾' label was cut at the right edge of the horizontally scrollable toolbar (bounds 1093-1197 vs orig 1093-1289), but after the swipe probe the toolbar scrolled and the full '工具 ▾' text plus dropdown arro",
+        "latency_ms": 3604,
+        "total_tokens": 4247
+      }
+    },
+    "845bdfd22616ecc0b49c": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The final character “置” is partially clipped in the initial frame but fully revealed after the text scrolls 31 pixels left. The shifted layout bounds confirm normal horizontal scrolling rather than permanent truncation.",
+        "latency_ms": 3791,
+        "total_tokens": 3438
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the last glyph '置' is cut at the right edge of the scrollable container. After the interaction the text row shifted (origBounds 327→296) and '置' is fully revealed, so this is scrollable or marquee content, not ",
+        "latency_ms": 7490,
+        "total_tokens": 4644
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The target is a scrollable marquee: initially the right edge of '同步设置' (置) was cut, but after the probe the text shifted left (origBounds moved from [327..571] to [296..540]) and the previously clipped right glyphs '设置' ",
+        "latency_ms": 5271,
+        "total_tokens": 3943
+      }
+    },
+    "892860da8c3577cefd32": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The magnifying-glass icon’s lower arc and handle are visibly cut off at the scroll viewport boundary in both frames. The post-interaction geometry remains unchanged, with 23 pixels of the original glyph bounds still clip",
+        "latency_ms": 4023,
+        "total_tokens": 3313
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In the initial frame, the magnifier icon is cut off at the scroll container's bottom edge (y=1855). Its handle and lower circle are missing, and the bounds are reduced from origBounds 1878 to 1855. The post-interaction f",
+        "latency_ms": 5331,
+        "total_tokens": 4358
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The magnifier SymbolGlyph (origBounds height 81 vs clipped 58) has its lower portion/handle cut off at the scroll boundary in the initial frame, and the post-interaction frame is pixel-identical with the same clipped bou",
+        "latency_ms": 6190,
+        "total_tokens": 3715
+      }
+    },
+    "043c0493d35ba67c95aa": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The final character “片” is visibly cut off at the right edge in both frames. The interaction shifted the text only 3 pixels rightward, leaving the missing strokes unrevealed.",
+        "latency_ms": 4036,
+        "total_tokens": 3659
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In both the initial and post-interaction frames, the final character '片' is cut off at the right edge of the 369px-wide scroll viewport (text origBounds extend to 807/810 vs the 784 clip). The probe shifted the text by o",
+        "latency_ms": 6483,
+        "total_tokens": 4675
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Both initial and post-interaction crops show the final glyph '片' of '还没有添加任何图片' cut off at the right edge of the red box; the text's origBounds (right=810/807) still exceed the visible Scroll bounds (right=784) after the",
+        "latency_ms": 4472,
+        "total_tokens": 3996
+      }
+    },
+    "78373a7488dfb1211182": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The final character ‘号’ is visibly cut off at the right edge in both frames. The text extends to x=821 beyond the visible boundary at x=766, and the scripted interaction did not reveal the missing strokes.",
+        "latency_ms": 4103,
+        "total_tokens": 3682
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In the initial frame, the left edge of '注' and the right side of '号' are visibly clipped at the box edges: the text origBounds [388..821] exceed the visible bounds [396..766]. The post-interaction frame is identical, wit",
+        "latency_ms": 8207,
+        "total_tokens": 4730
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The final glyph '号' of '注册账号' is cut off at the right edge of the target box (text origBounds extend to x=821 but the Scroll clips at x=766), and the post-interaction frame is pixel-identical with the same clipped bounds",
+        "latency_ms": 4191,
+        "total_tokens": 4002
+      }
+    },
+    "ac6f7a1b50ddbc155bad": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The icon’s outer vertical strokes are abruptly cut off at the bottom of the scroll viewport, with 23 pixels of its original height hidden. Both the post-interaction crop and layout geometry remain unchanged, so the missi",
+        "latency_ms": 4087,
+        "total_tokens": 3171
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "The SymbolGlyph is clipped by the Scroll container's bottom edge (origBounds height 81px reduced to 58px, and the sibling text similarly loses 14px), and the post-interaction frame is pixel-identical with unchanged geome",
+        "latency_ms": 14014,
+        "total_tokens": 5769
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The import SymbolGlyph's lower tray stroke is cut off at the Scroll viewport bottom (visible bounds end at y=2018 vs origBounds y=2041), and the post-interaction screenshot/crop and layout geometry are identical, so the ",
+        "latency_ms": 16742,
+        "total_tokens": 4307
+      }
+    },
+    "22d153a4b45cba831360": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initially clipped final character 具 is fully revealed after the text scrolls 38 pixels left. The leading P moves out of view, confirming normal horizontal scrolling rather than permanent clipping.",
+        "latency_ms": 4142,
+        "total_tokens": 4453
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the trailing glyph of \"PDF 工具\" was clipped at the right edge, but the post-interaction frame shows the text having scrolled left (origBounds shifted from [48,178] to [10,178]) so \"DF 工具\" including the full fina",
+        "latency_ms": 7414,
+        "total_tokens": 6213
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the trailing glyph '具' is cut at the right edge, but the post-interaction frame shows the text auto-scrolled left (origBounds shifted from [48..362] to [10..324]), fully revealing '工具' including '具'; this is a ",
+        "latency_ms": 3554,
+        "total_tokens": 5054
+      }
+    },
+    "f7f2a99696e317241353": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The lower portions of the second-line Chinese characters are visibly clipped in both frames. The post-interaction layout remains unchanged, with the text extending 20 pixels below its visible bounds, and the missing glyp",
+        "latency_ms": 4163,
+        "total_tokens": 4564
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In both the initial and post-interaction crops the second line of the description ('的房屋日照情况') is cut off at its bottom by the 87px-tall scroll box, and the swipe/wait probe produced no change in pixels or layout geometry",
+        "latency_ms": 7531,
+        "total_tokens": 6002
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "In both initial and post-interaction close-ups the second line '的房屋日照情况' is vertically cut off at the bottom of the box (text origBounds height 110 exceeds clipped 87), and the scripted probe did not reveal the missing g",
+        "latency_ms": 3685,
+        "total_tokens": 4856
+      }
+    },
+    "784d0122c50448610cf5": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initial frame clips the lower portions of the 'Thanks' glyphs, but the post-interaction frame shows the entire word clearly after a 25-pixel upward scroll. The clipping is temporary and resolved by scrolling.",
+        "latency_ms": 4171,
+        "total_tokens": 4946
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the bottom portion of the \"Thanks\" glyphs was cut off by the 88px-tall clipping viewport, but the post-interaction frame shows the label fully rendered and legible inside the box, since the inner scroll contain",
+        "latency_ms": 9140,
+        "total_tokens": 6893
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the 'Thanks' heading's lower glyphs are cut at the bottom edge of the inner scroll box, but after the scripted probe the inner Scroll's content offset shifts (origBounds top moves from 2507 to 2482) and the pos",
+        "latency_ms": 4260,
+        "total_tokens": 5313
+      }
+    },
+    "3dbb9de1a37e64fff1c3": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The final character 式 is initially clipped on the right but becomes fully visible after the text scrolls 27 pixels left. The changed clipping at the left edge confirms normal horizontal scrolling rather than permanent tr",
+        "latency_ms": 4220,
+        "total_tokens": 3738
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the last glyph '式' is cut at the right edge of the 293px-wide scrollable container. After the swipe, the content shifted (origBounds moved from 446 to 419), so '式' is now fully visible, showing that the overflo",
+        "latency_ms": 7024,
+        "total_tokens": 4986
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The label sits in a scrollable marquee: initially the right glyph 式 is cut, but after the probe the content shifted (origBounds 446→419) and 式 is fully revealed while the left edge now scrolls out, confirming auto-scroll",
+        "latency_ms": 5688,
+        "total_tokens": 4234
+      }
+    },
+    "cc23865cfec2b7a8b3ba": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The right portion of the final character “具” in “PDF 工具” is visibly clipped in both frames. The text bounds extend 38 pixels beyond the visible right edge, and the interaction did not reveal the missing strokes.",
+        "latency_ms": 4269,
+        "total_tokens": 4461
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In the initial frame the final glyph '具' of 'PDF 工具' is cut off at the right edge of the red box (text origBounds extend to 362 but the clip ends at 324). The post-interaction frame shows the same clipped glyph with iden",
+        "latency_ms": 5337,
+        "total_tokens": 5833
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The final glyph '具' of 'PDF 工具' is cut off at the right edge of the target box in both the initial and post-interaction close-ups (text origBounds width 314 vs. visible 270), and the scripted probe did not scroll or reve",
+        "latency_ms": 4337,
+        "total_tokens": 5084
+      }
+    },
+    "756f5780ed0e5b2a6a0c": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The downward arrow’s tip is visibly cut flat at the scroll boundary, with only 54 of the original 88 pixels of image height displayed. The post-interaction frame shows identical clipping and does not reveal the missing i",
+        "latency_ms": 4316,
+        "total_tokens": 3761
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "The red box frames a download-arrow icon whose glyph is completely rendered (shaft and full triangular tip visible with margin inside the box); only the icon's bottom padding extends past the scroll viewport edge (origBo",
+        "latency_ms": 6557,
+        "total_tokens": 5324
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The import icon's layout origBounds extend to y=1760 but are clipped at the scroll viewport edge y=1726, cutting the bottom of the icon frame; the post-interaction frame and layout are identical (no scroll occurred), so ",
+        "latency_ms": 9095,
+        "total_tokens": 4534
+      }
+    },
+    "8c96d7311e34db5825c3": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The initial frame shows only the beginning of “Network: off.” After the swipe, the button shifts left by 163 pixels, but the final “f” remains clipped at the right screen edge, so the full label is never revealed.",
+        "latency_ms": 4340,
+        "total_tokens": 3283
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "Initially the button was clipped at the right screen edge showing only \"Net\", and after the bounded swipe it shifted left to 930px but its full width (ending at 1293px) still extends past the 1224px viewport, leaving \"Ne",
+        "latency_ms": 9975,
+        "total_tokens": 5037
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Initially the button shows only 'Net' clipped at the screen edge; after the horizontal swipe the scroll row is fully scrolled (row right edge = viewport 1224) yet the button's origBounds still extend to 1293, leaving 'Ne",
+        "latency_ms": 7863,
+        "total_tokens": 3911
+      }
+    },
+    "ccb152d3538f6eb651c7": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The Podcast Index search icon was initially clipped at the scroll viewport’s bottom edge, but the post-interaction screenshot shows the entire magnifying glass, including its handle, above the newly highlighted OPML icon",
+        "latency_ms": 4372,
+        "total_tokens": 3256
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the Podcast Index search icon is cut off at the Scroll container's bottom edge (bounds end at 1855, versus an original bound of 1878). After the swipe, the list scrolls up and the ' 搜索 Podcast Index' row and it",
+        "latency_ms": 7703,
+        "total_tokens": 4392
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The initial magnifier glyph for '搜索 Podcast Index' is cut at the bottom by the Scroll container (bounds 1855 vs origBounds 1878), but after the swipe probe the row scrolls up and its search icon and text are fully visibl",
+        "latency_ms": 4773,
+        "total_tokens": 3613
+      }
+    },
+    "e2d6bee27bd60c4c4631": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The final character “片” is visibly clipped at the right edge in both frames. The interaction shifts the text slightly but does not reveal the complete character.",
+        "latency_ms": 4380,
+        "total_tokens": 3652
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In both the initial and post-interaction frames, the last glyph '片' is cut off at the right edge of the box. The text's original width extends to 807–810 px, while the visible scroll viewport ends at 784 px, and the swip",
+        "latency_ms": 4824,
+        "total_tokens": 4674
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "In both initial and post-interaction close-ups the final glyph '片' of '还没有添加任何图片' remains cut off at the right edge of the red box; the Scroll's content origBounds (width ~395) still exceeds the visible 369px viewport af",
+        "latency_ms": 4481,
+        "total_tokens": 3993
+      }
+    },
+    "3bbbf0fcca3d47706605": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The lower portions of the “Thanks” glyphs are visibly cut off in both initial and post-interaction crops. The target bounds remain unchanged, and the interaction does not reveal the missing glyph portions.",
+        "latency_ms": 4245,
+        "total_tokens": 4941
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In both the initial and post-interaction frames, the bottom of the 'Thanks' heading glyphs is cut off at the red box's lower edge. The text's origBounds extend to y=2624, but the parent Scroll clips it at y=2599, and the",
+        "latency_ms": 6853,
+        "total_tokens": 6380
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "In both initial and post-interaction close-ups the 'Thanks' heading glyphs are cut horizontally mid-stroke at the bottom of the red box, and the post-interaction frame is pixel-identical with unchanged geometry (text ori",
+        "latency_ms": 5572,
+        "total_tokens": 5395
+      }
+    },
+    "29b092d97e5824c10891": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initial frame clips the bottoms of the second-line Chinese characters, but the swipe scrolls the text upward by 20 pixels and fully reveals them. The first line was fully visible initially, confirming normal scrollab",
+        "latency_ms": 4463,
+        "total_tokens": 4569
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the second line '的房屋日照情况' is cut at the bottom because the 110px text sits inside an 87px scrollable container (scrollable=true). After the swipe, the content shifted up by about 20px (origBounds 2001→1981), an",
+        "latency_ms": 11276,
+        "total_tokens": 6002
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the second line '的房屋日照情况' is clipped at the bottom of the scrollable box; after the swipe probe the content scrolls up (origBounds top shifts 2001→1981) and that line is rendered in full, showing the clipping i",
+        "latency_ms": 4180,
+        "total_tokens": 4915
+      }
+    },
+    "72852b639dfdf24aa43c": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The initial frame clips the second character of “工具 ▾” and hides the dropdown arrow. After the 11-pixel horizontal shift, the second character remains partially clipped and the arrow is still hidden.",
+        "latency_ms": 4513,
+        "total_tokens": 3620
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "The \"工具 ▾\" item's origBounds extend past the scroll container's right edge (initial [1093→1289] clipped at 1197; post [1082→1278] clipped at 1197), so the dropdown caret and part of the glyphs are cut off. After the swip",
+        "latency_ms": 7562,
+        "total_tokens": 5336
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Initially the '工具 ▾' label is clipped at the scroll container's right edge (x=1197), cutting the second glyph and the dropdown caret; after the swipe the row shifted only ~11px and the caret/right portion remain cut (ori",
+        "latency_ms": 11348,
+        "total_tokens": 4683
+      }
+    },
+    "51adfb8bc57285c30ef6": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The final character 乐 in 本地音乐 is visibly clipped at the right edge in both frames. The interaction shifts the text slightly right but does not reveal the missing strokes.",
+        "latency_ms": 4655,
+        "total_tokens": 4283
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In both the initial and post-interaction frames, the last glyph '乐' of '本地音乐' is cut off at the right edge of the 185px-wide scroll container. The text's original width (~216px) exceeds the container, and the marquee off",
+        "latency_ms": 7768,
+        "total_tokens": 5772
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Both initial and post-interaction close-ups show the final glyph \"乐\" of \"本地音乐\" cut off at the right edge of the 185px-wide scroll box; the post-interaction origBounds still extend to x=297 beyond the clip at x=266, and t",
+        "latency_ms": 4653,
+        "total_tokens": 4920
+      }
+    },
+    "fe2a333de0e41ace7496": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The final character 乐 in 本地音乐 is visibly clipped at the right edge in both frames. The interaction shifts the text by only 4 pixels and does not reveal the complete character.",
+        "latency_ms": 4712,
+        "total_tokens": 4286
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "The text \"本地音乐\" needs about 216px but sits in a 185px-wide scrollable container, so the right side of the final glyph 乐 is cut off in the initial frame. The post-interaction frame only shifted the content ~4px to reveal ",
+        "latency_ms": 8795,
+        "total_tokens": 6198
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The label '本地音乐' exceeds its 185px-wide container (text origBounds right edge 293/297 vs container 266), so the final glyph '乐' is visibly cut at the red box's right edge in the initial crop. After the swipe/wait probe t",
+        "latency_ms": 5947,
+        "total_tokens": 5026
+      }
+    },
+    "245208e3dc8143fe8c20": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The chevron’s lower stroke is clipped at the scroll viewport boundary in both frames. Its visible height remains 38 of 68 pixels after interaction, so the full icon is never revealed.",
+        "latency_ms": 4598,
+        "total_tokens": 4017
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In the initial frame, the chevron icon (SymbolGlyph) is cut at y=1850 by the Scroll container's bottom edge, leaving only its upper half visible (origBounds extend to 1880). The post-interaction frame and layout tree are",
+        "latency_ms": 5510,
+        "total_tokens": 5266
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The chevron SymbolGlyph is cut at the scroll viewport bottom (visible bounds height 38 vs origBounds 68), showing only the upper diagonal stroke of the '>' icon; the post-interaction frame and layout tree are pixel- and ",
+        "latency_ms": 5871,
+        "total_tokens": 4732
+      }
+    },
+    "ee29b039bd5be4d664f6": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initially clipped final character 本 is fully visible after horizontal scrolling shifts the text 42 pixels left. The two frames together reveal all characters, confirming normal scrollable content rather than permanen",
+        "latency_ms": 4744,
+        "total_tokens": 4169
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "In the initial frame the last glyph '本' is cut at the right edge of the 196px Scroll viewport, but after the probe the content row shifted (origBounds moved from [75..319] to [33..277]) and '本' is now fully visible. The ",
+        "latency_ms": 8798,
+        "total_tokens": 5755
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The title '记账本' sits in a scrollable Scroll/marquee whose content origBounds shifted from [75,319] to [33,277]; the post-interaction frame fully reveals the previously clipped '本' glyph (now the leading '记' is scrolled o",
+        "latency_ms": 4005,
+        "total_tokens": 4742
+      }
+    },
+    "a38bb7d29476238fc028": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The download icon is initially clipped at the scroll viewport’s bottom edge, but the post-interaction full screenshot shows the complete arrow and underline next to 导入课表. The post-interaction highlight tracks a different",
+        "latency_ms": 5048,
+        "total_tokens": 3780
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "In the initial frame the download icon was cut off only because the scroll viewport ended at y=1726 (visible 88x54 vs. original 88x88), and after the swipe probe the tracked element renders at full 88x88 size with its bo",
+        "latency_ms": 7079,
+        "total_tokens": 5379
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The initial download icon was cut at the bottom edge of the scrollable viewport (bounds 1726 vs origBounds 1760, hiding the tray line); after the swipe probe the same row scrolls fully into view with the complete icon vi",
+        "latency_ms": 12152,
+        "total_tokens": 4869
+      }
+    },
+    "6694b96ef651214f5cb1": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The initial frame clips the final character 单 at the right edge. After interaction, the text shifts right within the unchanged bounds, clipping 办 and hiding 清单 entirely rather than revealing the previously clipped charac",
+        "latency_ms": 5059,
+        "total_tokens": 3478
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In the initial frame the last glyph '单' of '欢迎使用待办清单' is cut off at the right edge of the box. In the post-interaction frame the text has shifted right and is cut even earlier at '办', so the clipped glyphs are never reve",
+        "latency_ms": 8513,
+        "total_tokens": 4573
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Initially the trailing glyph '单' of '欢迎使用待办清单' is cut at the right edge of the fixed, non-scrollable Text box; after the probe the text merely shifted (leading whitespace appears) and the tail is still clipped (now '办' i",
+        "latency_ms": 12287,
+        "total_tokens": 4206
+      }
+    },
+    "526246589d14506ae548": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initial frame shows only part of the \"Network: off\" button at the right screen edge. After horizontal scrolling, the entire button and all text glyphs are fully visible, confirming normal scrollable behavior.",
+        "latency_ms": 4249,
+        "total_tokens": 3321
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the 'Network: off' button was cut at the screen edge, showing only 'Net', because it sat in a horizontally scrollable row. After the swipe, the row scrolled and the button is fully visible (bounds [834,247][119",
+        "latency_ms": 4919,
+        "total_tokens": 4291
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the 'Network: off' button is clipped at the screen edge showing only 'Net', but after the horizontal swipe the scrollable row shifted (origBounds offset -259) and the post-interaction crop shows the full 'Netwo",
+        "latency_ms": 3211,
+        "total_tokens": 3622
+      }
+    },
+    "07497957369cecbf0a84": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The right half of the second character “页” in “首页” is visibly clipped in both frames. The text extends to x=211 but remains constrained to x=169, and the interaction did not reveal the missing strokes.",
+        "latency_ms": 3765,
+        "total_tokens": 3835
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In the initial frame the second glyph '页' of '首页' is visibly cut off at the right edge, because the Text's origBounds (48–211) exceed the visible Scroll bounds (54–169). The post-interaction frame shows the identical cli",
+        "latency_ms": 4314,
+        "total_tokens": 4997
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The title text '首页' has original bounds [48,191][211,286] but is clipped to the Scroll container width ending at x=169, so the second glyph '页' is visibly cut off at the right edge in the initial crop. The post-interacti",
+        "latency_ms": 4586,
+        "total_tokens": 4328
+      }
+    },
+    "780f885904d00e5fafaa": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The final character 本 in 记账本 is visibly cut off at the right edge in both frames. The post-interaction geometry and pixels remain unchanged, with the missing strokes never revealed.",
+        "latency_ms": 4015,
+        "total_tokens": 4167
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In both the initial and post-interaction frames the title text is cut off at the red box's right edge: only \"记账\" plus a partial third character is visible, and the text bounds (277 wide vs. original width 319) never shif",
+        "latency_ms": 5505,
+        "total_tokens": 5740
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "In both initial and post-interaction crops the title '记账本' is cut at the right edge, with the final glyph '本' only partially rendered; the Text origBounds [75,171][319,282] exceed the visible Scroll/Row bounds [81,171][2",
+        "latency_ms": 4469,
+        "total_tokens": 4769
+      }
+    },
+    "6188a1e190f702637c1c": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The icon’s bottom edge was initially clipped by the scroll viewport, but the swipe revealed the complete icon, including its rounded bottom outline. Post-interaction bounds match the original bounds.",
+        "latency_ms": 4317,
+        "total_tokens": 3169
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the icon is clipped at the scroll viewport's bottom edge (bounds 1960-2018 vs. original 1960-2041), so the tray's bottom stroke is cut and it shows only '|↓|'. After the swipe, the row scrolls up (bounds 1843-1",
+        "latency_ms": 5906,
+        "total_tokens": 4189
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the download/import SymbolGlyph is cut at the scroll container's bottom edge (bounds height 58 vs origBounds 81), hiding the icon's lower tray. After the swipe probe the row scrolls fully into view (bounds equa",
+        "latency_ms": 4577,
+        "total_tokens": 3444
+      }
+    },
+    "8625ca976c472d7a4a96": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "Initially, the right side of 页 is clipped, but the post-interaction frame reveals it fully as the text shifts left by 42 pixels. Both characters are fully visible across the two frames, confirming normal horizontal scrol",
+        "latency_ms": 4497,
+        "total_tokens": 3834
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "In the initial frame the right half of '页' is cut at the edge of the scrollable container (text origBounds 48–211 inside a 54–169 viewport). After the swipe the content scrolled to origBounds 6–169, and the post-interact",
+        "latency_ms": 7681,
+        "total_tokens": 5192
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The target is a horizontally scrollable marquee (Scroll node, text origBounds wider than the 115px box): initially '首' plus a clipped right portion of '页' is shown, and after the probe the content shifted left (origBound",
+        "latency_ms": 5219,
+        "total_tokens": 4326
+      }
+    },
+    "0e2cdbd31a92ebfae7f1": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The bottom of the 'Thanks' heading is initially clipped by the scrollable viewport, but the post-interaction frame reveals all glyphs in full. The target's visible height increases from 97 to its full 117 pixels, confirm",
+        "latency_ms": 4715,
+        "total_tokens": 4318
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the \"Thanks\" heading sat against the bottom edge of the scroll viewport (node height 97px vs. 117px unclipped origBounds), so its lower pixels were cut off; after the swipe probe the same node moved to y=1276–1",
+        "latency_ms": 9675,
+        "total_tokens": 5933
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the 'Thanks' heading glyphs were cut off at the bottom scroll viewport edge (bounds 2608 vs origBounds 2628), but after the swipe probe the full 'Thanks' text is visible with bounds equal to origBounds [54,1276",
+        "latency_ms": 3569,
+        "total_tokens": 4477
+      }
+    },
+    "3193cd832527829e739e": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The final character 表 in 安理课表 is visibly cut off at the right edge in both frames. The post-interaction layout and pixels remain unchanged, with the text extending 44 pixels beyond the visible bounds.",
+        "latency_ms": 4613,
+        "total_tokens": 4274
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In the initial frame, the last glyph '表' of '安理课表' is cut off at the right edge of its scroll container (text origBounds extend to x=620 but are clipped at x=576). The post-interaction frame is identical, so the probe ne",
+        "latency_ms": 10697,
+        "total_tokens": 5580
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Both the initial and post-interaction crops show the title's final glyph '表' sliced off at the right edge of the 300px-wide box (text origBounds extend to x=620 vs clipped 576), and the post-probe frame is pixel-identica",
+        "latency_ms": 4902,
+        "total_tokens": 4871
+      }
+    },
+    "ad01792eeca2647ef8a2": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The final character 号 is initially clipped at the right edge, but the text scrolls left during the interaction and reveals it fully, confirming normal marquee behavior.",
+        "latency_ms": 4026,
+        "total_tokens": 2992
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "In the initial frame the last glyph '号' is cut at the right edge of the box. In the post-interaction frame the text has scrolled left and '号' is fully visible, so this is an auto-scrolling marquee rather than permanent c",
+        "latency_ms": 5301,
+        "total_tokens": 3859
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The title is an auto-scrolling marquee: initially the right edge clips the last glyph '号', but after the wait probe the text shifts left and '号' is fully revealed (with '注' now scrolled off the left), confirming normal m",
+        "latency_ms": 5201,
+        "total_tokens": 3054
+      }
+    },
+    "cc867bf559694e1e1142": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initial frame clips the rightmost character 号, but the post-interaction frame reveals it fully after a 55-pixel horizontal scroll. The first character moves partially out of view, confirming normal scrollable content",
+        "latency_ms": 4450,
+        "total_tokens": 3687
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the last glyph '号' is cut at the right edge of the scrollable container (origBounds 388–821 vs. visible 396–766). After the swipe, the content shifts (origBounds 333–766) and '号' is fully revealed, which indica",
+        "latency_ms": 6554,
+        "total_tokens": 4902
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The title is an auto-scrolling marquee inside a Scroll container: initially the right edge of '号' was cut, but after the probe the text shifted left (origBounds moved from [388,821] to [333,766]) and '账号' is now fully re",
+        "latency_ms": 4633,
+        "total_tokens": 3996
+      }
+    },
+    "abbdefb2c35111628eb3": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The final character “式” in “其他登录方式” is visibly cut off at the right edge in both frames. The post-interaction geometry remains unchanged, and the missing portion is not revealed.",
+        "latency_ms": 4679,
+        "total_tokens": 3735
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In both the initial and post-interaction frames, the last glyph '式' of '其他登录方式' is cut off at the right edge. The layout tree agrees: the text's origBounds extend to x=770, but the box is clipped at x=743. The swipe/wait",
+        "latency_ms": 5646,
+        "total_tokens": 4831
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Both initial and post-interaction crops show the label '其他登录方式' with the final glyph '式' cut off at the right edge of the 450–743 box (text origBounds extend to 770), and the post-probe frame is pixel-identical with unch",
+        "latency_ms": 5012,
+        "total_tokens": 4195
+      }
+    },
+    "de79ef3942558f10e929": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The final character ‘置’ in ‘同步设置’ is visibly cut off at the right edge in both frames. The interaction did not reveal the missing strokes, and the visible bounds remain 31 pixels short of the original right boundary.",
+        "latency_ms": 4284,
+        "total_tokens": 3444
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In the initial frame, the last glyph '置' of '同步设置' is visibly cut off at the right edge of the 208px-wide scroll viewport, while the Text's origBounds extend to 571 px. The post-interaction frame is pixel-identical with ",
+        "latency_ms": 5545,
+        "total_tokens": 4492
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "In both the initial and post-interaction close-ups the final glyph '置' of '同步设置' is cut off at the right edge of the box (text origBounds extend to x=571 while the Scroll container clips at x=540), and the post-interacti",
+        "latency_ms": 5190,
+        "total_tokens": 3919
+      }
+    },
+    "03378a65cbb4fb93cb19": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The final character 语 is visibly clipped at the right edge initially. After interaction, the text shifts left, but the final character remains partially clipped and the first character is also cut off.",
+        "latency_ms": 4405,
+        "total_tokens": 3581
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "In the initial crop the final character \"语\" of \"妙语成语\" is partially cut off at the red box edge, but after the scripted probe the post-interaction crop shows all four characters fully rendered inside the same box bounds (",
+        "latency_ms": 6310,
+        "total_tokens": 4755
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The title is a horizontally auto-scrolling marquee: the initial frame clips the right glyph (语) while the post-interaction frame shifts the text left, fully revealing that right glyph (with the left edge now scrolled out",
+        "latency_ms": 9065,
+        "total_tokens": 4227
+      }
+    },
+    "d4739a98de17c36637ce": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The initial frame clips the label at ‘哈希(H’, and the swipe reveals only ‘哈希(Has’. The final ‘h)’ remains hidden because the text extends 50 pixels beyond the scroll viewport even at its endpoint.",
+        "latency_ms": 3820,
+        "total_tokens": 3984
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "Initially the chip shows only '哈希(H'. After the swipe it shows '哈希(Has', and the Row's right edge (origBounds right = 1184) now matches the scroll viewport, so the scroll has reached its end. The button (to 1274) and tex",
+        "latency_ms": 7816,
+        "total_tokens": 5485
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Initially the label '哈希(Hash)' is cut at '哈希(H'; after the swipe probe the scroll reached its end (row right edge aligned to container at 1184) yet the text still shows only '哈希(Has' with the trailing 'h)' permanently cl",
+        "latency_ms": 8165,
+        "total_tokens": 4833
+      }
+    },
+    "769a1534bad39d8cb8b2": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The text shifts horizontally within the unchanged target bounds, revealing the previously clipped characters “日期和周期支出” in the post-interaction frame. This indicates a scrolling marquee rather than permanent truncation.",
+        "latency_ms": 4175,
+        "total_tokens": 3850
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "In the initial frame the text ends at '扣款', but the post-interaction frame shows it scrolled to '这里会显示扣款日期和周期支出'. Text moving within the same fixed bounds indicates an auto-scrolling marquee that reveals the hidden remai",
+        "latency_ms": 7598,
+        "total_tokens": 5077
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The initial frame shows the leading portion '添加订阅后，这里会显示扣款' cut at the right edge, while the post-interaction frame has auto-scrolled the same fixed-width text box to reveal the previously hidden tail '日期和周期支出', confirmi",
+        "latency_ms": 4941,
+        "total_tokens": 4135
+      }
+    },
+    "43a1fccf77e3bc3e9a43": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The bottom portions of the “Thanks” glyphs are visibly cut off in both frames. The post-interaction bounds remain unchanged at y=2608 instead of the original y=2628, and the missing glyph portions are not revealed.",
+        "latency_ms": 4456,
+        "total_tokens": 4211
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In the initial frame, the bottom of the 'Thanks' heading glyphs is cut off at the scroll viewport edge (y=2608, while the text extends to 2628). The post-interaction frame is pixel-identical with the same bounds, so the ",
+        "latency_ms": 8903,
+        "total_tokens": 5672
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The 'Thanks' heading's lower glyph portions are cut off at the bottom edge of the target box in the initial crop, and the post-interaction screenshot/crop are identical (same bounds [54,2511][1170,2608] vs origBounds end",
+        "latency_ms": 7332,
+        "total_tokens": 4631
+      }
+    },
+    "aebf69139af969337281": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The final character “表” is partially clipped in the initial frame but fully revealed after horizontal scrolling. The text shifts 44 pixels left within the scrollable viewport, confirming normal scrollable content rather ",
+        "latency_ms": 4924,
+        "total_tokens": 4276
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the last glyph '表' is cut at the right edge of the 300px scrollable container, which holds a 351px-wide text. After the probe, the content scrolled (origBounds shifted from 269 to 225) and '表' is fully revealed",
+        "latency_ms": 6927,
+        "total_tokens": 5706
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The title is an auto-scrolling marquee inside a scrollable container (origBounds width 351 > 300 box); initially the trailing glyph '表' is cut, but the post-interaction frame shifts the text left (origBounds x from 269 t",
+        "latency_ms": 4689,
+        "total_tokens": 4902
+      }
+    },
+    "091f74e37684225c0cd1": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The initial frame cuts off the second line. After scrolling, the second line is fully revealed, but the third line remains visibly clipped at the bottom, with 37 pixels of the text element still outside the viewport.",
+        "latency_ms": 3976,
+        "total_tokens": 4153
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "The target text sits inside a Scroll container (scrollable: true) whose content extends well below the viewport, and after the swipe probe the target shifted up ~75px (visible height grew from 110px to 185px), fully reve",
+        "latency_ms": 14080,
+        "total_tokens": 6543
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The target text sits at the bottom edge of a scrollable container; the initially half-cut second line becomes fully visible after the swipe probe, and the remaining partial line is just the next row at the scroll viewpor",
+        "latency_ms": 15356,
+        "total_tokens": 4956
+      }
+    },
+    "8f34b4cbe35409f13095": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The final character “置” in “同步设置” is visibly clipped at the right edge, leaving only a narrow fragment. The post-interaction frame shows identical clipping and unchanged bounds, with no additional content revealed.",
+        "latency_ms": 4318,
+        "total_tokens": 2854
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "The title text '同步设置' is cut off at the right edge of its box in the initial frame, with only a sliver of the fourth glyph '置' showing. The post-interaction frame is identical, with the same bounds and the same clipped g",
+        "latency_ms": 4629,
+        "total_tokens": 3675
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The title's full text is '同步设置' but both initial and post-interaction crops show only '同步设' plus a clipped sliver of the fourth glyph '置' at the right edge of the fixed [332,190][526,261] box; the non-scrollable header i",
+        "latency_ms": 5643,
+        "total_tokens": 3140
+      }
+    },
+    "fcff162a82d228099031": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The bottom halves of the final line’s Chinese glyphs are visibly clipped in both frames. The post-interaction layout remains unchanged, and the text extends 35 pixels beyond the scroll container, leaving the final line i",
+        "latency_ms": 5283,
+        "total_tokens": 7133
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In both the initial and post-interaction frames, the last line '助，请您点赞支持！谢谢您！' is cut off at the bottom of the Scroll viewport, and the swipe did not reveal it. The Text's origBounds extend to y=1927, past both its paren",
+        "latency_ms": 10190,
+        "total_tokens": 8920
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The bottom line of the letter ('助，请您点赞支持！谢谢您！') is visibly half-clipped at the red box's lower edge in the initial frame, and the post-interaction frame is pixel-identical with the same glyphs still cut off (scroll bound",
+        "latency_ms": 7884,
+        "total_tokens": 6967
+      }
+    },
+    "ff40529fe3018dca9c3d": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The chevron was initially partially clipped by the scroll viewport, but the swipe revealed the complete icon. Its post-interaction bounds match its original 68×68 dimensions, confirming normal scrollable content.",
+        "latency_ms": 4163,
+        "total_tokens": 4032
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the chevron icon is cut off at the Scroll viewport's bottom edge (y=1850, origBounds extending to 1880), but after the swipe the icon moves to [1048,1549][1116,1617] with bounds matching origBounds and the full",
+        "latency_ms": 4448,
+        "total_tokens": 5277
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the chevron SymbolGlyph was clipped at the scroll viewport's bottom edge (bounds height 38 vs origBounds 68), showing only its upper half; after the swipe probe the same row moved up and the full chevron glyph ",
+        "latency_ms": 4203,
+        "total_tokens": 4609
+      }
+    },
+    "b30d984491c4c01ee26c": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "Initially, the second character 悦 is mostly clipped. After the text shifts left, its rightmost strokes remain cut off, so the interaction does not reveal the complete glyph.",
+        "latency_ms": 4664,
+        "total_tokens": 2852
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "In the initial frame the target box showed only \"音\" plus a sliver of a second glyph, but the post-interaction close-up reveals the complete label \"音悦\" within the same red box, indicating auto-scrolling/marquee text rathe",
+        "latency_ms": 6360,
+        "total_tokens": 3687
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The title is an auto-scrolling marquee: initially '音' is full and '悦' is cut at the right edge, but the post-interaction frame shifts the text left so '悦' is now fully revealed, showing the complete '音悦' string across fr",
+        "latency_ms": 4931,
+        "total_tokens": 3051
+      }
+    },
+    "4f0c91d9f3b8bfe8bd48": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initially clipped bottom line is fully visible after scrolling, including the final characters “谢谢您！”. The shifted text and scrollable parent confirm normal viewport clipping rather than permanent truncation.",
+        "latency_ms": 5346,
+        "total_tokens": 6946
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the last line '助，请您点赞支持！谢谢您！' was cut at the bottom edge of the scrollable dialog content. After the scroll probe, the content moved up and that line is fully visible, followed by the signature row. The initial",
+        "latency_ms": 7891,
+        "total_tokens": 8460
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The initially cut-off bottom line (\"助，请您点赞支持！谢谢您！\") becomes fully visible after the swipe probe, with the scroll container's origBounds shifting upward, confirming normal scrollable content rather than permanent clipping",
+        "latency_ms": 4719,
+        "total_tokens": 6623
+      }
+    },
+    "949097326183c4668062": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The second character 悦 in 音悦 is severely clipped at the right edge in the initial frame. After interaction, even less of 悦 is visible, and the unchanged target bounds never reveal the complete character.",
+        "latency_ms": 5339,
+        "total_tokens": 2836
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In the initial close-up the two-character title \"音悦\" is cut off mid-glyph at the right edge of the 101px-wide Text bounds, showing only a fragment of 悦. After the probe the same region still shows only a thin clipped sli",
+        "latency_ms": 7407,
+        "total_tokens": 3863
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The target Text node holds \"音悦\" but both initial and post-interaction crops show only \"音\" plus a clipped sliver of the second glyph at the right edge; the bounds ([81,185][182,280]) are identical before and after the pro",
+        "latency_ms": 4705,
+        "total_tokens": 3021
+      }
+    },
+    "6753c6f9625cdd2c1157": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The text shifts 16 pixels left after interaction, fully revealing the rightmost character 计. The first character 心 was fully visible initially, confirming normal horizontal scrolling rather than permanent clipping.",
+        "latency_ms": 2970,
+        "total_tokens": 4405
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The title '心情统计' sits in a horizontally scrollable marquee (origBounds 325px wide vs 307px viewport); after the probe the content shifted left (origBounds right edge now exactly matches the container at 757), and both cl",
+        "latency_ms": 7184,
+        "total_tokens": 5216
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "The label \"心情统计\" has an intrinsic width of ~325px inside a 307px-wide horizontally scrollable box, so the initial frame clips the right edge of the final glyph. After the swipe the text shifts ~18px, which reveals that r",
+        "latency_ms": 35530,
+        "total_tokens": 10287
+      }
+    },
+    "d90c3f2f077c7e77ba68": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The initial frame clips the second line of text. After scrolling 85 pixels, the second line becomes fully visible, but the final line remains cut off at the bottom, with 40 pixels of the target still outside the viewport",
+        "latency_ms": 4744,
+        "total_tokens": 4969
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "Initially the third line of the paragraph is cut off at the screen bottom. After the swipe, the scroll content reaches its end (the Column's origBounds bottom now sits at the viewport edge, 2776), yet the Text's origBoun",
+        "latency_ms": 7592,
+        "total_tokens": 6553
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Initially the paragraph's lower lines are cut at the viewport bottom; after the swipe probe the scroll reached its maximum (offset 85px, column origBounds bottom = 2776) yet the text's origBounds bottom (2816) still exce",
+        "latency_ms": 14298,
+        "total_tokens": 6082
+      }
+    },
+    "886fe1fd83e4ee1bfbad": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "Initially, 音 is fully visible but 悦 is mostly clipped. After the text shifts left within the unchanged bounds, the rightmost strokes of 悦 remain cut off, so the previously clipped glyph is not fully revealed.",
+        "latency_ms": 7898,
+        "total_tokens": 2935
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "In the initial frame the second glyph of \"音悦\" is cut off at the red box edge, but the post-interaction frame shows the text shifted so the full glyph \"悦\" is revealed, indicating normal auto-scrolling marquee behavior rat",
+        "latency_ms": 6323,
+        "total_tokens": 4039
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The initial crop shows '音' plus a partially cut '悦', but the post-interaction crop shows the text scrolled left (marquee) with '悦' now fully visible, so the glyphs are revealed by auto-scrolling rather than permanently c",
+        "latency_ms": 5512,
+        "total_tokens": 3124
+      }
+    },
+    "c7c6868ea72006f806b3": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "Initially, only the beginning of “Network: off” is visible. After the swipe, the trailing “ff” remains clipped at the right screen edge, with 72 pixels of the button still outside the viewport.",
+        "latency_ms": 4375,
+        "total_tokens": 3294
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "In the initial frame only 'Netw' is visible. After the swipe, the scroll row has reached its end (row origBounds end at 1224), yet the button still extends to 1296, so the label shows only 'Network: of' with the final 'f",
+        "latency_ms": 6618,
+        "total_tokens": 4436
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Initially the button shows only 'Netw' clipped at the screen edge; after the swipe the row scrolled to its maximum extent (Row origBounds right edge = 1224) yet the button still overflows (origBounds right 1296 > 1224) a",
+        "latency_ms": 7134,
+        "total_tokens": 3864
+      }
+    },
+    "9267a9cfceb822f53e9d": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The final character “器” is visibly clipped on the right in both frames. The interaction shifts the text only 4 pixels left, leaving the character partially hidden.",
+        "latency_ms": 4003,
+        "total_tokens": 5408
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "The Text '科学计算器' needs about 237px (origBounds 480-717) but its Scroll/Row container is clipped at 209px (480-689), so the final glyph '器' is cut off in the initial crop. After the probe the content shifted only 4px (476",
+        "latency_ms": 5775,
+        "total_tokens": 7250
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The tab label '科学计算器' is clipped at the right edge in the initial frame (text origBounds end 717 vs visible 689), cutting the final glyph '器'. After the swipe/wait probe the Scroll only shifted 4px (origBounds [476,713] ",
+        "latency_ms": 4544,
+        "total_tokens": 6395
+      }
+    },
+    "25f5cb52fa6d7db65461": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initial frame clips the bottoms of the text glyphs at the scroll viewport boundary. After scrolling, the entire text is visible, with its full 67-pixel height restored.",
+        "latency_ms": 3848,
+        "total_tokens": 4054
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the label's box was clipped at the scroll viewport bottom (height 48 vs. intrinsic 67), cutting the glyph bottoms, but after the swipe the same element sits fully inside the viewport at its full intrinsic bound",
+        "latency_ms": 6146,
+        "total_tokens": 5510
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the text '阶段切换时轻震一下' was cut at the bottom by the scroll container edge (bounds height 48 vs origBounds 67, clipped at y=1975). After the swipe probe the row scrolled into view with bounds equal to origBounds (",
+        "latency_ms": 4342,
+        "total_tokens": 4553
+      }
+    },
+    "9882a4497f2b976fb995": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "Initially, only the beginning of 'r/opensource' is visible. After the swipe, the final 'e' remains partially clipped at the right screen edge, so the full label is never revealed.",
+        "latency_ms": 4297,
+        "total_tokens": 3336
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the chip label was cut at the screen edge showing only 'r/op', but after the horizontal swipe the full 'r/opensource' text is visible within the same scrollable chip row, so the clipping is just normal horizont",
+        "latency_ms": 6958,
+        "total_tokens": 4622
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Initially the chip shows only 'r/op' cut at the right edge; after the swipe the row is scrolled to its end (Row origBounds right = 1224 = viewport) yet the button still extends to 1290 and the label remains cut as 'r/ope",
+        "latency_ms": 9432,
+        "total_tokens": 4030
+      }
+    },
+    "55954d6a1430e354d3b0": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The swipe reveals the initially clipped first line, but the final line remains visibly cut off at the bottom of the scrollable viewport. The post-interaction text extends 31 pixels beyond the viewport even at the scroll ",
+        "latency_ms": 4209,
+        "total_tokens": 5159
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "The swipe scrolled the paragraph up so most lines appeared, but the final line 'hosting the server for the Reader view.' is still cut off at the viewport bottom: the post-interaction text bounds end at y=2713 while the c",
+        "latency_ms": 14538,
+        "total_tokens": 7732
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The initial frame only shows the top sliver of the 'Thanks to Sheila...' paragraph because it sits at the bottom edge of a scrollable viewport; after the swipe probe the same text is revealed in full readable lines, conf",
+        "latency_ms": 4848,
+        "total_tokens": 5288
+      }
+    },
+    "5a810262b849ca6d4dad": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "Initially, only part of the first character of 古建筑 is visible. After the swipe, the final character 筑 remains visibly clipped at the right edge, even though the scroll has reached its end.",
+        "latency_ms": 5035,
+        "total_tokens": 4236
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "Initially only a sliver of the label was visible at the scroll container's right edge; the swipe shifted the chip row left (text node 1104→1015) but the label's bounds are still clipped at x=1170 versus origBounds right ",
+        "latency_ms": 14514,
+        "total_tokens": 6921
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Initially only part of \"古\" is visible at the right edge; after the swipe the row scrolled to its maximum extent (content right edge 1170 equals the Scroll container's right edge, offset 110 = full scrollable range), yet ",
+        "latency_ms": 9233,
+        "total_tokens": 5197
+      }
+    },
+    "e32af81b35ce1b169468": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initial frame clips the bottom strokes of 单手优化 at the scroll viewport boundary. After scrolling, all four characters are fully visible, and the target bounds match its original height of 87 pixels.",
+        "latency_ms": 4216,
+        "total_tokens": 5187
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the row was only partially inside the scroll viewport (text box 68px tall out of an 87px intrinsic height, clipped at y=2536 by the bottom edge), but after the swipe the same element sits fully inside the viewp",
+        "latency_ms": 8376,
+        "total_tokens": 6992
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the '单手优化' row was cut at the bottom by the scroll viewport edge (bounds height 68 vs origBounds 87), but after the scripted swipe the row scrolled up and its full bounds [200,1840][1134,1927] match origBounds,",
+        "latency_ms": 4046,
+        "total_tokens": 5806
+      }
+    },
+    "f31f9c33b804a2d8f05c": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The initial frame clips the bottom strokes of “快速打印,” while the post-interaction frame clips the top strokes after the text shifts upward. The 42-pixel viewport never displays the complete glyphs.",
+        "latency_ms": 4126,
+        "total_tokens": 5424
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "The 42px-tall scroll viewport (y 901–943) is shorter than the text's 67px box, so glyphs are cut in the initial frame and after the swipe the content only shifted up (origBounds y 876–943), now clipping the top of the ch",
+        "latency_ms": 15132,
+        "total_tokens": 8503
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "The '快速打印' text's original height (67px) exceeds the 42px Scroll viewport, so glyphs are vertically clipped: the initial frame cuts the bottom of the characters and the post-interaction frame (origBounds shifted up) cuts",
+        "latency_ms": 5016,
+        "total_tokens": 6171
+      }
+    },
+    "1135b3fa85aae7ab4d08": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initial frame clips the bottom of the final line “即可。”, but the swipe reveals all glyphs and punctuation in full. The post-interaction bounds match the original text bounds, confirming normal scrollable content.",
+        "latency_ms": 4228,
+        "total_tokens": 5357
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "In the initial frame the last line '即可。' is cut off at the bottom edge of the scroll viewport (bounds 2467 vs origBounds 2483). After the swipe, the element scrolled up and its full height (2007–2251) is visible, so the ",
+        "latency_ms": 6602,
+        "total_tokens": 6779
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the last line \"即可。\" was cut off at the scroll viewport bottom (bounds height 228 vs origBounds 244), but after the swipe probe the full paragraph including the complete final line and period is visible, with bo",
+        "latency_ms": 4733,
+        "total_tokens": 5731
+      }
+    },
+    "36e180e189e79c1bf0ad": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initial frame shows the lower portions of the text clipped by the scroll viewport. After swiping, the complete sentence and punctuation are fully visible, with the target restored to its original 74-pixel height.",
+        "latency_ms": 4198,
+        "total_tokens": 4011
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the text was cut off at the bottom edge of the scroll viewport (bounds 2087-2131 vs. origBounds to 2161). After the swipe, the post-interaction frame shows the full line '重心随着上半身转到右脚内侧。' with complete glyphs, s",
+        "latency_ms": 4631,
+        "total_tokens": 5129
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the line's glyphs were cut at the Scroll container's bottom edge (bounds 2131 vs origBounds 2161), but after the swipe the target moved to y=1457-1531 with bounds equal to origBounds and the full text '重心随着上半身转",
+        "latency_ms": 3815,
+        "total_tokens": 4276
+      }
+    },
+    "fa1c356a6ac1e1992ed4": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initial frame clips the right end of 字符串(String) at the horizontal scroll boundary. After the swipe, the complete label is visible and its bounds match its original dimensions, confirming normal scrollable content.",
+        "latency_ms": 4180,
+        "total_tokens": 4093
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the chip text '字符串(Strin' was cut at the edge of the scrollable horizontal tab row (origBounds extended to 1056 past the 993 viewport). After the swipe, the row scrolled and the full '字符串(String)' label is visi",
+        "latency_ms": 4775,
+        "total_tokens": 5365
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the label '字符串(String)' was cut at the right edge of the horizontally scrollable chip row (origBounds extended to 1056 vs clipped 993), but after the swipe probe the row scrolled and the full text '字符串(String)'",
+        "latency_ms": 4087,
+        "total_tokens": 4544
+      }
+    },
+    "6f6ea58bbe19a2c59498": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "Initially, only part of the first character of “查询 ▾” is visible. After the swipe, the first character is fully revealed, but the second remains clipped and the dropdown arrow is still hidden beyond the right edge.",
+        "latency_ms": 4328,
+        "total_tokens": 3634
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "Initially only a sliver of \"查\" fit in the 60px-wide clipped box; after the swipe the tracked element widened to 109px and shows \"查询\", but its original bounds still extend ~87px further, so the trailing \"▾\" dropdown indic",
+        "latency_ms": 20922,
+        "total_tokens": 7017
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Initially only a sliver of the '查询 ▾' label is visible (clipped bounds right=1197 vs origBounds right=1333); after the swipe probe the row shifts only ~49px and the label is still cut (origBounds right=1284 > container 1",
+        "latency_ms": 10049,
+        "total_tokens": 4624
+      }
+    },
+    "ff469db9f13fbcacf722": {
+      "gpt63_astra": {
+        "verdict": "not_truncated",
+        "reason": "The initial frame clips the bottom of the 学习助手 glyphs at the scroll viewport boundary. After swiping, all four characters are fully visible and the target bounds match its original 81-pixel height, confirming normal scro",
+        "latency_ms": 4420,
+        "total_tokens": 3847
+      },
+      "opus55": {
+        "verdict": "not_truncated",
+        "reason": "Initially the '学习助手' chip was cut off at the bottom by the scroll viewport edge (bounds 2400-2452 vs. origBounds to 2481), but after the swipe the content scrolled up 52px and the full chip and glyphs are visible (bounds",
+        "latency_ms": 5826,
+        "total_tokens": 4964
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "Initially the '学习助手' text was bottom-clipped by the Scroll container edge (visible height 52 vs orig 81), but after the swipe probe the row scrolled up and the post-interaction frame shows the full glyphs with bounds equ",
+        "latency_ms": 4021,
+        "total_tokens": 4258
+      }
+    },
+    "7fa6ec0f334ff355f781": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The swipe reveals the initially clipped second line, but the final line remains visibly cut off at the bottom of the scrollable area. The post-interaction text extends 32 pixels beyond the viewport even at the scroll lim",
+        "latency_ms": 4762,
+        "total_tokens": 4549
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "After the swipe, the scroll content is at its end (child column bottom 2682 equals the viewport bottom), yet the text's origBounds still extend to 2714. Its last line \"普通网络请求的 IP 和请求时间。\" remains visibly cut off at the bo",
+        "latency_ms": 6733,
+        "total_tokens": 5913
+      },
+      "qwen4max": {
+        "verdict": "truncated",
+        "reason": "Initially the paragraph's lower lines are cut at the viewport bottom; after the swipe the scroll reached its end (child origBounds bottom 2682 equals the Scroll viewport bottom 2682) yet the final line '普通网络请求的 IP 和请求时间。",
+        "latency_ms": 9007,
+        "total_tokens": 5044
+      }
+    },
+    "ae9b665db20988c11cba": {
+      "gpt63_astra": {
+        "verdict": "truncated",
+        "reason": "The swipe reveals the initially clipped line, but the final line remains visibly cut off at the bottom even after reaching the scroll limit. The text extends 35 pixels beyond the scrollable container, leaving the final g",
+        "latency_ms": 4879,
+        "total_tokens": 7089
+      },
+      "opus55": {
+        "verdict": "truncated",
+        "reason": "Scrolling revealed the previously cut \"如今…\" line, but at the scroll limit the final line \"助，请您点赞支持！谢谢您！\" is still clipped at the bottom of the box. The layout confirms why: the Text's origBounds bottom (1927) extends pas",
+        "latency_ms": 9081,
+        "total_tokens": 8917
+      },
+      "qwen4max": {
+        "verdict": "not_truncated",
+        "reason": "The target is a scrollable text container (Scroll scrollable=true, child origBounds height 1520 vs viewport 1013); the initially cut line '如今，我的第一款 APP 已经送到了您手' is fully revealed after the swipe, with the text origin shi",
+        "latency_ms": 6003,
+        "total_tokens": 6812
+      }
+    }
+  }
+}

@@ -1,0 +1,3526 @@
+{
+  "summary": {
+    "S2": {
+      "Acc": 60.0,
+      "F1": 53.85,
+      "P": 100.0,
+      "R": 36.84,
+      "Spec": 100.0,
+      "TP": 7,
+      "FP": 0,
+      "FN": 12,
+      "TN": 11,
+      "err": 0,
+      "inv_rec": "0/7",
+      "scroll_tn": "3/3"
+    },
+    "S2_plus": {
+      "Acc": 50.0,
+      "F1": 59.46,
+      "P": 61.11,
+      "R": 57.89,
+      "Spec": 36.36,
+      "TP": 11,
+      "FP": 7,
+      "FN": 8,
+      "TN": 4,
+      "err": 0,
+      "inv_rec": "0/7",
+      "scroll_tn": "0/3"
+    },
+    "gpt63_astra_s1": {
+      "Acc": 60.0,
+      "F1": 57.14,
+      "P": 88.89,
+      "R": 42.11,
+      "Spec": 90.91,
+      "TP": 8,
+      "FP": 1,
+      "FN": 11,
+      "TN": 10,
+      "err": 0,
+      "inv_rec": "2/7",
+      "scroll_tn": "3/3"
+    },
+    "gpt63_astra_s3_noclip": {
+      "Acc": 80.0,
+      "F1": 83.33,
+      "P": 88.24,
+      "R": 78.95,
+      "Spec": 81.82,
+      "TP": 15,
+      "FP": 2,
+      "FN": 4,
+      "TN": 9,
+      "err": 0,
+      "inv_rec": "4/7",
+      "scroll_tn": "3/3"
+    },
+    "opus55_s1": {
+      "Acc": 60.0,
+      "F1": 53.85,
+      "P": 100.0,
+      "R": 36.84,
+      "Spec": 100.0,
+      "TP": 7,
+      "FP": 0,
+      "FN": 12,
+      "TN": 11,
+      "err": 0,
+      "inv_rec": "3/7",
+      "scroll_tn": "3/3"
+    },
+    "opus55_s3_noclip": {
+      "Acc": 73.33,
+      "F1": 78.95,
+      "P": 78.95,
+      "R": 78.95,
+      "Spec": 63.64,
+      "TP": 15,
+      "FP": 4,
+      "FN": 4,
+      "TN": 7,
+      "err": 0,
+      "inv_rec": "4/7",
+      "scroll_tn": "3/3"
+    },
+    "gemini4_s1": {
+      "Acc": 56.67,
+      "F1": 58.06,
+      "P": 75.0,
+      "R": 47.37,
+      "Spec": 72.73,
+      "TP": 9,
+      "FP": 3,
+      "FN": 10,
+      "TN": 8,
+      "err": 0,
+      "inv_rec": "2/7",
+      "scroll_tn": "2/3"
+    },
+    "gemini4_s3_noclip": {
+      "Acc": 80.0,
+      "F1": 83.33,
+      "P": 88.24,
+      "R": 78.95,
+      "Spec": 81.82,
+      "TP": 15,
+      "FP": 2,
+      "FN": 4,
+      "TN": 9,
+      "err": 0,
+      "inv_rec": "4/7",
+      "scroll_tn": "3/3"
+    },
+    "qwen4max_s1": {
+      "Acc": 60.0,
+      "F1": 53.85,
+      "P": 100.0,
+      "R": 36.84,
+      "Spec": 100.0,
+      "TP": 7,
+      "FP": 0,
+      "FN": 12,
+      "TN": 11,
+      "err": 0,
+      "inv_rec": "2/7",
+      "scroll_tn": "3/3"
+    },
+    "qwen4max_s3_noclip": {
+      "Acc": 80.0,
+      "F1": 83.33,
+      "P": 88.24,
+      "R": 78.95,
+      "Spec": 81.82,
+      "TP": 15,
+      "FP": 2,
+      "FN": 4,
+      "TN": 9,
+      "err": 0,
+      "inv_rec": "4/7",
+      "scroll_tn": "3/3"
+    },
+    "qwen4_35b_s1": {
+      "Acc": 56.67,
+      "F1": 48.0,
+      "P": 100.0,
+      "R": 31.58,
+      "Spec": 100.0,
+      "TP": 6,
+      "FP": 0,
+      "FN": 13,
+      "TN": 11,
+      "err": 0,
+      "inv_rec": "1/7",
+      "scroll_tn": "3/3"
+    },
+    "qwen4_35b_s3_noclip": {
+      "Acc": 76.67,
+      "F1": 77.42,
+      "P": 100.0,
+      "R": 63.16,
+      "Spec": 100.0,
+      "TP": 12,
+      "FP": 0,
+      "FN": 7,
+      "TN": 11,
+      "err": 0,
+      "inv_rec": "3/7",
+      "scroll_tn": "3/3"
+    },
+    "S2_exact": {
+      "Acc": 63.33,
+      "F1": 64.52,
+      "P": 83.33,
+      "R": 52.63,
+      "Spec": 81.82,
+      "TP": 10,
+      "FP": 2,
+      "FN": 9,
+      "TN": 9
+    },
+    "S2_plus_exact": {
+      "Acc": 60.0,
+      "F1": 64.71,
+      "P": 73.33,
+      "R": 57.89,
+      "Spec": 63.64,
+      "TP": 11,
+      "FP": 4,
+      "FN": 8,
+      "TN": 7
+    }
+  },
+  "items": {
+    "W01_D03_CampusFlow": {
+      "wid": "W01_D03_CampusFlow",
+      "app": "CampusFlow",
+      "repo": "https://github.com/lengyu888/CampusFlow",
+      "commit": "4e34ae5b237851bd4985676936efc68a9609ee96",
+      "truth": "truncated",
+      "subcat": "wild_pos_scroll_anc",
+      "type": "Image",
+      "box": [
+        107,
+        407,
+        973,
+        1576
+      ],
+      "oob": true,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "Map labels are visibly cut off along the right edge. The Image extends to x=1221 but is clipped by the non-scrollable Stack at x=973; the ancestor scrolls vertically, so the missing right-side content cannot be recovered",
+          "latency_ms": 2940,
+          "prompt_tokens": 3726,
+          "completion_tokens": 70,
+          "total_tokens": 3796
+        },
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The map title is visibly cut off at the top, and several building labels are clipped along the right edge. There is no indication that the cropped map content can be revealed through normal scrolling.",
+          "latency_ms": 9592,
+          "prompt_tokens": 2638,
+          "completion_tokens": 88,
+          "total_tokens": 2726
+        }
+      },
+      "opus55": {
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Image's origBounds [107,320][1221,2197] far exceed its Stack container [107,407][973,1576], and the Stack is not horizontally scrollable, so the right and bottom parts of the map are permanently clipped. Visually, ma",
+          "latency_ms": 9578,
+          "prompt_tokens": 4512,
+          "completion_tokens": 413,
+          "total_tokens": 4925
+        },
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The campus map graphic overflows its card on the right: labels such as 11教/求新, 9教/力行, 国际 and 科技馆 are sliced mid-glyph at the container edge, and the page only scrolls vertically with no horizontal scroll or zoom affordan",
+          "latency_ms": 26835,
+          "prompt_tokens": 2989,
+          "completion_tokens": 2924,
+          "total_tokens": 5913
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The top edge of the static campus map container permanently clips the upper half of the header text ('杭电地图'), and labels along the right edge ('求新', '力行', '国际') are also cut off at the border.",
+          "latency_ms": 14721,
+          "prompt_tokens": 2438,
+          "completion_tokens": 468,
+          "total_tokens": 2906
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The campus map Image (origBounds [107,320][1221,2197]) is horizontally clipped to [107,407][973,1576] inside a non-scrollable Stack ([107,320][973,1576]), permanently cutting off building labels along the right edge (suc",
+          "latency_ms": 14351,
+          "prompt_tokens": 3388,
+          "completion_tokens": 830,
+          "total_tokens": 4218
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The header title glyphs (\"杭电地图\") are sliced off at the top edge of the container and right-side map labels (e.g., 11教/9教/福雷) are cut at the right edge; these clipped text portions are permanently hidden and cannot be rev",
+          "latency_ms": 9853,
+          "prompt_tokens": 2198,
+          "completion_tokens": 568,
+          "total_tokens": 2766
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The target Image's origBounds [107,320][1221,2197] exceed its clipped bounds [107,407][973,1576] inside a non-scrollable Stack; the vertical Scroll (child width equals viewport width) cannot recover the horizontal overfl",
+          "latency_ms": 17524,
+          "prompt_tokens": 3612,
+          "completion_tokens": 1312,
+          "total_tokens": 4924
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The map header title '杭电地图' is clipped by the top edge of the container, with the upper portions of the glyphs permanently cut off and not revealable.",
+          "latency_ms": 9425,
+          "prompt_tokens": 2198,
+          "completion_tokens": 735,
+          "total_tokens": 2933
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The target Image's top edge is clipped only by the vertical Scroll viewport (origBounds top 320 vs viewport/Scroll top 407), and the scrollable ancestor's child can be scrolled to reveal that portion, so the cut is recov",
+          "latency_ms": 27725,
+          "prompt_tokens": 3612,
+          "completion_tokens": 1964,
+          "total_tokens": 5576
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W02_D04_CubeChat": {
+      "wid": "W02_D04_CubeChat",
+      "app": "Cube Chat",
+      "repo": "https://github.com/LongLiveY96/chatcube",
+      "commit": "a6dfc2f9f76515b83f14d6a70ee406da0269f0dd",
+      "truth": "truncated",
+      "subcat": "wild_pos_overflow",
+      "type": "Image",
+      "box": [
+        88,
+        340,
+        1177,
+        500
+      ],
+      "oob": true,
+      "has_scroll_anc": false,
+      "s2": "truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The formula is clipped at the container edges, with missing terms between rows and isolated subscripts 16 and 30 at the left edge. There is no indication that scrolling or marquee motion reveals the missing content.",
+          "latency_ms": 4501,
+          "prompt_tokens": 1410,
+          "completion_tokens": 83,
+          "total_tokens": 1493
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The formula visibly loses terms at the right edge, with the first two lines ending in plus signs and subsequent lines beginning with isolated subscripts. The image's original right bound is 2099 but is clipped to 1177, a",
+          "latency_ms": 3255,
+          "prompt_tokens": 3066,
+          "completion_tokens": 78,
+          "total_tokens": 3144
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The formula's wrapped lines are clipped: terms x10–x15 and x24–x29 are missing, and lines 2 and 3 begin with orphaned subscripts ('16', '30') whose 'x' glyphs are cut off. The content is wrapped onto multiple lines rathe",
+          "latency_ms": 10510,
+          "prompt_tokens": 1660,
+          "completion_tokens": 346,
+          "total_tokens": 2006
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The formula Image has origBounds [88,340][2099,500] but is clipped to [88,340][1177,500] inside non-scrollable ancestors, so roughly half of its width is permanently cut off. Visually, the content jumps from x9 to the su",
+          "latency_ms": 5954,
+          "prompt_tokens": 3934,
+          "completion_tokens": 164,
+          "total_tokens": 4098
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The mathematical expression is permanently clipped horizontally across wrapped lines, cutting off intermediate terms (such as x_10 through x_15 and x_24 through x_29) as well as the base 'x' characters before subscripts ",
+          "latency_ms": 13267,
+          "prompt_tokens": 2438,
+          "completion_tokens": 549,
+          "total_tokens": 2987
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The formula image is horizontally clipped on both edges, cutting off terms like x_10 through x_15 and the 'x_' prefixes before '16' and '30'. In the layout tree, the target Image has origBounds extending to x=2099 while ",
+          "latency_ms": 11177,
+          "prompt_tokens": 3830,
+          "completion_tokens": 671,
+          "total_tokens": 4501
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The formula's left edge clips actual glyphs (the italic 'x' of x16 and x30 is cut off, leaving bare '16' and '30'), and the right edge ends mid-expression with hanging '+' signs, indicating permanently clipped content ra",
+          "latency_ms": 10952,
+          "prompt_tokens": 1158,
+          "completion_tokens": 683,
+          "total_tokens": 1841
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The formula Image's origBounds width (88→2099) far exceeds its clipped bounds (88→1177), and no ancestor is scrollable, so the overflow cannot be recovered. Visually, glyphs are cut at both edges (trailing '+' at right, ",
+          "latency_ms": 6984,
+          "prompt_tokens": 3323,
+          "completion_tokens": 454,
+          "total_tokens": 3777
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The formula text wraps across three lines fully within the container, with all glyphs (including the final '= S') completely visible and comfortable padding at every edge; no content is clipped.",
+          "latency_ms": 6452,
+          "prompt_tokens": 1158,
+          "completion_tokens": 350,
+          "total_tokens": 1508
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "Although the Image element's origBounds [88,340][2099,500] is wider than its displayed bounds [88,340][1177,500], the 1:1 crop shows the full formula ending cleanly with '= S' and ample right margin, with no glyph cut at",
+          "latency_ms": 5599,
+          "prompt_tokens": 3323,
+          "completion_tokens": 685,
+          "total_tokens": 4008
+        }
+      },
+      "s2_exact": "truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W03_D05_CourseSel": {
+      "wid": "W03_D05_CourseSel",
+      "app": "选课系统",
+      "repo": "https://github.com/lsw-new/Harmonyos-Course-Select-System",
+      "commit": "9293d256148931a76ca58340e0c9186a875d664b",
+      "truth": "truncated",
+      "subcat": "wild_pos_overflow",
+      "type": "Button",
+      "box": [
+        1211,
+        1307,
+        1224,
+        1462
+      ],
+      "oob": true,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted region shows only a narrow curved pink background edge, with no visible text glyphs or identifiable component content cut off.",
+          "latency_ms": 4216,
+          "prompt_tokens": 880,
+          "completion_tokens": 97,
+          "total_tokens": 977
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "Only a narrow pink edge of the button is visible, with its entire label missing. The tree confirms the button's original width of 1116 px is clipped to 13 px at the screen edge, and no scrollable ancestor allows recovery",
+          "latency_ms": 2690,
+          "prompt_tokens": 2161,
+          "completion_tokens": 70,
+          "total_tokens": 2231
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red box encloses only a thin sliver at the screen's right edge showing the rounded pink edge of an adjacent card peeking into view; no text glyphs or component content inside the box are cut off, and the partial edge",
+          "latency_ms": 5038,
+          "prompt_tokens": 1075,
+          "completion_tokens": 262,
+          "total_tokens": 1337
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The '全部标记已读' button has origBounds [1211,1307][2327,1462] but is clipped to [1211,1307][1224,1462], so only a 13px sliver at the screen edge is visible, and its text is completely cut off. The parent is a non-scrollable ",
+          "latency_ms": 5223,
+          "prompt_tokens": 2849,
+          "completion_tokens": 154,
+          "total_tokens": 3003
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted region along the right screen edge contains only empty background margin and the edge of a docked pink floating button/handle, with no clipped text glyphs or truncated component content.",
+          "latency_ms": 11823,
+          "prompt_tokens": 2438,
+          "completion_tokens": 521,
+          "total_tokens": 2959
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The button '全部标记已读' (origBounds [1211,1307][2327,1462]) is pushed past the right edge of the non-scrollable Row ([54,1307][1170,1462]) and clipped at the screen boundary (bounds [1211,1307][1224,1462]), leaving only a sl",
+          "latency_ms": 9880,
+          "prompt_tokens": 3526,
+          "completion_tokens": 487,
+          "total_tokens": 4013
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red box at the right screen edge contains only a pink decorative/scrollbar-like shape with no text glyphs or meaningful component content clipped; the nearby '消息设置' button text is fully visible.",
+          "latency_ms": 6038,
+          "prompt_tokens": 772,
+          "completion_tokens": 362,
+          "total_tokens": 1134
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The '全部标记已读' button's origBounds [1211,1307][2327,1462] (width 1116) are clipped to bounds [1211,1307][1224,1462] (13px) at the screen's right edge, and no ancestor is scrollable (Scroll scrollable=false), so its label/c",
+          "latency_ms": 4687,
+          "prompt_tokens": 2403,
+          "completion_tokens": 322,
+          "total_tokens": 2725
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted region contains mostly empty background whitespace with only a partial peek of a circular element at the screen edge; no text glyphs or essential component content are permanently clipped, so this is not ",
+          "latency_ms": 7023,
+          "prompt_tokens": 772,
+          "completion_tokens": 923,
+          "total_tokens": 1695
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Button '全部标记已读' has origBounds width ~1116px ([1211..2327]) but visible bounds only 13px wide ([1211..1224]), clipped at the screen edge; no scrollable ancestor (Scroll/Row scrollable=false) can recover it, and the 1",
+          "latency_ms": 3650,
+          "prompt_tokens": 2403,
+          "completion_tokens": 484,
+          "total_tokens": 2887
+        }
+      },
+      "s2_exact": "truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W04_D07_WUSTBus": {
+      "wid": "W04_D07_WUSTBus",
+      "app": "武科大助手",
+      "repo": "https://github.com/gqy114/WUST-Helper-Harmony",
+      "commit": "2dad1d10a00376e82ea42f31bcf2905ebfdf4e44",
+      "truth": "truncated",
+      "subcat": "wild_pos_invisible",
+      "type": "Text",
+      "box": [
+        195,
+        469,
+        588,
+        556
+      ],
+      "oob": false,
+      "has_scroll_anc": false,
+      "s2": "not_truncated",
+      "s2_plus": "not_truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "All visible characters and the arrow are fully rendered within the red box, with no clipped glyphs or strokes.",
+          "latency_ms": 3441,
+          "prompt_tokens": 1066,
+          "completion_tokens": 37,
+          "total_tokens": 1103
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The crop shows only “青山 → 黄”, while the runtime Text node contains “青山 → 黄家湖”, leaving “家湖” missing. The target and its ancestors are non-scrollable, with no evidence of marquee motion.",
+          "latency_ms": 3148,
+          "prompt_tokens": 1880,
+          "completion_tokens": 69,
+          "total_tokens": 1949
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The route title ends abruptly at '黄' with no ellipsis, right where the bus illustration begins, so the destination name (e.g., '黄岛') appears permanently cut off. This is a static header with no scrolling or marquee to re",
+          "latency_ms": 7364,
+          "prompt_tokens": 1276,
+          "completion_tokens": 268,
+          "total_tokens": 1544
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Text node's full content is \"青山  →  黄家湖\", but only \"青山 → 黄\" is visible: \"家湖\" is dropped at the fixed 393px-wide bounds [195,469][588,556]. No ancestor is scrollable and the text is not a marquee, so the missing chara",
+          "latency_ms": 4725,
+          "prompt_tokens": 2423,
+          "completion_tokens": 139,
+          "total_tokens": 2562
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "All text characters and the arrow symbol ('青山 → 黄') inside the red bounding box are completely rendered with clear padding on all sides and no clipped glyphs.",
+          "latency_ms": 12783,
+          "prompt_tokens": 2438,
+          "completion_tokens": 544,
+          "total_tokens": 2982
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The runtime layout tree shows the full text is '青山  →  黄家湖' within a non-scrollable container ([195,469][588,556]), whereas the screenshot only renders '青山 → 黄', cutting off '家湖' completely.",
+          "latency_ms": 11172,
+          "prompt_tokens": 3180,
+          "completion_tokens": 500,
+          "total_tokens": 3680
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The route destination text is clipped after the single character \"黄\" (origin is two characters \"青山\"), with the remaining glyph(s) cut off at the container edge beside the bus illustration and no ellipsis or scroll/marque",
+          "latency_ms": 7045,
+          "prompt_tokens": 902,
+          "completion_tokens": 294,
+          "total_tokens": 1196
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Text node's full string is '青山 → 黄家湖' but only '青山 → 黄' renders within the red box; bounds equal origBounds ([195,469][588,556]) with no scrollable ancestor and no marquee, so the trailing '家湖' glyphs are permanently",
+          "latency_ms": 4979,
+          "prompt_tokens": 1950,
+          "completion_tokens": 292,
+          "total_tokens": 2242
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The route text '青山 → 黄' is fully rendered inside the red box; the rightmost glyph '黄' is complete and not clipped, with only empty background whitespace at the container edge.",
+          "latency_ms": 4872,
+          "prompt_tokens": 902,
+          "completion_tokens": 624,
+          "total_tokens": 1526
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The full text '青山  →  黄家湖' is rendered in a non-scrollable Text node whose bounds width (195→588) equals its parent Column, so only '青山 → 黄' fits and '家湖' is permanently clipped (visually cut at the red box / overlapped ",
+          "latency_ms": 6603,
+          "prompt_tokens": 1950,
+          "completion_tokens": 515,
+          "total_tokens": 2465
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W05_D09_ZhihuColor": {
+      "wid": "W05_D09_ZhihuColor",
+      "app": "知乎++",
+      "repo": "https://github.com/zhuoyi233/zhihu-plus-plus-HMOS",
+      "commit": "85b5bdeb207537cd6242916b4d6e25b5a4758bfc",
+      "truth": "truncated",
+      "subcat": "wild_pos_invisible",
+      "type": "TextInput",
+      "box": [
+        318,
+        983,
+        525,
+        1118
+      ],
+      "oob": false,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "not_truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The hexadecimal field displays only \"#0066\" instead of the complete \"#0066FF\" corresponding to RGB (0,102,255). The final two digits are missing without an ellipsis or visible scrolling mechanism.",
+          "latency_ms": 4491,
+          "prompt_tokens": 1003,
+          "completion_tokens": 82,
+          "total_tokens": 1085
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The crop shows only “#0066” of the full “#0066FF” value, but the TextInput itself is marked scrollable=true and its bounds match origBounds. The remaining characters can be revealed by scrolling within the input.",
+          "latency_ms": 2623,
+          "prompt_tokens": 2218,
+          "completion_tokens": 71,
+          "total_tokens": 2289
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The hex input field displays only \"#0066\" while the actual color (RGB 0,102,255) is \"#0066FF\"; the trailing \"FF\" digits are clipped off at the field's inner padding edge with no ellipsis. The visible glyphs are permanent",
+          "latency_ms": 14859,
+          "prompt_tokens": 1224,
+          "completion_tokens": 1765,
+          "total_tokens": 2989
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The tree shows the TextInput value is \"#0066FF\", but the 207px-wide box [318,983][525,1118] renders only \"#0066\", so the trailing \"FF\" is cut off. The field is an unfocused input rather than a scroll list or marquee, so ",
+          "latency_ms": 11486,
+          "prompt_tokens": 2923,
+          "completion_tokens": 543,
+          "total_tokens": 3466
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The hexadecimal color code corresponding to RGB 0,102,255 should be '#0066FF', but the last two characters ('FF') are cut off inside the narrow pill container, leaving only '#0066' visible.",
+          "latency_ms": 13073,
+          "prompt_tokens": 2438,
+          "completion_tokens": 441,
+          "total_tokens": 2879
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The runtime layout tree shows the TextInput text is '#0066FF' within a narrow 207px-wide container ([318,983][525,1118]), but the 1:1 screenshot shows only '#0066' is rendered inside the pill while 'FF' is clipped off.",
+          "latency_ms": 13718,
+          "prompt_tokens": 3481,
+          "completion_tokens": 1503,
+          "total_tokens": 4984
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The hex string '#0066' inside the red box is fully rendered with padding on both sides; no glyphs are cut off at the container edge, so there is no visual clipping defect.",
+          "latency_ms": 4943,
+          "prompt_tokens": 870,
+          "completion_tokens": 308,
+          "total_tokens": 1178
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The TextInput's tree text is '#0066FF' but the 1:1 crop shows only '#0066', with the trailing 'FF' glyphs missing; the field bounds [318,983][525,1118] equal origBounds (no expanded layout) and the fixed 207px width perm",
+          "latency_ms": 19200,
+          "prompt_tokens": 2441,
+          "completion_tokens": 1317,
+          "total_tokens": 3758
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The hex value '#0066' is fully rendered within the highlighted container in both the full screen and the 1:1 crop, with no glyphs clipped by the box edges.",
+          "latency_ms": 1614,
+          "prompt_tokens": 870,
+          "completion_tokens": 173,
+          "total_tokens": 1043
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The TextInput's bounds equal origBounds and it is scrollable, so any overflow is recoverable by scrolling; visually the visible glyphs '#0066' are fully rendered with whitespace padding inside the field and no glyph is c",
+          "latency_ms": 6630,
+          "prompt_tokens": 2441,
+          "completion_tokens": 675,
+          "total_tokens": 3116
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W06_D11_HotspotID": {
+      "wid": "W06_D11_HotspotID",
+      "app": "Hotspot",
+      "repo": "https://github.com/ShanWuYinShe/hotspot",
+      "commit": "9674aaa2d786f5602922820d97b64b317592247d",
+      "truth": "truncated",
+      "subcat": "wild_pos_overflow",
+      "type": "Text",
+      "box": [
+        344,
+        811,
+        1224,
+        874
+      ],
+      "oob": true,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The User ID overflows the card and is cut off at the screen’s right edge, with no ellipsis or indication of horizontal scrolling or marquee behavior.",
+          "latency_ms": 4411,
+          "prompt_tokens": 1186,
+          "completion_tokens": 77,
+          "total_tokens": 1263
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The User ID visibly stops at '012345678', omitting the remaining '9abcdef'. The Text origBounds extend to x=1352 but are clipped at x=1224, with no scrollable ancestor or evidence of marquee motion to recover the missing",
+          "latency_ms": 6921,
+          "prompt_tokens": 2454,
+          "completion_tokens": 75,
+          "total_tokens": 2529
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The long User ID string is laid out on a single line that overflows the card and is cut off at the right edge of the screen, with no ellipsis, wrapping, or scrolling to reveal the remaining characters.",
+          "latency_ms": 7890,
+          "prompt_tokens": 1396,
+          "completion_tokens": 695,
+          "total_tokens": 2091
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Text's origBounds [344,811][1352,874] exceed its clipped bounds, which end at the screen edge (1224), so the full string 'user_0123456789abcdef0123456789abcdef' displays only as 'user_0123456789abcdef012345678'. The ",
+          "latency_ms": 8684,
+          "prompt_tokens": 3161,
+          "completion_tokens": 166,
+          "total_tokens": 3327
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The User ID string overflows the right padding of its card container and is abruptly cut off at the right edge of the screen without an ellipsis or horizontal scrolling.",
+          "latency_ms": 12407,
+          "prompt_tokens": 2438,
+          "completion_tokens": 556,
+          "total_tokens": 2994
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Text element's full string ('user_0123456789abcdef0123456789abcdef') extends to x=1352 in origBounds but is clipped at the right screen edge (bounds right=1224), cutting off '9abcdef' with no horizontal scrolling or ",
+          "latency_ms": 10378,
+          "prompt_tokens": 3531,
+          "completion_tokens": 513,
+          "total_tokens": 4044
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The User ID string runs to the right edge of the card/screen and is cut off mid-glyph (ending at '...5678') with no ellipsis, indicating the fixed text value is permanently clipped rather than scrollable or marquee conte",
+          "latency_ms": 5203,
+          "prompt_tokens": 981,
+          "completion_tokens": 276,
+          "total_tokens": 1257
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Text node's origBounds width (344→1352) exceeds its rendered bounds (344→1224), clipping ~128px of glyphs at the screen edge, and the visible string ends mid-character ('...012345678' vs full '...abcdef'). No ancesto",
+          "latency_ms": 4332,
+          "prompt_tokens": 2641,
+          "completion_tokens": 279,
+          "total_tokens": 2920
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The User ID value runs into the right edge of the container/screen and the trailing glyphs are clipped with no ellipsis and no scroll mechanism, so the full text cannot be viewed.",
+          "latency_ms": 3948,
+          "prompt_tokens": 981,
+          "completion_tokens": 521,
+          "total_tokens": 1502
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "Target Text bounds right edge is 1224 (screen width) while origBounds extends to 1352, so trailing glyphs ('...9abcdef') are clipped at the screen edge; the element and all scrollable-capable ancestors report scrollable=",
+          "latency_ms": 3750,
+          "prompt_tokens": 2641,
+          "completion_tokens": 515,
+          "total_tokens": 3156
+        }
+      },
+      "s2_exact": "truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W07_D12_HotspotBtn": {
+      "wid": "W07_D12_HotspotBtn",
+      "app": "Hotspot",
+      "repo": "https://github.com/ShanWuYinShe/hotspot",
+      "commit": "6ca82b2b25b4d46709f2f0a9082cd88d91a7030c",
+      "truth": "truncated",
+      "subcat": "wild_pos_overflow",
+      "type": "Button",
+      "box": [
+        1143,
+        2519,
+        1224,
+        2668
+      ],
+      "oob": true,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The red confirmation button extends beyond the right screen edge, leaving only its rounded left end visible and its label completely hidden. This is a fixed dialog action, not scrollable peek content.",
+          "latency_ms": 3592,
+          "prompt_tokens": 902,
+          "completion_tokens": 51,
+          "total_tokens": 953
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "Only the rounded left edge of the red button is visible, with its main content cut off beyond the screen. The button's original width is 1008 px, but only 81 px remain visible, and no ancestor is scrollable to recover th",
+          "latency_ms": 2665,
+          "prompt_tokens": 1789,
+          "completion_tokens": 74,
+          "total_tokens": 1863
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The red confirm button in the bottom-sheet dialog is pushed past the right screen edge, so only a sliver of it is visible and its label is completely cut off. Dialog action buttons are not scrollable content, so the user",
+          "latency_ms": 7199,
+          "prompt_tokens": 1112,
+          "completion_tokens": 232,
+          "total_tokens": 1344
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The target Button has origBounds [1143,2519][2151,2668] but is clipped to bounds [1143,2519][1224,2668], leaving only an ~81px sliver of a ~1008px-wide button visible; the 1:1 crop confirms only a red arc with the button",
+          "latency_ms": 6693,
+          "prompt_tokens": 2359,
+          "completion_tokens": 734,
+          "total_tokens": 3093
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The red confirmation button next to the '取消' button in the bottom sheet is pushed off the right edge of the screen and permanently clipped, making its label and full shape inaccessible.",
+          "latency_ms": 10461,
+          "prompt_tokens": 2438,
+          "completion_tokens": 319,
+          "total_tokens": 2757
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The second action button in the non-scrollable Row is pushed off the right edge of the screen by the full-width '取消' button, clipping its bounds from [1143,2519][2151,2668] to [1143,2519][1224,2668] so only a narrow red ",
+          "latency_ms": 11852,
+          "prompt_tokens": 3223,
+          "completion_tokens": 773,
+          "total_tokens": 3996
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The red confirm action button in the bottom dialog is clipped by the right screen edge, with most of the button and its label permanently off-screen; a dialog button row is not horizontally scrollable, so the content can",
+          "latency_ms": 5481,
+          "prompt_tokens": 774,
+          "completion_tokens": 317,
+          "total_tokens": 1091
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The red Button's origBounds [1143,2519][2151,2668] (width ~1008) is clipped to bounds ending at the screen edge 1224, cutting off most of the button and its label; no ancestor is scrollable (Scroll scrollable=false), so ",
+          "latency_ms": 5101,
+          "prompt_tokens": 1916,
+          "completion_tokens": 330,
+          "total_tokens": 2246
+        }
+      },
+      "qwen4_35b": {
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The target Button's origBounds [1143,2519][2151,2668] extend far beyond the screen width (1224) and are clipped to bounds [1143,2519][1224,2668], while the 1:1 crop shows the red circular button visually cut off at the r",
+          "latency_ms": 7192,
+          "prompt_tokens": 1916,
+          "completion_tokens": 1019,
+          "total_tokens": 2935
+        },
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The red circular button inside the red box is clipped by the right screen edge, with part of its content permanently cut off and not revealable via scrolling, indicating a UI clipping defect.",
+          "latency_ms": 17942,
+          "prompt_tokens": 774,
+          "completion_tokens": 1437,
+          "total_tokens": 2211
+        }
+      },
+      "s2_exact": "truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W08_D13_iStoreArch": {
+      "wid": "W08_D13_iStoreArch",
+      "app": "iStore Pilot",
+      "repo": "https://github.com/zifeng-chen/istore-pilot",
+      "commit": "eb3a06d34fa055d6b3d55cecf1e181cd950d9dc9",
+      "truth": "truncated",
+      "subcat": "wild_pos_scroll_anc",
+      "type": "Text",
+      "box": [
+        116,
+        317,
+        1108,
+        362
+      ],
+      "oob": false,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "not_truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "All text and separators within the red rectangle are fully visible, with ample whitespace to the right and no clipped glyphs.",
+          "latency_ms": 3672,
+          "prompt_tokens": 1223,
+          "completion_tokens": 39,
+          "total_tokens": 1262
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The close-up shows all glyphs fully visible, including the final x86_64, with ample whitespace on the right. The target's bounds and origBounds are identical ([116,317][1108,362]), confirming no clipping.",
+          "latency_ms": 2844,
+          "prompt_tokens": 2126,
+          "completion_tokens": 70,
+          "total_tokens": 2196
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The subtitle row \"iStoreOS · 内核 — · x86_64\" is fully visible within the red box, with ample empty space to the right and no glyphs cut off at any edge.",
+          "latency_ms": 4239,
+          "prompt_tokens": 1484,
+          "completion_tokens": 81,
+          "total_tokens": 1565
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The full text 'iStoreOS · 内核 — · x86_64' is visible with ample empty space to the right of the text inside the red box. In the tree, the target's bounds equal its origBounds ([116,317][1108,362]), so no clipping is appli",
+          "latency_ms": 6452,
+          "prompt_tokens": 2755,
+          "completion_tokens": 116,
+          "total_tokens": 2871
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "All text elements inside the red bounding box ('iStoreOS · 内核 — · x86_64') are completely visible with ample trailing whitespace and no clipped glyphs.",
+          "latency_ms": 10744,
+          "prompt_tokens": 2438,
+          "completion_tokens": 284,
+          "total_tokens": 2722
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "Visual inspection of the 1:1 close-up confirms the full text 'iStoreOS · 内核 — · x86_64' is completely rendered with ample whitespace inside the red box, and the layout tree shows the Text node's bounds [116,317][1108,362",
+          "latency_ms": 10022,
+          "prompt_tokens": 3235,
+          "completion_tokens": 407,
+          "total_tokens": 3642
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The text 'iStoreOS · 内核 — · x86_64' inside the red box is fully visible with ample empty whitespace to the right; no glyphs are clipped.",
+          "latency_ms": 2807,
+          "prompt_tokens": 1044,
+          "completion_tokens": 103,
+          "total_tokens": 1147
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows the full string 'iStoreOS · 内核 — · x86_64' with trailing empty space, and the target Text bounds equal origBounds [116,317][1108,362] with no clipping, so all glyphs are fully visible.",
+          "latency_ms": 3487,
+          "prompt_tokens": 2226,
+          "completion_tokens": 171,
+          "total_tokens": 2397
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The text 'iStoreOS · 内核 — · x86_64' inside the red box is fully rendered with all glyphs visible; no characters are clipped at either edge and there is no ellipsis.",
+          "latency_ms": 2498,
+          "prompt_tokens": 1044,
+          "completion_tokens": 255,
+          "total_tokens": 1299
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows the full string 'iStoreOS · 内核 — · x86_64' with the trailing 'x86_64' intact and no glyph cut off. Tree confirms target bounds equal origBounds ([116,317][1108,362]) and the element is not scrollable/c",
+          "latency_ms": 5161,
+          "prompt_tokens": 2226,
+          "completion_tokens": 261,
+          "total_tokens": 2487
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W09_D14_KeyBoxPIN": {
+      "wid": "W09_D14_KeyBoxPIN",
+      "app": "KeyBox",
+      "repo": "https://github.com/mobile-Witcher/KeyBox",
+      "commit": "26a6c5be183991f4858bb2de83c2824cc695fa04",
+      "truth": "truncated",
+      "subcat": "wild_pos_overflow",
+      "type": "Text",
+      "box": [
+        1112,
+        1631,
+        1224,
+        1780
+      ],
+      "oob": true,
+      "has_scroll_anc": false,
+      "s2": "truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The black button beside the Skip button extends beyond the right screen edge, leaving only a narrow portion visible. The modal has no apparent horizontal scrolling mechanism to reveal the remaining content.",
+          "latency_ms": 3806,
+          "prompt_tokens": 926,
+          "completion_tokens": 65,
+          "total_tokens": 991
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The crop shows only a dark sliver of the button, with the entire 保存 PIN label missing. The target's original width of 933 px is clipped to 112 px at the screen edge, and no ancestor is scrollable.",
+          "latency_ms": 3024,
+          "prompt_tokens": 1684,
+          "completion_tokens": 68,
+          "total_tokens": 1752
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red box targets only the outer right edge of the dialog card and the dimmed backdrop scrim; no text or component content there is clipped. The '跳过' button's border and label are fully inside the card and completely v",
+          "latency_ms": 8598,
+          "prompt_tokens": 1126,
+          "completion_tokens": 486,
+          "total_tokens": 1612
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The '保存 PIN' button's origBounds [1112,1631][2045,1780] extend far past the screen edge, but its visible bounds are clipped to [1112,1631][1224,1780]. Visually, only a dark sliver of the button shows at the right edge wi",
+          "latency_ms": 5225,
+          "prompt_tokens": 2197,
+          "completion_tokens": 139,
+          "total_tokens": 2336
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "A black UI element overflows the right edge of the modal dialog and is permanently clipped at the right boundary of the screen without any scrolling mechanism.",
+          "latency_ms": 10530,
+          "prompt_tokens": 2438,
+          "completion_tokens": 458,
+          "total_tokens": 2896
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The '保存 PIN' button is pushed outside the non-scrollable Row ([146,1631][1079,1780]) and dialog Column by its full-width '跳过' sibling, clipping its origBounds ([1112,1631][2045,1780]) to the screen edge at x=1224 so the ",
+          "latency_ms": 12739,
+          "prompt_tokens": 3125,
+          "completion_tokens": 745,
+          "total_tokens": 3870
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted region contains only a solid black block over the card edge/background with no visible text glyphs or component content being cut off; the nearby '跳过' button text is fully visible.",
+          "latency_ms": 4598,
+          "prompt_tokens": 786,
+          "completion_tokens": 177,
+          "total_tokens": 963
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The '保存 PIN' Text node has origBounds width 933 ([1112..2045]) clipped to bounds width 112 ([1112..1224]), extending past the screen edge and outside its non-scrollable parent Row (ends at 1079); with no scrollable ances",
+          "latency_ms": 5022,
+          "prompt_tokens": 1761,
+          "completion_tokens": 310,
+          "total_tokens": 2071
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted region contains only a solid black square with no text glyphs or component content, so no visible text or content is being clipped.",
+          "latency_ms": 5842,
+          "prompt_tokens": 786,
+          "completion_tokens": 426,
+          "total_tokens": 1212
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The target '保存 PIN' has origBounds right edge 2045 but visible bounds clipped at the screen edge 1224, with no scrollable ancestor (scrollable=false throughout the chain), so the text content beyond the right edge is per",
+          "latency_ms": 9154,
+          "prompt_tokens": 1761,
+          "completion_tokens": 1112,
+          "total_tokens": 2873
+        }
+      },
+      "s2_exact": "truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W10_D15_LinysRemove": {
+      "wid": "W10_D15_LinysRemove",
+      "app": "Linys Browser",
+      "repo": "https://github.com/awaLiny2333/LinysBrowser_NEXT",
+      "commit": "95f43b7592582e0456eb554251c183819bcc7a0f",
+      "truth": "truncated",
+      "subcat": "wild_pos_scroll_anc",
+      "type": "Button",
+      "box": [
+        1074,
+        2374,
+        1224,
+        2509
+      ],
+      "oob": true,
+      "has_scroll_anc": false,
+      "s2": "truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The rightmost button extends beyond the dialog boundary, cutting off its Chinese label after the first character. There is no visible indication of horizontal scrolling or marquee behavior.",
+          "latency_ms": 4394,
+          "prompt_tokens": 931,
+          "completion_tokens": 89,
+          "total_tokens": 1020
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The crop shows the second character of “移除” visibly cut off and the trailing icon missing. The button’s original right edge is x=1374 but its visible bounds end at x=1224, and no ancestor is scrollable to recover the hid",
+          "latency_ms": 2890,
+          "prompt_tokens": 2060,
+          "completion_tokens": 75,
+          "total_tokens": 2135
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The partially visible \"移…\" button sits at the right edge of a horizontally scrollable action-button row inside the dialog. It is peek content that the user can reveal by scrolling the row, not permanently clipped text.",
+          "latency_ms": 8410,
+          "prompt_tokens": 1140,
+          "completion_tokens": 340,
+          "total_tokens": 1480
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The \"移除\" button's origBounds is 300px wide ([1074,2374][1374,2509]) but its bounds were squeezed to 150px ([1074,2374][1224,2509]) while the parent Row ends at x=1167 and the dialog clips at x=1194, so the \"除\" glyph is s",
+          "latency_ms": 10335,
+          "prompt_tokens": 2692,
+          "completion_tokens": 587,
+          "total_tokens": 3279
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The button text inside the red rectangle is abruptly sliced mid-character at the right edge of the bottom action bar container, cutting off the glyph following '移' without a scrollable view.",
+          "latency_ms": 17674,
+          "prompt_tokens": 2438,
+          "completion_tokens": 384,
+          "total_tokens": 2822
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "Visually, the second character of the '移除' button is permanently cut off at the right edge of the dialog, leaving only the left portion visible. The layout tree confirms the button's origBounds ([1074,2374][1374,2509]) o",
+          "latency_ms": 10993,
+          "prompt_tokens": 3382,
+          "completion_tokens": 528,
+          "total_tokens": 3910
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The bottom action button's label (e.g., '移动') is cut off at the panel's right edge, showing only '移' and a partial next glyph; this fixed toolbar button is clipped by the container boundary and cannot be revealed by scro",
+          "latency_ms": 5588,
+          "prompt_tokens": 798,
+          "completion_tokens": 247,
+          "total_tokens": 1045
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The button's origBounds width is 300 ([1074..1374]) but bounds are clipped to 150 at the screen edge (1224), and the 1:1 crop shows '移' with the second glyph '除' and icon cut off mid-stroke. No ancestor is scrollable (Ro",
+          "latency_ms": 3775,
+          "prompt_tokens": 2265,
+          "completion_tokens": 239,
+          "total_tokens": 2504
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The gray button's label (starting with '移') is clipped at the right container/screen edge, cutting off the following glyph permanently; this fixed toolbar element has no scroll or marquee to reveal the hidden text.",
+          "latency_ms": 8927,
+          "prompt_tokens": 798,
+          "completion_tokens": 527,
+          "total_tokens": 1325
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The target Button's bounds [1074,2374][1224,2509] are clipped from origBounds [1074,2374][1374,2509] by the screen right edge (x=1224); all ancestors are non-scrollable, so the cut-off text '除' and trailing icon glyph ca",
+          "latency_ms": 7480,
+          "prompt_tokens": 2265,
+          "completion_tokens": 553,
+          "total_tokens": 2818
+        }
+      },
+      "s2_exact": "truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W11_D16_LocalChat": {
+      "wid": "W11_D16_LocalChat",
+      "app": "邻聊",
+      "repo": "https://github.com/wangjunbo/LocalChat",
+      "commit": "144c806c2da7c98171487125de5d915ea42076eb",
+      "truth": "truncated",
+      "subcat": "wild_pos_overflow",
+      "type": "Text",
+      "box": [
+        1199,
+        2446,
+        1224,
+        2486
+      ],
+      "oob": true,
+      "has_scroll_anc": false,
+      "s2": "truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The partially visible text at the right edge is a peek of the next item in a horizontally scrollable toolbar, not permanently clipped content.",
+          "latency_ms": 3331,
+          "prompt_tokens": 856,
+          "completion_tokens": 56,
+          "total_tokens": 912
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The crop shows only part of the first character of “仅本机” at the right screen edge. The text's original width of 102 px is clipped to 25 px, and no ancestor is scrollable to reveal the missing content.",
+          "latency_ms": 2639,
+          "prompt_tokens": 1922,
+          "completion_tokens": 70,
+          "total_tokens": 1992
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The partially visible glyph '仅' at the right screen edge belongs to the next item in a horizontally scrollable toolbar (图片, 文件, 文件夹, 粘贴, ...). This is normal scrollable peek content that the user can reveal by swiping.",
+          "latency_ms": 5422,
+          "prompt_tokens": 1060,
+          "completion_tokens": 191,
+          "total_tokens": 1251
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The 1:1 crop shows only the first character \"仅\" of the label, cut mid-glyph at the screen edge, and the tree confirms the Text has origBounds [1199,2446][1301,2486] but is clamped to [1199,2446][1224,2486], losing 77px o",
+          "latency_ms": 6033,
+          "prompt_tokens": 2534,
+          "completion_tokens": 449,
+          "total_tokens": 2983
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted text ('仅') is at the right edge of a horizontally scrollable action bar containing multiple menu items ('图片', '文件', '文件夹', '粘贴'). This partial cutoff is normal scrollable peek content indicating additiona",
+          "latency_ms": 11636,
+          "prompt_tokens": 2438,
+          "completion_tokens": 531,
+          "total_tokens": 2969
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The text '仅本机' is visually clipped at the right screen edge with only a partial '仅' visible, and the layout tree confirms its origBounds ([1199,2446][1301,2486]) exceed the screen width (1224) inside a non-scrollable Row",
+          "latency_ms": 10920,
+          "prompt_tokens": 3348,
+          "completion_tokens": 468,
+          "total_tokens": 3816
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red box captures only the left edge of the next action button in the horizontally scrollable bottom toolbar; the partial glyph at the screen edge is normal scrollable peek content that can be revealed by swiping, not",
+          "latency_ms": 6707,
+          "prompt_tokens": 774,
+          "completion_tokens": 424,
+          "total_tokens": 1198
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Text '仅本机' has origBounds [1199,2446][1301,2486] but is clipped to bounds width 25 at the screen edge (1224), and the 1:1 crop shows only a partial '仅' glyph with the rest cut off; no ancestor is scrollable, so the m",
+          "latency_ms": 3682,
+          "prompt_tokens": 2155,
+          "completion_tokens": 201,
+          "total_tokens": 2356
+        }
+      },
+      "qwen4_35b": {
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Text '仅本机' has origBounds width to x=1301 but is clipped to x=1224 (screen edge), so only the first glyph partially fits; the 1:1 crop shows the character cut off at the red box's right edge. No scrollable ancestor c",
+          "latency_ms": 4261,
+          "prompt_tokens": 2155,
+          "completion_tokens": 347,
+          "total_tokens": 2502
+        },
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The tab/icon at the far right edge of the bottom toolbar is clipped by the screen boundary, showing only a partial glyph fragment that cannot be viewed in full; this is permanent clipping, not whitespace, ellipsis, or sc",
+          "latency_ms": 24140,
+          "prompt_tokens": 774,
+          "completion_tokens": 2949,
+          "total_tokens": 3723
+        }
+      },
+      "s2_exact": "truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W12_D17_MathSheet": {
+      "wid": "W12_D17_MathSheet",
+      "app": "MathSheet",
+      "repo": "https://github.com/ddabb/MathSheet",
+      "commit": "d4bb2f11f5fa755616f293fd96295f836e507b77",
+      "truth": "truncated",
+      "subcat": "wild_pos_overflow",
+      "type": "Button",
+      "box": [
+        972,
+        2477,
+        1224,
+        2639
+      ],
+      "oob": true,
+      "has_scroll_anc": false,
+      "s2": "truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted region contains only a solid blue button background, with no visible text, icons, or other content being clipped.",
+          "latency_ms": 5068,
+          "prompt_tokens": 989,
+          "completion_tokens": 79,
+          "total_tokens": 1068
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "Only the left portion of the blue button is visible, with its right side and apparent label off-screen. The button’s original bounds extend to x=2082 but are clipped at x=1224, and no scrollable ancestor allows recovery.",
+          "latency_ms": 2813,
+          "prompt_tokens": 1780,
+          "completion_tokens": 70,
+          "total_tokens": 1850
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red box only contains the rounded left edge and empty blue background of the pill button; no text glyph or icon is partially clipped inside it. The cut-off occurs at the screen edge of a horizontally arranged button ",
+          "latency_ms": 12581,
+          "prompt_tokens": 1210,
+          "completion_tokens": 1410,
+          "total_tokens": 2620
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Button's origBounds [972,2477][2082,2639] extends far beyond the screen width, but it is clipped to [972,2477][1224,2639] inside a non-scrollable Row whose own origBounds also overflow to 1255. Visually only the left",
+          "latency_ms": 8577,
+          "prompt_tokens": 2324,
+          "completion_tokens": 145,
+          "total_tokens": 2469
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The blue action button on the right side of the fixed bottom toolbar is pushed past the right edge of the screen, permanently clipping the button and hiding its label.",
+          "latency_ms": 11857,
+          "prompt_tokens": 2438,
+          "completion_tokens": 458,
+          "total_tokens": 2896
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The target Button has an origBounds width extending to x=2082 ([972,2477][2082,2639]) but is clipped at the screen edge x=1224 ([972,2477][1224,2639]) with no scrollable ancestors (all scrollable=false), permanently cutt",
+          "latency_ms": 12640,
+          "prompt_tokens": 3152,
+          "completion_tokens": 451,
+          "total_tokens": 3603
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red box contains only the solid blue fill of a button with no text glyphs or icons clipped; the right-edge cut is blank background consistent with a horizontally scrollable action bar peek, so no readable content is ",
+          "latency_ms": 9149,
+          "prompt_tokens": 858,
+          "completion_tokens": 536,
+          "total_tokens": 1394
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The target Button's origBounds [972,2477][2082,2639] is far wider than its clipped bounds [972,2477][1224,2639], and no ancestor is scrollable, so the button's label/icon content is permanently cut off at the screen edge",
+          "latency_ms": 4288,
+          "prompt_tokens": 1887,
+          "completion_tokens": 283,
+          "total_tokens": 2170
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red box contains only a solid blue button shape with no visible text glyphs or icons; the cut at the screen edge removes only the button's background fill, not any readable content.",
+          "latency_ms": 4391,
+          "prompt_tokens": 858,
+          "completion_tokens": 529,
+          "total_tokens": 1387
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Button's origBounds [972,2477][2082,2639] (width ~1110) are clipped to bounds [972,2477][1224,2639] by the screen/parent edge, and the 1:1 crop shows only the empty left rounded end of the blue pill with its label/ic",
+          "latency_ms": 5355,
+          "prompt_tokens": 1887,
+          "completion_tokens": 673,
+          "total_tokens": 2560
+        }
+      },
+      "s2_exact": "truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W13_D19_NeriPlayer": {
+      "wid": "W13_D19_NeriPlayer",
+      "app": "NeriPlayer",
+      "repo": "https://github.com/suyunxing/NeriPlayer-HarmonyOS",
+      "commit": "efe39a47ab768e74013b959bc7729d4a10d8915a",
+      "truth": "truncated",
+      "subcat": "wild_pos_overflow",
+      "type": "Text",
+      "box": [
+        851,
+        515,
+        1080,
+        566
+      ],
+      "oob": true,
+      "has_scroll_anc": false,
+      "s2": "truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The YouTube Music label extends beyond the screen edge as part of a horizontally scrollable platform selector, indicating normal peek content rather than permanent clipping.",
+          "latency_ms": 3024,
+          "prompt_tokens": 934,
+          "completion_tokens": 44,
+          "total_tokens": 978
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The crop visibly cuts off 'YouTube Music' at the right screen edge. The text's original right bound is 1146 but its visible bound is 1080, and no ancestor is scrollable to recover the missing 66 pixels.",
+          "latency_ms": 3274,
+          "prompt_tokens": 1664,
+          "completion_tokens": 70,
+          "total_tokens": 1734
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The \"YouTube Mu...\" chip sits in a horizontal row of filter chips and is cut off at the screen's right edge. This is typical scrollable peek content that the user can reveal by swiping, not permanent clipping inside the ",
+          "latency_ms": 7306,
+          "prompt_tokens": 1143,
+          "completion_tokens": 184,
+          "total_tokens": 1327
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The text node \"YouTube Music\" has bounds [851,515][1080,566] while origBounds is [851,515][1146,566], so ~66px of its label (the 'sic' tail) is cut off at the screen edge, visibly rendering only \"YouTube Mu\". No ancestor",
+          "latency_ms": 10306,
+          "prompt_tokens": 2183,
+          "completion_tokens": 1213,
+          "total_tokens": 3396
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The 'YouTube Music' chip is part of a horizontal scrollable row of filter tabs peeking at the right edge of the screen, which users can scroll horizontally to view in full.",
+          "latency_ms": 10105,
+          "prompt_tokens": 2438,
+          "completion_tokens": 210,
+          "total_tokens": 2648
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The text 'YouTube Music' is visually cut off at 'YouTube Mu' at the right screen edge (x=1080 vs origBounds right=1146), and the layout tree confirms all ancestor Row/Column containers have scrollable='false', making the",
+          "latency_ms": 10056,
+          "prompt_tokens": 3354,
+          "completion_tokens": 229,
+          "total_tokens": 3583
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The 'YouTube Music' chip is cut off at the right screen edge as part of a horizontally scrollable row of source tabs (网易云, Bilibili, YouTube Music); this is normal scrollable peek content that can be revealed by horizont",
+          "latency_ms": 3740,
+          "prompt_tokens": 801,
+          "completion_tokens": 210,
+          "total_tokens": 1011
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Text 'YouTube Music' has origBounds width to x=1146 but is clipped to the screen edge at x=1080 (visible 'YouTube Mu'), and no ancestor is scrollable (all scrollable=false), so the cut glyphs cannot be recovered by s",
+          "latency_ms": 4950,
+          "prompt_tokens": 1747,
+          "completion_tokens": 333,
+          "total_tokens": 2080
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The 'YouTube Music' chip is part of a horizontally scrollable source-tab row, and its label is clipped only by the right screen edge (peek content). The user can scroll the row horizontally to reveal the full text, so th",
+          "latency_ms": 4920,
+          "prompt_tokens": 801,
+          "completion_tokens": 646,
+          "total_tokens": 1447
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The visual crop shows the text cut off as 'YouTube Mu' at the right screen edge, and the tree confirms target origBounds width 295px ([851..1146]) is clipped to 229px ([851..1080]) with no scrollable ancestor, so the tra",
+          "latency_ms": 3187,
+          "prompt_tokens": 1747,
+          "completion_tokens": 379,
+          "total_tokens": 2126
+        }
+      },
+      "s2_exact": "truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W14_D23_Symbolu": {
+      "wid": "W14_D23_Symbolu",
+      "app": "Symbolu",
+      "repo": "https://github.com/awaLiny2333/Symbolu_NEXT",
+      "commit": "4ed94bc47184a101e50f0cf5af58075052c03ecd",
+      "truth": "truncated",
+      "subcat": "wild_pos_overflow",
+      "type": "Button",
+      "box": [
+        882,
+        2378,
+        1224,
+        2513
+      ],
+      "oob": true,
+      "has_scroll_anc": false,
+      "s2": "truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The rightmost chip extends beyond the screen edge in a horizontally scrollable row. Its partially visible text is normal scrollable peek content, not permanent clipping.",
+          "latency_ms": 2723,
+          "prompt_tokens": 1018,
+          "completion_tokens": 46,
+          "total_tokens": 1064
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The close-up shows the button label cut off mid-glyph at the right screen edge. Its original bounds extend to x=1972 but visible bounds end at x=1224, and neither the button nor its ancestors are scrollable.",
+          "latency_ms": 2567,
+          "prompt_tokens": 1690,
+          "completion_tokens": 69,
+          "total_tokens": 1759
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The 'headpho…' chip is cut off at the right screen edge as part of a horizontally scrollable chip row, so it is peek content the user can scroll to reveal in full. The text is not permanently clipped inside its own conta",
+          "latency_ms": 9791,
+          "prompt_tokens": 1238,
+          "completion_tokens": 269,
+          "total_tokens": 1507
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The close-up shows the label \"headpho…\" cut off mid-word at the red box edge, and the tree confirms the Button's origBounds width of 1090 was compressed to 342 ([882,2378][1224,2513]) inside a non-scrollable Row, so the ",
+          "latency_ms": 5043,
+          "prompt_tokens": 2195,
+          "completion_tokens": 430,
+          "total_tokens": 2625
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted chip extends past the right viewport edge as part of a horizontally scrollable row of chips, making the partial cut-off normal scrollable peek content rather than permanent text truncation.",
+          "latency_ms": 15357,
+          "prompt_tokens": 2438,
+          "completion_tokens": 558,
+          "total_tokens": 2996
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The button text 'headphones_badge_checkmark_shield_filled_battery_filled' is visibly cut off mid-glyph ('headpho') at the right screen edge, and the layout tree shows its origBounds extend to x=1972 (clipped at bounds x=",
+          "latency_ms": 9813,
+          "prompt_tokens": 3063,
+          "completion_tokens": 381,
+          "total_tokens": 3444
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The 'headpho…' chip is cut off at the right screen edge as part of a horizontally scrollable row of tag chips (the adjacent text field also shows left-edge peek), so the hidden content is normal scrollable peek rather th",
+          "latency_ms": 4693,
+          "prompt_tokens": 870,
+          "completion_tokens": 249,
+          "total_tokens": 1119
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The button's text is visibly cut at the screen's right edge ('headpho...'), and the tree confirms clipping: bounds width ends at 1224 while origBounds extends to 1972, with no scrollable ancestor (Row/Column/root all scr",
+          "latency_ms": 3615,
+          "prompt_tokens": 1733,
+          "completion_tokens": 234,
+          "total_tokens": 1967
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted chip sits in a horizontally scrollable row of tags; its text is cut only at the right screen edge as scrollable peek content that a user can reveal by scrolling, not a permanent clip of the glyph.",
+          "latency_ms": 13228,
+          "prompt_tokens": 870,
+          "completion_tokens": 1693,
+          "total_tokens": 2563
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The target Button's origBounds [882,2378][1972,2513] extend far beyond the screen width (1224) while its visible bounds are clipped to [882,2378][1224,2513], and no ancestor is scrollable; the close-up confirms the glyph",
+          "latency_ms": 6101,
+          "prompt_tokens": 1733,
+          "completion_tokens": 446,
+          "total_tokens": 2179
+        }
+      },
+      "s2_exact": "truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W15_D28_OpenBitFun": {
+      "wid": "W15_D28_OpenBitFun",
+      "app": "OpenBitFun",
+      "repo": "https://github.com/openBitFun/OpenBitFun",
+      "commit": "daa589cb30770e3f433918fc0c9bd1a555c676b3",
+      "truth": "truncated",
+      "subcat": "wild_pos_invisible",
+      "type": "TextArea",
+      "box": [
+        82,
+        2082,
+        1143,
+        2467
+      ],
+      "oob": false,
+      "has_scroll_anc": false,
+      "s2": "not_truncated",
+      "s2_plus": "not_truncated",
+      "gpt63_astra": {
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The crop shows only four lines ending in repeated digits, while the runtime text continues through OMEGA and several Chinese sentences. The TextArea and all its ancestors are marked non-scrollable, indicating the remaini",
+          "latency_ms": 3552,
+          "prompt_tokens": 2639,
+          "completion_tokens": 90,
+          "total_tokens": 2729
+        },
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "All visible characters are fully rendered, with the long alphanumeric text wrapping normally across multiple lines. No glyphs are clipped at the input field boundaries.",
+          "latency_ms": 8220,
+          "prompt_tokens": 1738,
+          "completion_tokens": 45,
+          "total_tokens": 1783
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The input box text wraps across four lines, and every glyph is fully visible within the container with no clipping at any edge. Any additional content in the multi-line input would be reachable by normal scrolling.",
+          "latency_ms": 6534,
+          "prompt_tokens": 2012,
+          "completion_tokens": 155,
+          "total_tokens": 2167
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The target is an editable TextArea whose bounds equal its origBounds, so the long draft text simply overflows into the field's internal scroll area. The visible four lines are fully rendered with no partially clipped gly",
+          "latency_ms": 9516,
+          "prompt_tokens": 3253,
+          "completion_tokens": 388,
+          "total_tokens": 3641
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "All four lines of text inside the input field are completely rendered with clear horizontal and vertical padding, showing no clipped glyphs or cut-off UI elements.",
+          "latency_ms": 10830,
+          "prompt_tokens": 2438,
+          "completion_tokens": 322,
+          "total_tokens": 2760
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "Visually, all four visible lines inside the TextArea have clean margins with no clipped glyphs, and its bounds match origBounds ([82,2082][1143,2467]); the remaining lines of the multi-line draft are normal scrollable in",
+          "latency_ms": 12629,
+          "prompt_tokens": 3246,
+          "completion_tokens": 781,
+          "total_tokens": 4027
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The input box text wraps across three lines and all glyphs, including the final '1' on each line, are fully visible within the red box with margin to spare; no characters are clipped at any edge.",
+          "latency_ms": 4012,
+          "prompt_tokens": 1462,
+          "completion_tokens": 178,
+          "total_tokens": 1640
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The TextArea's full text (long ALPHA...1 run ending in OMEGA plus two more Chinese lines) is far longer than the ~4 lines rendered inside the red box, and the tree shows scrollable=false with bounds==origBounds ([82,2082",
+          "latency_ms": 8662,
+          "prompt_tokens": 2720,
+          "completion_tokens": 553,
+          "total_tokens": 3273
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The input text wraps across multiple lines within the box, and all glyphs (including the trailing '1's) end before the container's right edge with whitespace remaining; no character is clipped.",
+          "latency_ms": 3266,
+          "prompt_tokens": 1462,
+          "completion_tokens": 423,
+          "total_tokens": 1885
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The TextArea's full text (ALPHA…OMEGA plus the multi-line Chinese draft) exceeds the fixed-height box [82,2082][1143,2467]; the tree reports scrollable=false with bounds==origBounds, so the overflowed lines are permanent",
+          "latency_ms": 42254,
+          "prompt_tokens": 2720,
+          "completion_tokens": 3207,
+          "total_tokens": 5927
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W16_D30_SiteMark": {
+      "wid": "W16_D30_SiteMark",
+      "app": "Site Mark",
+      "repo": "https://github.com/WikG1018/site-mark",
+      "commit": "aab5b71eeb50dd157fe8ca3cf903e0d82c305c1e",
+      "truth": "truncated",
+      "subcat": "wild_pos_invisible",
+      "type": "Text",
+      "box": [
+        529,
+        872,
+        1120,
+        923
+      ],
+      "oob": false,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "not_truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "All green Chinese characters are fully visible within the red rectangle, with clear spacing around the text and no clipped glyphs.",
+          "latency_ms": 3135,
+          "prompt_tokens": 1114,
+          "completion_tokens": 39,
+          "total_tokens": 1153
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The visible text ends at “长名”, while the runtime Text value continues with “称项目用于记录卡末尾文字显示检查”. The fixed single-line bounds and non-scrollable ancestors indicate the missing suffix cannot be recovered by scrolling.",
+          "latency_ms": 2597,
+          "prompt_tokens": 2734,
+          "completion_tokens": 69,
+          "total_tokens": 2803
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The green label text \"离线夹具：城市工程现场长名\" is fully rendered and legible inside the red box with all glyphs intact; the red rectangle is just the audit highlight, and the \"...\" in the title line above is an intentional ellipsi",
+          "latency_ms": 7591,
+          "prompt_tokens": 1330,
+          "completion_tokens": 383,
+          "total_tokens": 1713
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The 1:1 crop shows the green title stopping at \"离线夹具：城市工程现场长名\" with no ellipsis, mid-phrase, while the tree gives the Text node a single-line box [529,872][1120,923] holding a 33-character string. No ancestor in the chai",
+          "latency_ms": 6202,
+          "prompt_tokens": 3572,
+          "completion_tokens": 502,
+          "total_tokens": 4074
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "All characters and punctuation in the highlighted green text ('离线夹具：城市工程现场长名') are completely visible with ample margin and no glyph clipping.",
+          "latency_ms": 12562,
+          "prompt_tokens": 2438,
+          "completion_tokens": 384,
+          "total_tokens": 2822
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The runtime layout tree shows the Text node contains the full 30-character string '离线夹具：城市工程现场长名称项目用于记录卡末尾文字显示检查' inside a non-scrollable container, whereas the 1:1 screenshot reveals that only '离线夹具：城市工程现场长名' is visible",
+          "latency_ms": 11058,
+          "prompt_tokens": 3794,
+          "completion_tokens": 415,
+          "total_tokens": 4209
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The green title text '离线夹具：城市工程现场长名' is fully rendered within the red box, with the final glyph '名' complete and trailing whitespace before the box edge; no glyphs are clipped.",
+          "latency_ms": 4824,
+          "prompt_tokens": 927,
+          "completion_tokens": 278,
+          "total_tokens": 1205
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Text node's full string '离线夹具：城市工程现场长名称项目用于记录卡末尾文字显示检查' is confined to a single-line box [529,872][1120,923] (height 51 vs the 110px two-line sibling), and the 1:1 crop shows it hard-cut after '…现场长名' at the right ed",
+          "latency_ms": 5224,
+          "prompt_tokens": 3003,
+          "completion_tokens": 338,
+          "total_tokens": 3341
+        }
+      },
+      "qwen4_35b": {
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The target Text node has a single-line height (bounds [529,872][1120,923]) but its full string is much longer; the 1:1 crop shows glyphs cut at the right edge ('...城市工程现场长名') with the remainder permanently hidden, and no",
+          "latency_ms": 5322,
+          "prompt_tokens": 3003,
+          "completion_tokens": 333,
+          "total_tokens": 3336
+        },
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The green text line is fully rendered within the card's content area with margin to the right edge; no glyphs are clipped mid-character, so the text is completely visible.",
+          "latency_ms": 18615,
+          "prompt_tokens": 927,
+          "completion_tokens": 1439,
+          "total_tokens": 2366
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W17_D37_MovieClaw": {
+      "wid": "W17_D37_MovieClaw",
+      "app": "MovieClaw",
+      "repo": "https://github.com/movieclaw/MovieClaw",
+      "commit": "656e4ee5cdc6a26a1cf4c79e7847919612cb8d7f",
+      "truth": "truncated",
+      "subcat": "wild_pos_invisible",
+      "type": "Text",
+      "box": [
+        54,
+        175,
+        189,
+        237
+      ],
+      "oob": false,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "not_truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The back arrow icon is fully visible within the red rectangle, with no part of the glyph clipped.",
+          "latency_ms": 2638,
+          "prompt_tokens": 922,
+          "completion_tokens": 35,
+          "total_tokens": 957
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The close-up shows a complete back-arrow icon with no clipped strokes. The target’s bounds and origBounds are identical [54,175][189,237] and fully contained within its parent row, indicating no geometric clipping.",
+          "latency_ms": 2687,
+          "prompt_tokens": 2482,
+          "completion_tokens": 67,
+          "total_tokens": 2549
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The target is the back button, and its chevron glyph is fully rendered and centered with no glyph cut-off; the red box edge merely crosses the circular button background, and any partial adjacent circle is annotation-bou",
+          "latency_ms": 5651,
+          "prompt_tokens": 1132,
+          "completion_tokens": 336,
+          "total_tokens": 1468
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows the back chevron icon fully rendered and legible inside the red box, with only empty background padding around it. The tree confirms the Text bounds [54,175][189,237] exactly equal origBounds with no c",
+          "latency_ms": 5400,
+          "prompt_tokens": 3299,
+          "completion_tokens": 271,
+          "total_tokens": 3570
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The back arrow icon inside the red bounding box and the adjacent title text ('离线电影库') are completely visible without any cut-off glyphs or clipped content.",
+          "latency_ms": 17584,
+          "prompt_tokens": 2438,
+          "completion_tokens": 382,
+          "total_tokens": 2820
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "Visually, the back arrow icon inside the red bounding box is completely intact with no text glyphs cut off, and the runtime layout tree confirms that the target node's bounds ([54,175][189,237]) match its origBounds ([54",
+          "latency_ms": 12006,
+          "prompt_tokens": 3752,
+          "completion_tokens": 1021,
+          "total_tokens": 4773
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The back-arrow chevron glyph inside the red box is fully visible and intact; the rectangle edges only cut empty background/button whitespace, not any text or icon content.",
+          "latency_ms": 3069,
+          "prompt_tokens": 792,
+          "completion_tokens": 119,
+          "total_tokens": 911
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The back-chevron glyph inside the red box is fully rendered with no cut edges; the gray circle extending past the box is only a touch ripple overlay. Tree confirms target bounds equal origBounds ([54,175][189,237]) with ",
+          "latency_ms": 5409,
+          "prompt_tokens": 2792,
+          "completion_tokens": 308,
+          "total_tokens": 3100
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The target element is a back-arrow icon enclosed in the red box, and the chevron glyph is fully rendered with no clipping at the container edges. The faint partial shape to the right is background/highlight, not cut-off ",
+          "latency_ms": 2288,
+          "prompt_tokens": 792,
+          "completion_tokens": 268,
+          "total_tokens": 1060
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "Target bounds equal origBounds ([54,175][189,237]) with no clipping offset and non-scrollable ancestors, and the 1:1 crop shows the back-chevron glyph fully rendered inside the red box; only empty circular-button backgro",
+          "latency_ms": 12835,
+          "prompt_tokens": 2792,
+          "completion_tokens": 819,
+          "total_tokens": 3611
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W18_D39_ZhihuTail": {
+      "wid": "W18_D39_ZhihuTail",
+      "app": "知乎++",
+      "repo": "https://github.com/zhuoyi233/zhihu-plus-plus-HMOS",
+      "commit": "24cd2c2e5e16c9845ca3fdd30984f1f0fa76816f",
+      "truth": "truncated",
+      "subcat": "wild_pos_invisible",
+      "type": "Text",
+      "box": [
+        40,
+        2365,
+        1184,
+        2466
+      ],
+      "oob": false,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "not_truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The floating “收起详情” button overlaps the final line of text, obscuring several characters. This is a UI overlap defect rather than normal scrollable clipping.",
+          "latency_ms": 3524,
+          "prompt_tokens": 1316,
+          "completion_tokens": 47,
+          "total_tokens": 1363
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The floating “收起详情” button visibly obscures the upper portions of the final characters on the right. The target bounds match origBounds, and the inner Scroll is non-scrollable with content ending at y=2466, so the overla",
+          "latency_ms": 2906,
+          "prompt_tokens": 2790,
+          "completion_tokens": 76,
+          "total_tokens": 2866
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The final line of body text runs underneath the floating \"收起详情\" button, which overlays and cuts off the remaining glyphs mid-stroke with no ellipsis or scrollable peek. The occluded characters cannot be read in full in t",
+          "latency_ms": 12940,
+          "prompt_tokens": 1572,
+          "completion_tokens": 1192,
+          "total_tokens": 2764
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "In the 1:1 crop, the floating '收起详情' button covers the upper halves of the last glyphs '示到右侧。', so they cannot be read. The tree shows this Text [40,2365][1184,2466] is the final child of a non-scrollable Scroll/Column w",
+          "latency_ms": 9938,
+          "prompt_tokens": 3612,
+          "completion_tokens": 408,
+          "total_tokens": 4020
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The floating '收起详情' pill button overlaps the last line of text inside the red bounding box, permanently clipping and occluding the final characters ('到右侧') of the line.",
+          "latency_ms": 10593,
+          "prompt_tokens": 2438,
+          "completion_tokens": 295,
+          "total_tokens": 2733
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "Visually, the floating '^ 收起详情' button overlaps and occludes the right end ('到右侧') of the target text '末行标记：这段正文应该完整显示到右侧。'. In the layout tree, the Scroll container has scrollable='false' and the ListItem bottom (2466) ",
+          "latency_ms": 11157,
+          "prompt_tokens": 3690,
+          "completion_tokens": 610,
+          "total_tokens": 4300
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The final line's text glyphs on the right are occluded/clipped by the floating '收起详情' button overlay, permanently hiding part of the sentence rather than showing empty whitespace or scrollable peek content.",
+          "latency_ms": 5746,
+          "prompt_tokens": 1120,
+          "completion_tokens": 212,
+          "total_tokens": 1332
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The target Text bounds [40,2365][1184,2466] equal origBounds with no clip and sit fully inside the scrollable List (bottom 2776), so no layout clipping occurs; the right-end glyphs are merely occluded by the floating '收起",
+          "latency_ms": 7522,
+          "prompt_tokens": 2988,
+          "completion_tokens": 451,
+          "total_tokens": 3439
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The trailing glyphs after \"显示\" (the words \"到右侧。\") are clipped at the container edge / overlapped by the floating button and cannot be viewed in full, with no ellipsis indicating intentional truncation.",
+          "latency_ms": 8013,
+          "prompt_tokens": 1120,
+          "completion_tokens": 715,
+          "total_tokens": 1835
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "Layout tree shows the target Text bounds [40,2365][1184,2466] equal to its origBounds with no parent clip shrinking it, so no layout clipping occurs; the right-side glyphs in the 1:1 crop are obscured by the floating '收起",
+          "latency_ms": 30721,
+          "prompt_tokens": 2988,
+          "completion_tokens": 2425,
+          "total_tokens": 5413
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W19_D42_TiebaIcon": {
+      "wid": "W19_D42_TiebaIcon",
+      "app": "贴吧轻量版",
+      "repo": "https://github.com/137458/tieba-lite-harmony",
+      "commit": "22be3d2dc7442770a37fd3aedf426097a5dc21c4",
+      "truth": "truncated",
+      "subcat": "wild_pos_invisible",
+      "type": "Image",
+      "box": [
+        1117,
+        172,
+        1212,
+        280
+      ],
+      "oob": false,
+      "has_scroll_anc": false,
+      "s2": "not_truncated",
+      "s2_plus": "not_truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted region contains only empty background, with no visible text or UI content being clipped.",
+          "latency_ms": 2570,
+          "prompt_tokens": 907,
+          "completion_tokens": 33,
+          "total_tokens": 940
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted region contains only blank background, with no visibly clipped glyphs or image content. The target Image has identical bounds and origBounds [1117,172][1212,280], confirming no geometric clipping.",
+          "latency_ms": 2371,
+          "prompt_tokens": 1869,
+          "completion_tokens": 65,
+          "total_tokens": 1934
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red box contains only empty background with no text glyphs or component content, so nothing is clipped.",
+          "latency_ms": 4845,
+          "prompt_tokens": 1117,
+          "completion_tokens": 50,
+          "total_tokens": 1167
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The red box contains only empty background with no visible glyphs or icon content, so nothing is clipped. In the tree, the Image's bounds [1117,172][1212,280] equal its origBounds and lie fully within the parent Row's bo",
+          "latency_ms": 3813,
+          "prompt_tokens": 2475,
+          "completion_tokens": 121,
+          "total_tokens": 2596
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red bounding box in the top-right header contains only empty background whitespace, with no text glyphs or visible UI content clipped.",
+          "latency_ms": 9175,
+          "prompt_tokens": 2438,
+          "completion_tokens": 227,
+          "total_tokens": 2665
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The red box highlights an empty Image node containing only uniform background whitespace with no visible text or UI content cut off, and its bounds ([1117,172][1212,280]) match its origBounds without clipping.",
+          "latency_ms": 9871,
+          "prompt_tokens": 3291,
+          "completion_tokens": 345,
+          "total_tokens": 3636
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red-boxed region contains only empty background whitespace with no text glyphs or component content, so nothing is clipped.",
+          "latency_ms": 2498,
+          "prompt_tokens": 779,
+          "completion_tokens": 76,
+          "total_tokens": 855
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows only empty background inside the red box with no cut glyphs, and the tree confirms the target Image bounds [1117,172][1212,280] equal origBounds and lie fully within the non-scrollable TitleBar/Row, so",
+          "latency_ms": 4073,
+          "prompt_tokens": 2006,
+          "completion_tokens": 218,
+          "total_tokens": 2224
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red box highlights an empty background area in the top-right corner with no text glyphs or component content inside it, so there is nothing being clipped.",
+          "latency_ms": 2997,
+          "prompt_tokens": 779,
+          "completion_tokens": 171,
+          "total_tokens": 950
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The target Image's bounds [1117,172][1212,280] equal its origBounds with no clip and not scrollable; the 1:1 crop shows only empty background whitespace inside the red box, so no glyphs or content are cut off.",
+          "latency_ms": 4882,
+          "prompt_tokens": 2006,
+          "completion_tokens": 274,
+          "total_tokens": 2280
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W20_D03_AfterFix": {
+      "wid": "W20_D03_AfterFix",
+      "app": "CampusFlow",
+      "repo": "https://github.com/lengyu888/CampusFlow",
+      "commit": "4e34ae5b237851bd4985676936efc68a9609ee96",
+      "truth": "not_truncated",
+      "subcat": "wild_neg_postfix",
+      "type": "Image",
+      "box": [
+        107,
+        599,
+        973,
+        1575
+      ],
+      "oob": true,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The map, title, QR code, and route overlay are fully contained within the red rectangle. No text or component content is visibly clipped by the UI boundaries.",
+          "latency_ms": 3477,
+          "prompt_tokens": 2352,
+          "completion_tokens": 47,
+          "total_tokens": 2399
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The map image is clipped at the bottom, cutting through street and map details. Its original bounds extend to y=2058, but the non-scrollable Stack restricts it to y=1575, permanently hiding 483 pixels that outer scrollin",
+          "latency_ms": 4117,
+          "prompt_tokens": 3437,
+          "completion_tokens": 86,
+          "total_tokens": 3523
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The campus map image is fully displayed within its container. The title, logo, QR code and map edges are all intact, and any cut-off labels at the map's edges are part of the original source image rather than UI clipping",
+          "latency_ms": 8999,
+          "prompt_tokens": 2716,
+          "completion_tokens": 84,
+          "total_tokens": 2800
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The target Image's origBounds extend to y=2058 but it is clipped to y=1575 by its non-scrollable parent Stack, so about 483px of image content is permanently hidden. Visually, the map's bottom row of roads and buildings ",
+          "latency_ms": 22092,
+          "prompt_tokens": 4236,
+          "completion_tokens": 1139,
+          "total_tokens": 5375
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The entire campus map image, title header, QR code, and route overlay inside the red bounding box are completely visible with no text glyphs or UI content cut off.",
+          "latency_ms": 13763,
+          "prompt_tokens": 2438,
+          "completion_tokens": 256,
+          "total_tokens": 2694
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "Although the Image node's origBounds ([107,599][973,2058]) extends below its Stack container bounds ([107,599][973,1575]), the 1:1 close-up shows the entire campus map graphic—including its top header, bottom road border",
+          "latency_ms": 13383,
+          "prompt_tokens": 3388,
+          "completion_tokens": 838,
+          "total_tokens": 4226
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The map image and all its text labels (title, building numbers, gate names, QR code) are fully visible within the red box; no glyphs or component content are clipped at the container edge.",
+          "latency_ms": 4510,
+          "prompt_tokens": 1994,
+          "completion_tokens": 180,
+          "total_tokens": 2174
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The target Image has origBounds [107,599][973,2058] but is clipped to bounds [107,599][973,1575] by its non-scrollable Stack parent, hiding ~483px of the map's bottom; visually the map's lower roads/labels are sliced at ",
+          "latency_ms": 8230,
+          "prompt_tokens": 3405,
+          "completion_tokens": 484,
+          "total_tokens": 3889
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "All map content inside the red box, including the title '杭电地图', logo, QR code, and building labels, is fully rendered and visible; no glyphs are permanently clipped at the container edges.",
+          "latency_ms": 3906,
+          "prompt_tokens": 1994,
+          "completion_tokens": 435,
+          "total_tokens": 2429
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows the map fully rendered—including the '杭电地图' title, QR code, all building labels, and the bottom '南大门/2号大街' road with its closing tan border—inside the red box, so no glyphs are cut. Although the Image'",
+          "latency_ms": 19889,
+          "prompt_tokens": 3405,
+          "completion_tokens": 1435,
+          "total_tokens": 4840
+        }
+      },
+      "s2_exact": "truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W21_D07_AfterFix": {
+      "wid": "W21_D07_AfterFix",
+      "app": "武科大助手",
+      "repo": "https://github.com/gqy114/WUST-Helper-Harmony",
+      "commit": "2dad1d10a00376e82ea42f31bcf2905ebfdf4e44",
+      "truth": "not_truncated",
+      "subcat": "wild_neg_postfix",
+      "type": "Text",
+      "box": [
+        94,
+        469,
+        705,
+        556
+      ],
+      "oob": false,
+      "has_scroll_anc": false,
+      "s2": "not_truncated",
+      "s2_plus": "not_truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The route text “青山 → 黄家湖” is fully visible within the red rectangle, with no clipped glyphs or missing content.",
+          "latency_ms": 3338,
+          "prompt_tokens": 1145,
+          "completion_tokens": 43,
+          "total_tokens": 1188
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "All characters and the arrow in “青山 → 黄家湖” are fully visible, with ample whitespace on the right. The target bounds match origBounds exactly, confirming no clipping by its ancestors.",
+          "latency_ms": 3034,
+          "prompt_tokens": 1955,
+          "completion_tokens": 62,
+          "total_tokens": 2017
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The route text \"青山 → 黄家湖\" is rendered in full inside the red box, with the red outline only bounding a bit of extra green background on the right and no glyphs clipped.",
+          "latency_ms": 6049,
+          "prompt_tokens": 1360,
+          "completion_tokens": 122,
+          "total_tokens": 1482
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The text '青山 → 黄家湖' is fully rendered with complete glyphs and ample empty space to the right within the box. In the tree, the Text bounds [94,469][705,556] match its origBounds and fit inside the parent Column, so no cl",
+          "latency_ms": 3926,
+          "prompt_tokens": 2507,
+          "completion_tokens": 119,
+          "total_tokens": 2626
+        }
+      },
+      "gemini4": {
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The full text '青山 → 黄家湖' is completely visible within the target box with ample padding, and the layout tree confirms bounds ([94,469][705,556]) match origBounds without any clipping.",
+          "latency_ms": 12563,
+          "prompt_tokens": 3176,
+          "completion_tokens": 353,
+          "total_tokens": 3529
+        },
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The entire route label '青山 → 黄家湖' is completely visible within the red bounding box with ample empty background space on the right and no clipped characters.",
+          "latency_ms": 28815,
+          "prompt_tokens": 2438,
+          "completion_tokens": 140,
+          "total_tokens": 2578
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The text '青山 → 黄家湖' is fully visible within the red box with trailing empty whitespace; no glyphs are clipped at the container edge.",
+          "latency_ms": 3156,
+          "prompt_tokens": 962,
+          "completion_tokens": 83,
+          "total_tokens": 1045
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The text '青山 → 黄家湖' is fully rendered with trailing whitespace inside the red box; target bounds equal origBounds ([94,469][705,556]) with no scrollable/clip ancestors, so no glyphs are cut off.",
+          "latency_ms": 2495,
+          "prompt_tokens": 1997,
+          "completion_tokens": 121,
+          "total_tokens": 2118
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "All glyphs in the highlighted element '青山 → 黄家湖' are fully rendered and visible, with only empty background whitespace at the right edge before the bus icon; no text is clipped.",
+          "latency_ms": 2223,
+          "prompt_tokens": 962,
+          "completion_tokens": 240,
+          "total_tokens": 1202
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows the full text '青山 → 黄家湖' with all glyphs intact and trailing whitespace inside the red box; tree confirms bounds equal origBounds ([94,469][705,556]) with no clip or scroll, so no content is cut off.",
+          "latency_ms": 2455,
+          "prompt_tokens": 1997,
+          "completion_tokens": 273,
+          "total_tokens": 2270
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W22_D09_AfterFix": {
+      "wid": "W22_D09_AfterFix",
+      "app": "知乎++",
+      "repo": "https://github.com/zhuoyi233/zhihu-plus-plus-HMOS",
+      "commit": "85b5bdeb207537cd6242916b4d6e25b5a4758bfc",
+      "truth": "not_truncated",
+      "subcat": "wild_neg_postfix",
+      "type": "TextInput",
+      "box": [
+        298,
+        983,
+        543,
+        1118
+      ],
+      "oob": false,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "not_truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The hexadecimal color value '#0066FF' is fully visible within the rounded field, with sufficient padding and no clipped glyphs.",
+          "latency_ms": 3472,
+          "prompt_tokens": 1032,
+          "completion_tokens": 41,
+          "total_tokens": 1073
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The full text '#0066FF' is visible with ample padding on both sides and no clipped glyphs. The TextInput bounds match its origBounds exactly, confirming no geometric clipping.",
+          "latency_ms": 2814,
+          "prompt_tokens": 2247,
+          "completion_tokens": 59,
+          "total_tokens": 2306
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The hex value \"#0066FF\" is fully visible inside its rounded pill container, and no glyphs are cut off at any edge.",
+          "latency_ms": 3910,
+          "prompt_tokens": 1252,
+          "completion_tokens": 64,
+          "total_tokens": 1316
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows the full string \"#0066FF\" rendered completely inside the rounded pill with no glyph cut off, and the tree shows the TextInput's bounds match its origBounds ([298,983][543,1118]) with scrollable=true, s",
+          "latency_ms": 5698,
+          "prompt_tokens": 2951,
+          "completion_tokens": 420,
+          "total_tokens": 3371
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The hex color value '#0066FF' inside the red bounding box is completely visible with ample padding around the glyphs and no clipping.",
+          "latency_ms": 11060,
+          "prompt_tokens": 2438,
+          "completion_tokens": 289,
+          "total_tokens": 2727
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The TextInput text '#0066FF' is completely visible with ample padding inside the rounded pill container in the close-up screenshot, and its layout bounds ([298,983][543,1118]) exactly match its origBounds with no clippin",
+          "latency_ms": 11381,
+          "prompt_tokens": 3481,
+          "completion_tokens": 368,
+          "total_tokens": 3849
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The hex value '#0066FF' inside the red box is fully visible with adequate padding on all sides; no glyphs are cut off or clipped.",
+          "latency_ms": 2741,
+          "prompt_tokens": 882,
+          "completion_tokens": 94,
+          "total_tokens": 976
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The close-up shows the full string '#0066FF' rendered with padding on both sides inside the field, and the tree confirms target bounds equal origBounds ([298,983][543,1118]) with no clipping, so no glyphs are cut off.",
+          "latency_ms": 3492,
+          "prompt_tokens": 2453,
+          "completion_tokens": 143,
+          "total_tokens": 2596
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The hex value '#0066FF' is fully rendered with all glyphs visible inside the gray pill container, surrounded by padding whitespace; no characters are clipped.",
+          "latency_ms": 4148,
+          "prompt_tokens": 882,
+          "completion_tokens": 262,
+          "total_tokens": 1144
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows the full glyph string '#0066FF' completely visible inside the red box with no cut characters. Tree evidence confirms target bounds equal origBounds ([298,983][543,1118]), so no clipping is applied to t",
+          "latency_ms": 4753,
+          "prompt_tokens": 2453,
+          "completion_tokens": 233,
+          "total_tokens": 2686
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W23_D19_AfterFix": {
+      "wid": "W23_D19_AfterFix",
+      "app": "NeriPlayer",
+      "repo": "https://github.com/suyunxing/NeriPlayer-HarmonyOS",
+      "commit": "efe39a47ab768e74013b959bc7729d4a10d8915a",
+      "truth": "not_truncated",
+      "subcat": "wild_neg_postfix",
+      "type": "Text",
+      "box": [
+        182,
+        687,
+        477,
+        738
+      ],
+      "oob": false,
+      "has_scroll_anc": false,
+      "s2": "not_truncated",
+      "s2_plus": "not_truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The entire 'YouTube Music' label is visible within the red rectangle, with no clipped or missing glyphs.",
+          "latency_ms": 3385,
+          "prompt_tokens": 1006,
+          "completion_tokens": 38,
+          "total_tokens": 1044
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The full “YouTube Music” label is visible, with all glyphs intact and whitespace around the text. The target bounds match origBounds exactly and fit entirely within the parent Row, confirming no clipping.",
+          "latency_ms": 3250,
+          "prompt_tokens": 1729,
+          "completion_tokens": 63,
+          "total_tokens": 1792
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The label \"YouTube Music\" is fully visible within the chip. All glyphs are intact, with no clipping at the edges and no ellipsis.",
+          "latency_ms": 5452,
+          "prompt_tokens": 1220,
+          "completion_tokens": 69,
+          "total_tokens": 1289
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows the full label \"YouTube Music\" with all glyphs intact and no edge cuts. In the tree, the Text bounds [182,687][477,738] equal its origBounds and sit well inside the parent Row [54,645][524,780], so no ",
+          "latency_ms": 6615,
+          "prompt_tokens": 2254,
+          "completion_tokens": 128,
+          "total_tokens": 2382
+        }
+      },
+      "gemini4": {
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "Visually, the entire 'YouTube Music' label is cleanly rendered inside the red bounding box without any clipped glyphs or ellipsis. In the layout tree, the Text node's bounds ([182,687][477,738]) exactly match its origBou",
+          "latency_ms": 9645,
+          "prompt_tokens": 3116,
+          "completion_tokens": 477,
+          "total_tokens": 3593
+        },
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The text 'YouTube Music' inside the red bounding box is completely visible with all characters fully intact and ample padding within its button container.",
+          "latency_ms": 29412,
+          "prompt_tokens": 2438,
+          "completion_tokens": 340,
+          "total_tokens": 2778
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The full label 'YouTube Music' is completely visible within the red box, including the final 'c'; no glyphs are clipped.",
+          "latency_ms": 2836,
+          "prompt_tokens": 855,
+          "completion_tokens": 104,
+          "total_tokens": 959
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows the full text 'YouTube Music' with complete glyphs and trailing whitespace; tree confirms target bounds equal origBounds [182,687][477,738] with no scrollable/clip ancestors cutting content.",
+          "latency_ms": 2801,
+          "prompt_tokens": 1792,
+          "completion_tokens": 105,
+          "total_tokens": 1897
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The full text 'YouTube Music' is completely visible within the highlighted pill container, with all glyphs intact and adequate margin on the right; no character is clipped.",
+          "latency_ms": 4037,
+          "prompt_tokens": 855,
+          "completion_tokens": 197,
+          "total_tokens": 1052
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The close-up shows the full 'YouTube Music' text with no cut glyphs, and the tree confirms target bounds [182,687][477,738] equal origBounds and fit inside the parent Row [54,645][524,780] with no scrollable clipping anc",
+          "latency_ms": 2248,
+          "prompt_tokens": 1792,
+          "completion_tokens": 302,
+          "total_tokens": 2094
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W24_D21_AfterFix": {
+      "wid": "W24_D21_AfterFix",
+      "app": "Petrelgram",
+      "repo": "https://github.com/miramira8295/Petrelgram",
+      "commit": "20afe1d9256f56e2c0bbd029ccc09f19d2d9010e",
+      "truth": "not_truncated",
+      "subcat": "wild_neg_postfix",
+      "type": "Button",
+      "box": [
+        60,
+        2219,
+        1019,
+        2368
+      ],
+      "oob": false,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "not_truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The button label “复制” is fully visible with ample padding, and no glyphs or button edges are clipped.",
+          "latency_ms": 2426,
+          "prompt_tokens": 1210,
+          "completion_tokens": 38,
+          "total_tokens": 1248
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The centered “复制” label and rounded button are fully visible with no clipped glyphs. The button’s bounds exactly match its origBounds and lie entirely within the parent container.",
+          "latency_ms": 2546,
+          "prompt_tokens": 2064,
+          "completion_tokens": 57,
+          "total_tokens": 2121
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The blue button and its white label \"复制\" are fully visible and centered within the red box, with the entire pill shape intact and no glyphs clipped at any edge.",
+          "latency_ms": 4253,
+          "prompt_tokens": 1429,
+          "completion_tokens": 95,
+          "total_tokens": 1524
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The button text '复制' is fully rendered and centered within the rounded blue button with no glyphs cut off. The tree shows the button bounds [60,2219][1019,2368] match origBounds and sit within the parent Column, so no cl",
+          "latency_ms": 7968,
+          "prompt_tokens": 2636,
+          "completion_tokens": 141,
+          "total_tokens": 2777
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The text '复制' is completely visible and centered within the blue button with ample padding, showing no clipped glyphs or cut-off UI content.",
+          "latency_ms": 10926,
+          "prompt_tokens": 2438,
+          "completion_tokens": 227,
+          "total_tokens": 2665
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "Both the 1:1 close-up image and layout tree confirm that the '复制' button and its text are completely visible without any clipping, as its bounds [60,2219][1019,2368] match its origBounds [60,2219][1019,2368] and fit well",
+          "latency_ms": 8905,
+          "prompt_tokens": 3196,
+          "completion_tokens": 382,
+          "total_tokens": 3578
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The button label '复制' is fully visible and centered within the blue button, with no glyphs or component content cut off at the container edges.",
+          "latency_ms": 3282,
+          "prompt_tokens": 1008,
+          "completion_tokens": 90,
+          "total_tokens": 1098
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The button label '复制' is fully rendered and centered in the 1:1 crop with no glyph cut-off, and the target Button's bounds equal its origBounds ([60,2219][1019,2368]) within the visible screen, indicating no clipping.",
+          "latency_ms": 3171,
+          "prompt_tokens": 2100,
+          "completion_tokens": 161,
+          "total_tokens": 2261
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The button label \"复制\" is fully visible and centered within the blue button in the 1:1 crop, with no glyphs clipped by the container edges.",
+          "latency_ms": 1547,
+          "prompt_tokens": 1008,
+          "completion_tokens": 169,
+          "total_tokens": 1177
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows the button label '复制' fully centered and intact with no glyph clipping, and the layout tree confirms bounds equal origBounds ([60,2219][1019,2368]) with no scrollable clipping of the text.",
+          "latency_ms": 2285,
+          "prompt_tokens": 2100,
+          "completion_tokens": 265,
+          "total_tokens": 2365
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W25_D08_BgOnly": {
+      "wid": "W25_D08_BgOnly",
+      "app": "武科大助手",
+      "repo": "https://github.com/gqy114/WUST-Helper-Harmony",
+      "commit": "0c191270da0517dee92caed629eda88d87bfd242",
+      "truth": "not_truncated",
+      "subcat": "wild_neg_bgonly",
+      "type": "Text",
+      "box": [
+        865,
+        1169,
+        1080,
+        1302
+      ],
+      "oob": true,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The heart emoji and count “1” are fully visible. Only the reaction pill’s background extends beyond the right screen edge, with no content clipped.",
+          "latency_ms": 6986,
+          "prompt_tokens": 960,
+          "completion_tokens": 45,
+          "total_tokens": 1005
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The heart emoji and count '1' are fully visible in the native-resolution crop. Although the target's bounds are clipped by 21 pixels on the right (1101 to 1080), only background padding is affected, not the glyphs.",
+          "latency_ms": 4009,
+          "prompt_tokens": 2120,
+          "completion_tokens": 72,
+          "total_tokens": 2192
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The reaction pill (heart emoji and count \"1\") inside the red box is fully rendered with its rounded right edge visible, and no glyphs are cut off.",
+          "latency_ms": 5009,
+          "prompt_tokens": 1168,
+          "completion_tokens": 249,
+          "total_tokens": 1417
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The ❤️ 1 chip's origBounds [865,1302→1101] extend past both its non-scrollable Flex parent (right edge 986) and the screen edge, so it is clipped to 1080 and about 21px of the component is permanently lost. Visually, the",
+          "latency_ms": 9767,
+          "prompt_tokens": 2775,
+          "completion_tokens": 612,
+          "total_tokens": 3387
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The right edge of the heart reaction pill component is permanently clipped at the screen boundary due to horizontal layout overflow, cutting off its right padding and rounded border.",
+          "latency_ms": 13364,
+          "prompt_tokens": 2438,
+          "completion_tokens": 781,
+          "total_tokens": 3219
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "Although the target element's origBounds ([865,1169][1101,1302]) extends slightly past the screen edge at x=1080, the close-up confirms that both the heart emoji and the '1' glyph are completely visible and only empty pi",
+          "latency_ms": 10950,
+          "prompt_tokens": 3413,
+          "completion_tokens": 700,
+          "total_tokens": 4113
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The heart emoji and the count '1' inside the highlighted reaction chip are fully visible; only empty chip background touches the box edge, with no clipped glyphs or content.",
+          "latency_ms": 3760,
+          "prompt_tokens": 822,
+          "completion_tokens": 119,
+          "total_tokens": 941
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The ❤️ chip's origBounds right edge (1101) exceeds its clipped bounds (1080) by 21px, but the 1:1 crop shows the heart emoji and the count '1' fully rendered; only the pill's right padding/background rounded corner is cu",
+          "latency_ms": 14015,
+          "prompt_tokens": 2354,
+          "completion_tokens": 991,
+          "total_tokens": 3345
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The target pill contains a heart emoji and the count '1', both fully rendered and visible within the container with no glyph clipping; the red box edge only touches empty background.",
+          "latency_ms": 1749,
+          "prompt_tokens": 822,
+          "completion_tokens": 175,
+          "total_tokens": 997
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The target Text's origBounds right edge (1101) exceeds the screen width (1080), clipping ~21px, but the 1:1 crop shows both the heart emoji and the '1' glyph fully rendered; only the pill's right rounded background/paddi",
+          "latency_ms": 20146,
+          "prompt_tokens": 2354,
+          "completion_tokens": 1817,
+          "total_tokens": 4171
+        }
+      },
+      "s2_exact": "truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W26_D20_BgOnly": {
+      "wid": "W26_D20_BgOnly",
+      "app": "NextE",
+      "repo": "https://github.com/erosTeam/NextE",
+      "commit": "a9a2c7780f3d5744d12d9e6956955f11574830bc",
+      "truth": "not_truncated",
+      "subcat": "wild_neg_bgonly",
+      "type": "Button",
+      "box": [
+        963,
+        1395,
+        1144,
+        1490
+      ],
+      "oob": true,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The download icon and both characters of “下载” are fully visible. Only the button’s background is clipped at the right edge, without cutting off any content.",
+          "latency_ms": 2462,
+          "prompt_tokens": 960,
+          "completion_tokens": 47,
+          "total_tokens": 1007
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The download icon and both characters of “下载” are fully visible. The tree shows the button’s right edge clipped by 15 pixels (1159 to 1144), but the crop confirms that only the background padding is affected.",
+          "latency_ms": 2600,
+          "prompt_tokens": 3061,
+          "completion_tokens": 69,
+          "total_tokens": 3130
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The '下载' icon and text glyphs are fully visible inside the red box. Only the chip's rounded right background edge meets the strip's container edge, which is consistent with a horizontally scrollable action row and remove",
+          "latency_ms": 5971,
+          "prompt_tokens": 1168,
+          "completion_tokens": 254,
+          "total_tokens": 1422
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The rightmost \"下载\" button's origBounds [963,1395][1159,1490] is clamped to [963,1395][1144,1490] at its Scroll/Row parent's right edge, and that Scroll reports scrollable=false, so the ~15px overflow cannot be scrolled i",
+          "latency_ms": 25736,
+          "prompt_tokens": 4043,
+          "completion_tokens": 3741,
+          "total_tokens": 7784
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The icon and text glyphs ('下载') inside the highlighted button are completely visible and unclipped, with only the trailing edge of the pill's background container meeting the right boundary.",
+          "latency_ms": 10721,
+          "prompt_tokens": 2438,
+          "completion_tokens": 471,
+          "total_tokens": 2909
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The right rounded edge of the '下载' button is visibly sliced off (bounds right 1144 vs. origBounds 1159), and the parent Scroll container has scrollable set to 'false', preventing the clipped portion from being scrolled i",
+          "latency_ms": 11806,
+          "prompt_tokens": 4138,
+          "completion_tokens": 1055,
+          "total_tokens": 5193
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The download icon and the text '下载' inside the red box are fully visible with no glyphs cut off; the button content fits completely within its pill container.",
+          "latency_ms": 3135,
+          "prompt_tokens": 822,
+          "completion_tokens": 98,
+          "total_tokens": 920
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows the icon and both glyphs of \"下载\" fully rendered with padding inside the pill; the tree shows only a 15px right-edge reduction (bounds right 1144 vs origBounds 1159) within the non-scrollable Scroll/Row",
+          "latency_ms": 6133,
+          "prompt_tokens": 3570,
+          "completion_tokens": 323,
+          "total_tokens": 3893
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The download icon and the full text '下载' are completely visible within the highlighted button; only empty background whitespace is clipped at the red box edge, with no glyph cut off.",
+          "latency_ms": 2766,
+          "prompt_tokens": 822,
+          "completion_tokens": 352,
+          "total_tokens": 1174
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 1:1 crop shows the download icon and full '下载' glyphs completely visible inside the red box. Although the button's origBounds right edge (1159) is clipped to the parent's 1144, only trailing background/padding is los",
+          "latency_ms": 7053,
+          "prompt_tokens": 3570,
+          "completion_tokens": 528,
+          "total_tokens": 4098
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W27_D21_BgOnly": {
+      "wid": "W27_D21_BgOnly",
+      "app": "Petrelgram",
+      "repo": "https://github.com/miramira8295/Petrelgram",
+      "commit": "20afe1d9256f56e2c0bbd029ccc09f19d2d9010e",
+      "truth": "not_truncated",
+      "subcat": "wild_neg_bgonly",
+      "type": "Button",
+      "box": [
+        60,
+        2219,
+        1080,
+        2368
+      ],
+      "oob": true,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The blue button extends beyond the screen’s right edge, clipping its rounded right end. The label is fully visible, but the button itself is permanently cut off.",
+          "latency_ms": 2455,
+          "prompt_tokens": 1210,
+          "completion_tokens": 61,
+          "total_tokens": 1271
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The button’s rounded right end is visibly cut off at the screen edge, although the label 复制 is fully visible. Its original right boundary is 1140 but is clipped to 1080, and no scrollable ancestor allows recovery of the ",
+          "latency_ms": 3611,
+          "prompt_tokens": 2064,
+          "completion_tokens": 88,
+          "total_tokens": 2152
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The button label \"复制\" is rendered in full with all glyphs visible and unclipped, centered inside the blue button; only the button's empty right-side background/edge is flush with the screen boundary, cutting no text cont",
+          "latency_ms": 8443,
+          "prompt_tokens": 1429,
+          "completion_tokens": 815,
+          "total_tokens": 2244
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The Button's origBounds [60,2219][1140,2368] extend 60px past the screen edge, but its bounds are clipped to x=1080, and no ancestor is scrollable. Visually, the button keeps its rounded left end while the right end is c",
+          "latency_ms": 6887,
+          "prompt_tokens": 2636,
+          "completion_tokens": 366,
+          "total_tokens": 3002
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The right side of the blue '复制' button component is clipped against the right edge of the screen without its rounded border or margin, indicating horizontal UI overflow.",
+          "latency_ms": 10403,
+          "prompt_tokens": 2438,
+          "completion_tokens": 420,
+          "total_tokens": 2858
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The pill-shaped blue button's right side is permanently cut off flat at the screen edge (x=1080) without its rounded corner or right margin, as confirmed by origBounds [60,2219][1140,2368] exceeding the 1080px viewport w",
+          "latency_ms": 10828,
+          "prompt_tokens": 3196,
+          "completion_tokens": 693,
+          "total_tokens": 3889
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The button label '复制' is fully visible and centered with no glyph clipping; only the button's background extends to the container/screen edge, which is normal layout, not text truncation.",
+          "latency_ms": 5756,
+          "prompt_tokens": 1008,
+          "completion_tokens": 198,
+          "total_tokens": 1206
+        },
+        "s3_noclip": {
+          "verdict": "truncated",
+          "reason": "The button's origBounds [60,2219][1140,2368] exceed the 1080px screen width and are clipped to bounds ending at 1080, with no scrollable ancestor (all scrollable=false); visually the right rounded corner of the blue '复制'",
+          "latency_ms": 12413,
+          "prompt_tokens": 2100,
+          "completion_tokens": 911,
+          "total_tokens": 3011
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The button label \"复制\" is fully visible and centered within the blue button; no glyphs are clipped, and the red box only borders empty background/button edge.",
+          "latency_ms": 6072,
+          "prompt_tokens": 1008,
+          "completion_tokens": 455,
+          "total_tokens": 1463
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The button's origBounds [60,2219][1140,2368] is clipped to bounds right edge 1080, removing ~60px of empty right-side button background (rounded corner), but the centered label '复制' lies fully within the visible bounds a",
+          "latency_ms": 4366,
+          "prompt_tokens": 2100,
+          "completion_tokens": 553,
+          "total_tokens": 2653
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "truncated"
+    },
+    "W28_R01_DSHScroll": {
+      "wid": "W28_R01_DSHScroll",
+      "app": "DSH鸿蒙伴侣",
+      "repo": "https://github.com/westanke/dsh-companion-harmony",
+      "commit": "835b3baa5f784a21a7a290a3ff2d9c4e7707bacf",
+      "truth": "not_truncated",
+      "subcat": "wild_neg_scrollrec",
+      "type": "Text",
+      "box": [
+        670,
+        541,
+        1034,
+        650
+      ],
+      "oob": true,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted header text “安卓现状” is fully visible, with ample surrounding whitespace and no clipped glyphs.",
+          "latency_ms": 2264,
+          "prompt_tokens": 1026,
+          "completion_tokens": 38,
+          "total_tokens": 1064
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "All four characters of “安卓现状” are fully visible with ample trailing whitespace. Although the target's right bound is clipped from 1436 to 1034, its horizontally scrollable ancestor contains content extending to x=1831, s",
+          "latency_ms": 3732,
+          "prompt_tokens": 3064,
+          "completion_tokens": 80,
+          "total_tokens": 3144
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The target header cell text \"安卓现状\" is fully visible. The table is horizontally scrollable (a scrollbar indicator is shown), so the cut-off at the right edge is normal scrollable peek content.",
+          "latency_ms": 5248,
+          "prompt_tokens": 1247,
+          "completion_tokens": 89,
+          "total_tokens": 1336
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The header text '安卓现状' is fully visible in the crop. The cell is only cut at its right edge, and that cut falls on empty background. The cell (origBounds to 1436) sits inside a horizontally scrollable Scroll container wh",
+          "latency_ms": 4299,
+          "prompt_tokens": 4044,
+          "completion_tokens": 136,
+          "total_tokens": 4180
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The header text '安卓现状' inside the red bounding box is completely visible with full character glyphs and ample right padding, with no text clipping.",
+          "latency_ms": 10409,
+          "prompt_tokens": 2438,
+          "completion_tokens": 228,
+          "total_tokens": 2666
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "All glyphs of '安卓现状' are fully visible with empty trailing whitespace, and the layout tree confirms the cell sits inside a horizontally scrollable Scroll container (depth 17, origBounds right=1831) where only extra colum",
+          "latency_ms": 14111,
+          "prompt_tokens": 4122,
+          "completion_tokens": 464,
+          "total_tokens": 4586
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The target header cell '安卓现状' is fully visible within the red box with trailing whitespace; no glyphs are clipped inside the target region.",
+          "latency_ms": 3494,
+          "prompt_tokens": 889,
+          "completion_tokens": 112,
+          "total_tokens": 1001
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The header glyphs \"安卓现状\" are fully rendered in the 1:1 crop, and although the Text/Row origBounds extend beyond bounds (to 1436/1834), the depth-17 Scroll ancestor is scrollable=true with child origBounds to 1831, so the",
+          "latency_ms": 4167,
+          "prompt_tokens": 3581,
+          "completion_tokens": 267,
+          "total_tokens": 3848
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The header cell text '安卓现状' is fully rendered within the red box with all glyphs completely visible and no clipping at any edge.",
+          "latency_ms": 1968,
+          "prompt_tokens": 889,
+          "completion_tokens": 215,
+          "total_tokens": 1104
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "In the 1:1 crop all four glyphs of '安卓现状' render fully with no clipped strokes. The tree shows the text sits inside a horizontally scrollable Scroll (depth 17, scrollable=true, child origBounds right=1831 > bounds right=",
+          "latency_ms": 8161,
+          "prompt_tokens": 3581,
+          "completion_tokens": 1161,
+          "total_tokens": 4742
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W29_R03_WUSTScroll": {
+      "wid": "W29_R03_WUSTScroll",
+      "app": "武科大助手",
+      "repo": "https://github.com/gqy114/WUST-Helper-Harmony",
+      "commit": "53dd87f500831594bb1cd02852090945b98ad424",
+      "truth": "not_truncated",
+      "subcat": "wild_neg_scrollrec",
+      "type": "Text",
+      "box": [
+        103,
+        1762,
+        453,
+        1773
+      ],
+      "oob": true,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "Only the rounded background of the next option peeks through at the container’s bottom edge. No visible text glyphs are clipped.",
+          "latency_ms": 3131,
+          "prompt_tokens": 974,
+          "completion_tokens": 51,
+          "total_tokens": 1025
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The crop shows only the top edge of the button at the scroll viewport boundary. The scrollable ancestor ends at y=1773 while its content extends to y=2056, so the target ending at y=1889 can be fully revealed by scrollin",
+          "latency_ms": 3144,
+          "prompt_tokens": 1951,
+          "completion_tokens": 74,
+          "total_tokens": 2025
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red box only captures the faint top edge of a rounded chip below the sort row, with no text glyphs or content clipped inside it; the visible labels (默认排序, 最新发布) are fully rendered, and the sliver is empty container e",
+          "latency_ms": 4711,
+          "prompt_tokens": 1189,
+          "completion_tokens": 203,
+          "total_tokens": 1392
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The 11px-tall sliver of the \"价格升序\" chip sits exactly at the bottom edge of the Scroll container's viewport (bounds [49,388][1175,1773]), while the scroll content's origBounds extend to y=2056, so this is ordinary peek co",
+          "latency_ms": 5053,
+          "prompt_tokens": 2556,
+          "completion_tokens": 377,
+          "total_tokens": 2933
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "truncated",
+          "reason": "The top edge of a second row of sort option pills under '排序方式' is clipped by the bottom border of the fixed-height filter card, cutting off the UI elements.",
+          "latency_ms": 10607,
+          "prompt_tokens": 2438,
+          "completion_tokens": 367,
+          "total_tokens": 2805
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The target element ('价格升序', origBounds bottom 1889) is clipped at y=1773 by its ancestor Scroll container (depth 4, scrollable=true, bounds [49,388][1175,1773]), whose child Column extends to y=2056, making this normal s",
+          "latency_ms": 10564,
+          "prompt_tokens": 3298,
+          "completion_tokens": 694,
+          "total_tokens": 3992
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red box only captures the top edge of a partially visible chip/button at the scrollable filter panel's bottom boundary; no text glyphs are clipped, and this peek content can be revealed by normal scrolling.",
+          "latency_ms": 5087,
+          "prompt_tokens": 846,
+          "completion_tokens": 213,
+          "total_tokens": 1059
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The target '价格升序' is clipped (bounds height 11 vs origBounds 127) only because it sits at the bottom edge of a scrollable Scroll container (scrollable=true, child Column origBounds to 2056 vs clipped 1773); the close-up ",
+          "latency_ms": 3966,
+          "prompt_tokens": 2128,
+          "completion_tokens": 253,
+          "total_tokens": 2381
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The red box highlights only empty whitespace at the bottom edge of the card; the chip text '默认排序' above it is fully visible and not clipped, so no glyphs are truncated.",
+          "latency_ms": 4476,
+          "prompt_tokens": 846,
+          "completion_tokens": 308,
+          "total_tokens": 1154
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The target Text '价格升序' is clipped only at the bottom edge of the Scroll viewport (bounds bottom 1773 vs origBounds 1889); the Scroll is scrollable=true and its child Column origBounds extends to 2056, so the cut row is n",
+          "latency_ms": 9715,
+          "prompt_tokens": 2128,
+          "completion_tokens": 1273,
+          "total_tokens": 3401
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    },
+    "W30_R04_XbotScroll": {
+      "wid": "W30_R04_XbotScroll",
+      "app": "xbot",
+      "repo": "https://github.com/Chronostasys/xbot-harmony",
+      "commit": "9d71dc57d328136ffaa2adb1f2fd97d061758933",
+      "truth": "not_truncated",
+      "subcat": "wild_neg_scrollrec",
+      "type": "Text",
+      "box": [
+        996,
+        2075,
+        1118,
+        2222
+      ],
+      "oob": true,
+      "has_scroll_anc": true,
+      "s2": "not_truncated",
+      "s2_plus": "truncated",
+      "gpt63_astra": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The down-arrow glyph is fully visible. Only the button’s right border is cut off at the edge of the horizontally scrollable key row.",
+          "latency_ms": 3707,
+          "prompt_tokens": 973,
+          "completion_tokens": 69,
+          "total_tokens": 1042
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The down-arrow glyph is fully visible; only the button's right edge is clipped. The scrollable ancestor contains a row extending to x=1497 beyond the viewport at x=1118, so horizontal scrolling can reveal the remaining b",
+          "latency_ms": 2878,
+          "prompt_tokens": 2052,
+          "completion_tokens": 71,
+          "total_tokens": 2123
+        }
+      },
+      "opus55": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The down-arrow glyph and button in the red box are fully rendered and centered, with no text or icon content cut off; any edge tightness against the panel border is only at the container boundary and does not clip the vi",
+          "latency_ms": 13873,
+          "prompt_tokens": 1182,
+          "completion_tokens": 1694,
+          "total_tokens": 2876
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The target \"↓\" glyph is fully visible in the 1:1 crop; only the right edge of the button background is cut at x=1118, which is the viewport clip of the parent Scroll container (depth 5, scrollable=true, bounds [106,2075]",
+          "latency_ms": 5493,
+          "prompt_tokens": 2689,
+          "completion_tokens": 490,
+          "total_tokens": 3179
+        }
+      },
+      "gemini4": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The down-arrow icon inside the highlighted button is completely visible and unclipped, with only the right edge of the button's background padding/border meeting the container boundary.",
+          "latency_ms": 12100,
+          "prompt_tokens": 2438,
+          "completion_tokens": 860,
+          "total_tokens": 3298
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The target '↓' button sits inside a horizontally scrollable container (depth 5 Scroll, origBounds extending to x=1497), so the right-edge cutoff is normal scrollable peek content and the arrow glyph itself is completely ",
+          "latency_ms": 9731,
+          "prompt_tokens": 3360,
+          "completion_tokens": 435,
+          "total_tokens": 3795
+        }
+      },
+      "qwen4max": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The down-arrow glyph inside the highlighted key is fully visible and centered; only the button's border/background edge touches the red box, with no text or content clipped.",
+          "latency_ms": 3128,
+          "prompt_tokens": 834,
+          "completion_tokens": 109,
+          "total_tokens": 943
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The '↓' glyph is fully visible in the 1:1 crop; only the button's right border/padding is cut at the container edge. The tree shows the parent Scroll is scrollable=true with the Row's origBounds extending to x=1497 (targ",
+          "latency_ms": 4473,
+          "prompt_tokens": 2272,
+          "completion_tokens": 299,
+          "total_tokens": 2571
+        }
+      },
+      "qwen4_35b": {
+        "s1": {
+          "verdict": "not_truncated",
+          "reason": "The highlighted button contains a single down-arrow glyph that is fully rendered and centered within its bounds; no text or component content is clipped.",
+          "latency_ms": 2670,
+          "prompt_tokens": 834,
+          "completion_tokens": 341,
+          "total_tokens": 1175
+        },
+        "s3_noclip": {
+          "verdict": "not_truncated",
+          "reason": "The '↓' glyph is fully visible and centered within the button in the 1:1 crop; the bounds vs origBounds right-edge difference (1118 vs 1145) is only trailing whitespace/padding clipped by a horizontally scrollable Scroll",
+          "latency_ms": 5190,
+          "prompt_tokens": 2272,
+          "completion_tokens": 651,
+          "total_tokens": 2923
+        }
+      },
+      "s2_exact": "not_truncated",
+      "s2_plus_exact": "not_truncated"
+    }
+  }
+}
