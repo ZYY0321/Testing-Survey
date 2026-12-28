@@ -6,6 +6,7 @@
 
 | 需求 | 直接查看 |
 |---|---|
+| **首次进入 / Agent 改稿必读总指南** | [REPO_USAGE_AND_REVISION_GUIDE.md](REPO_USAGE_AND_REVISION_GUIDE.md)（逐节顶会对照、全部实验/案例定位与改稿红线） |
 | 阅读最新中英文论文（PDF / Markdown / LaTeX） | [01_paper/](01_paper/README.md)（[ISSTA_English.pdf](01_paper/ISSTA_English.pdf) · [ISSTA_中文.pdf](01_paper/ISSTA_中文.pdf) · [ISSTA_English.md](01_paper/ISSTA_English.md) · [ISSTA_中文.md](01_paper/ISSTA_中文.md) · `E.tex` / `Z.tex`） |
 | 核对任意实验数字或运行复算脚本 | [02_experiments/](02_experiments/README.md)（`python3 02_experiments/scripts/recompute_all.py`） |
 | 了解研究定位、边界与为什么这样设计 | [03_design_rationale/01_research_positioning_and_scope.md](03_design_rationale/01_research_positioning_and_scope.md) · [02_benchmark_and_oracle_design.md](03_design_rationale/02_benchmark_and_oracle_design.md) |
